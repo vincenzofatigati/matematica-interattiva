@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCD e mcm</title>
+<meta name="description" content="Esercizi interattivi su divisori, MCD, mcm, scomposizione in fattori primi e problemi, con correzione e suggerimenti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calma, chiara, incoraggiante: una scheda semplificata per studenti BES
+   IDEA: il quaderno a quadretti, corretto con la penna rossa
+   PICTURE: gli esercizi stessi, fogli su carta a quadretti, con il "visto" della correzione
+   COLOUR and TYPE: bianco quadrettato, inchiostro blu, rosso correzione; Atkinson Hyperlegible
+   LAYOUT: una colonna larga come un foglio, regola sempre sopra gli esercizi, punteggio in alto */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1828);--grid:light-dark(#dbe7f5,#1a2840);--card:light-dark(#ffffff,#152238);
+--ink:light-dark(#18284a,#e7eefb);--soft:light-dark(#55658a,#9fb0cf);--line:light-dark(#c9d6ea,#2a3b5c);
+--blue:light-dark(#1f5fbf,#86b4ff);--blueb:light-dark(#e6efff,#1d3260);
+--red:light-dark(#d1253a,#ff7584);--redb:light-dark(#fde8eb,#3a1a24);
+--ok:light-dark(#137a43,#62d495);--okb:light-dark(#e3f6ea,#123826)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;
+background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:780px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px) 64px}
+.home{display:inline-block;margin:0 0 12px;color:var(--blue);font-weight:700;text-decoration:none}
+h1{font-size:clamp(34px,6vw,48px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:26px;line-height:1.15;margin:0 0 12px}
+.sub{color:var(--soft);margin:0 0 18px}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;box-shadow:0 4px 14px #0000000f}
+.score{font-weight:700;white-space:nowrap}
+.bar{flex:1 1 160px;height:12px;background:var(--blueb);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.nav{display:flex;gap:8px;overflow-x:auto;margin:14px 0 6px;padding-bottom:4px}
+.nav a{flex:none;color:var(--blue);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);margin-top:22px;box-shadow:0 2px 0 var(--line)}
+.rule{background:var(--blueb);border-radius:12px;padding:12px 16px;margin:0 0 16px}
+.rule p{margin:4px 0}
+.ex{position:relative;border-top:1px dashed var(--line);padding:16px 0 6px}
+.ex:first-of-type{border-top:0}
+.ex.ok::after{content:"✓";position:absolute;right:4px;top:6px;font-size:34px;line-height:1;color:var(--red);transform:rotate(-8deg)}
+.q{margin:0 0 10px;padding-right:36px}
+.lab{display:block;font-size:15px;color:var(--soft);margin:6px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.opt{min-width:48px;min-height:46px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-weight:700;cursor:pointer;padding:0 12px}
+.chip[aria-pressed=true]{border-color:var(--red);background:var(--redb);border-radius:50%;}
+.opt[aria-pressed=true]{border-color:var(--blue);background:var(--blueb);color:var(--blue)}
+.ans{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 0;font-weight:700}
+input{font:inherit;font-size:18px;font-weight:700;width:5.5em;min-height:46px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-align:center}
+input.exp{width:2.6em;min-height:38px;font-size:16px;padding:2px;vertical-align:super}
+.fz{font-size:20px;font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn,.ghost{font:inherit;font-weight:700;min-height:46px;padding:0 18px;border-radius:12px;cursor:pointer}
+.btn{background:var(--blue);color:var(--card);border:0}
+.ghost{background:transparent;color:var(--blue);border:2px solid var(--line)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.fb{margin:10px 0 4px;min-height:0;font-weight:700;border-radius:10px}
+.fb:empty{display:none}
+.fb.ok{color:var(--ok);background:var(--okb);padding:8px 12px}
+.fb.no{color:var(--red);background:var(--redb);padding:8px 12px}
+.fb.sol{color:var(--blue);background:var(--blueb);padding:8px 12px}
+.vf{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+.vf .q{margin:0;flex:1 1 260px}
+.streak{color:var(--soft);font-size:15px}
+.big{font-size:22px;font-weight:700;margin:4px 0}
+.note{color:var(--soft);font-size:15px}
+@media(max-width:600px){h2{font-size:23px}.top{border-radius:0;margin:0 calc(-1*max(4vw,14px))}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="../">← Tutte le pagine</a>
+  <h1>MCD e mcm</h1>
+  <p class="sub">Esercizi interattivi: tocca, scrivi, premi <b>Controlla</b>. Se sbagli, leggi il suggerimento e riprova.</p>
+  <div class="top">
+    <span class="score" id="score">Corretti: 0</span>
+    <span class="bar"><i id="barfill"></i></span>
+    <button class="ghost" id="reset">Ricomincia</button>
+  </div>
+  <nav class="nav">
+    <a href="#s-div">Divisori</a><a href="#s-mcd">MCD</a><a href="#s-mcm">mcm</a><a href="#s-scomp">Scomposizione</a><a href="#s-vf">Vero o falso</a><a href="#s-prob">Problemi</a><a href="#s-allena">Allenamento</a>
+  </nav>
+
+  <section class="card" id="s-div">
+    <h2>1. Divisori</h2>
+    <div class="rule"><p>Un <b>divisore</b> divide il numero <b>senza resto</b>.</p><p>Esempio: i divisori di 6 sono 1, 2, 3, 6.</p></div>
+    <div id="x-div"></div>
+  </section>
+
+  <section class="card" id="s-mcd">
+    <h2>2. MCD con gli elenchi</h2>
+    <div class="rule"><p><b>MCD</b> = il divisore <b>più grande</b> in comune.</p><p>1. Tocca i numeri che ci sono in tutte e due le righe. 2. Scegli il più grande.</p></div>
+    <div id="x-mcd"></div>
+  </section>
+
+  <section class="card" id="s-mcm">
+    <h2>3. mcm con gli elenchi</h2>
+    <div class="rule"><p><b>mcm</b> = il multiplo <b>più piccolo</b> in comune.</p><p>1. Tocca i numeri che ci sono in tutte e due le righe. 2. Scegli il più piccolo.</p></div>
+    <div id="x-mcm"></div>
+  </section>
+
+  <section class="card" id="s-scomp">
+    <h2>4. Scomposizione</h2>
+    <div class="rule"><p>Dividi per 2 finché puoi, poi per 3, poi per 5. Conta quante volte: è l’esponente.</p><p>Esempio: 12 = 2² × 3. Scrivi <b>0</b> se un fattore non c’è.</p></div>
+    <div id="x-fat"></div>
+    <h2 style="margin-top:22px">5. MCD e mcm con la scomposizione</h2>
+    <div class="rule"><p><b>MCD</b> = solo i fattori comuni, esponente <b>più piccolo</b>.</p><p><b>mcm</b> = tutti i fattori, esponente <b>più grande</b>.</p></div>
+    <div id="x-sc2"></div>
+  </section>
+
+  <section class="card" id="s-vf">
+    <h2>6. Vero o falso?</h2>
+    <div id="x-vf"></div>
+  </section>
+
+  <section class="card" id="s-prob">
+    <h2>7. Problemi</h2>
+    <div class="rule"><p>Devo <b>dividere in parti uguali</b>? → MCD.</p><p>Cerco <b>quando due cose si ripetono insieme</b>? → mcm.</p></div>
+    <div id="x-prob"></div>
+  </section>
+
+  <section class="card" id="s-allena">
+    <h2>8. Allenamento libero</h2>
+    <p class="note">Esercizi sempre nuovi. Non contano nel punteggio in alto.</p>
+    <div class="ex" id="pr">
+      <p class="big" id="pr-q"></p>
+      <p class="note" id="pr-h"></p>
+      <label class="ans"><span id="pr-l"></span> = <input inputmode="numeric" id="pr-i" aria-label="Risposta"></label>
+      <div class="row"><button class="btn" id="pr-c">Controlla</button><button class="ghost" id="pr-s">Aiutami</button><button class="ghost" id="pr-n">Nuovo</button></div>
+      <p class="fb" id="pr-f" aria-live="polite"></p>
+      <p class="streak" id="pr-st">Giuste di fila: 0</p>
+    </div>
+  </section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const divisors=n=>range(1,n).filter(k=>n%k===0);
+const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a};
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const mult=(n,k)=>range(1,k).map(i=>n*i);
+const PR=[2,3,5,7];
+const fact=n=>{const f={};for(const p of PR){f[p]=0;while(n%p===0){f[p]++;n/=p}}return f};
+const SUP=['⁰','','²','³','⁴','⁵'];
+const fstr=n=>{const f=fact(n);return PR.filter(p=>f[p]).map(p=>p+SUP[f[p]]).join(' × ')};
+const num=id=>{const v=$(id).value.trim();return v===''?NaN:Number(v)};
+const S={};const checks={};const done=new Set();let total=0;
+
+const chip=(g,k)=>`<button class="chip" data-act="tog" data-g="${g}" data-v="${k}" aria-pressed="false">${k}</button>`;
+const opt=(g,v,t)=>`<button class="opt" data-act="pick" data-g="${g}" data-v="${v}" aria-pressed="false">${t}</button>`;
+const ex=(id,html,btns=true)=>{total++;return `<div class="ex" id="${id}">${html}${btns?`<div class="row"><button class="btn" data-act="check" data-id="${id}">Controlla</button><button class="ghost" data-act="sol" data-id="${id}">Mostra soluzione</button></div>`:''}<p class="fb" aria-live="polite"></p></div>`};
+const setSel=(g,arr)=>{S[g]=new Set(arr);document.querySelectorAll(`[data-g="${g}"]`).forEach(c=>c.setAttribute('aria-pressed',S[g].has(+c.dataset.v)))};
+const same=(set,arr)=>set&&set.size===arr.length&&arr.every(x=>set.has(x));
+
+/* 1. Divisori */
+$('x-div').innerHTML=[12,18,20].map(n=>{const id='d'+n,ok=divisors(n);
+  checks[id]={check(){const s=S[id]||new Set();const wrong=[...s].filter(x=>n%x);
+    if(wrong.length)return{hint:`${wrong[0]} non è un divisore di ${n}: ${n} : ${wrong[0]} ha il resto.`};
+    const miss=ok.length-s.size;if(miss>0)return{hint:`Ne manca${miss>1?'no':''} ${miss}. Prova a dividere ${n} per 2, 3, 4, 5…`};
+    return{ok:true}},
+    sol(){setSel(id,ok)},text:`divisori di ${n}: ${ok.join(', ')}`};
+  return ex(id,`<p class="q">Tocca <b>tutti</b> i divisori di <b>${n}</b>.</p><div class="chips">${range(1,n).map(k=>chip(id,k)).join('')}</div>`)}).join('');
+
+/* 2-3. Elenchi */
+function listEx(kind,a,b,la,lb){const id=kind+a+'_'+b,isM=kind==='g';
+  const res=isM?gcd(a,b):lcm(a,b);const common=la.filter(x=>lb.includes(x));
+  checks[id]={check(){const v=num(id+'i');const selOk=same(S[id],common);
+    if(v===res)return{ok:true,msg:selOk?'':`(I numeri comuni erano: ${common.join(', ')}.)`};
+    if(isNaN(v))return{hint:'Scrivi il risultato nella casella.'};
+    let h=isM?(v>Math.min(a,b)?`Il MCD non può essere più grande di ${Math.min(a,b)}.`:'Il MCD è il più GRANDE tra i numeri comuni.'):(v<Math.max(a,b)?`Il mcm non può essere più piccolo di ${Math.max(a,b)}.`:'Il mcm è il più PICCOLO tra i numeri comuni.');
+    if(!selOk)h+=' Controlla anche i numeri che hai toccato: devono esserci in tutte e due le righe.';
+    return{hint:h}},
+    sol(){setSel(id,common);$(id+'i').value=res},text:`comuni ${common.join(', ')} → ${isM?'MCD':'mcm'}(${a}, ${b}) = ${res}`};
+  const w=isM?'Divisori':'Multipli';
+  return ex(id,`<p class="q">Tocca i numeri <b>comuni</b>, poi scrivi ${isM?'il MCD':'il mcm'}.</p>
+  <span class="lab">${w} di ${a}</span><div class="chips">${la.map(k=>chip(id,k)).join('')}${isM?'':'<span class="lab" style="align-self:center">…</span>'}</div>
+  <span class="lab">${w} di ${b}</span><div class="chips">${lb.map(k=>chip(id,k)).join('')}${isM?'':'<span class="lab" style="align-self:center">…</span>'}</div>
+  <label class="ans">${isM?'MCD':'mcm'}(${a}, ${b}) = <input inputmode="numeric" id="${id}i" aria-label="Risultato"></label>`)}
+$('x-mcd').innerHTML=[[8,12],[10,15],[9,12]].map(([a,b])=>listEx('g',a,b,divisors(a),divisors(b))).join('');
+$('x-mcm').innerHTML=[[2,3],[3,4],[6,8]].map(([a,b])=>listEx('m',a,b,mult(a,8),mult(b,8))).join('');
+
+/* 4. Scomposizione */
+$('x-fat').innerHTML=[24,36,30,20].map(n=>{const id='f'+n,f=fact(n),ps=[2,3,5];
+  checks[id]={check(){const v=ps.map(p=>{const x=num(id+'e'+p);return isNaN(x)?0:x});
+    const bad=ps.findIndex((p,i)=>v[i]!==f[p]);if(bad<0)return{ok:true,msg:`${n} = ${fstr(n)}`};
+    const p=ps[bad];return{hint:`Controlla il fattore ${p}: quante volte puoi dividere per ${p}?`}},
+    sol(){ps.forEach(p=>$(id+'e'+p).value=f[p])},text:`${n} = ${fstr(n)}`};
+  return ex(id,`<p class="fz">${n} = ${ps.map(p=>`<span>${p}<input class="exp" inputmode="numeric" id="${id}e${p}" aria-label="esponente di ${p}"></span>`).join('<span>×</span>')}</p>`)}).join('');
+
+/* 5. MCD e mcm con scomposizione */
+$('x-sc2').innerHTML=[[24,36],[20,30],[18,45]].map(([a,b])=>{const id='s'+a+'_'+b,g=gcd(a,b),l=lcm(a,b);
+  checks[id]={check(){const x=num(id+'g'),y=num(id+'l');
+    if(x===g&&y===l)return{ok:true};
+    if(x!==g)return{hint:'MCD: prendi solo i fattori che ci sono in tutti e due, con l’esponente più piccolo.'};
+    return{hint:'mcm: prendi tutti i fattori, con l’esponente più grande.'}},
+    sol(){$(id+'g').value=g;$(id+'l').value=l},text:`MCD = ${fstr(g)} = ${g}; mcm = ${fstr(l)} = ${l}`};
+  return ex(id,`<p class="q"><b>${a}</b> = ${fstr(a)} &nbsp;&nbsp; <b>${b}</b> = ${fstr(b)}</p>
+  <label class="ans">MCD = <input inputmode="numeric" id="${id}g" aria-label="MCD"></label>&nbsp;&nbsp;
+  <label class="ans">mcm = <input inputmode="numeric" id="${id}l" aria-label="mcm"></label>`)}).join('');
+
+/* 6. Vero o falso */
+const VF=[['MCD(5, 7) = 1','V','5 e 7 sono primi: in comune hanno solo 1.'],
+['mcm(4, 8) = 8','V','8 è già un multiplo di 4.'],
+['Il MCD è sempre più grande dei due numeri','F','Il MCD è più piccolo o uguale al numero più piccolo.'],
+['MCD(6, 9) = 18','F','18 è il mcm. Il MCD(6, 9) è 3.'],
+['Il mcm di due numeri è un multiplo di tutti e due','V','Per questo si chiama “comune multiplo”.']];
+$('x-vf').innerHTML=VF.map(([t,v,w],i)=>{const id='v'+i;
+  checks[id]={check(){const s=S[id];if(!s)return{hint:'Scegli V o F.'};return s===v?{ok:true,msg:w}:{hint:'Non è così. Rileggi la regola e riprova.'}},
+    sol(){pick(id,v)},text:`${v==='V'?'Vero':'Falso'}. ${w}`};
+  return ex(id,`<div class="vf"><p class="q">${t}</p><div class="chips">${opt(id,'V','V')}${opt(id,'F','F')}</div></div>`,false)}).join('');
+
+/* 7. Problemi */
+const PB=[['Luca ha 12 caramelle alla fragola e 18 al limone. Vuole fare sacchetti tutti uguali usando tutte le caramelle. Qual è il numero <b>massimo</b> di sacchetti?','MCD',6,'sacchetti','MCD(12, 18) = 6 sacchetti, ognuno con 2 alla fragola e 3 al limone.'],
+['Un autobus passa ogni 10 minuti, un altro ogni 15. Alle 8:00 partono insieme. Tra quanti minuti ripartono di nuovo insieme?','mcm',30,'minuti','mcm(10, 15) = 30 minuti: alle 8:30.'],
+['Due nastri sono lunghi 24 cm e 40 cm. Li taglio in pezzi uguali, il più lunghi possibile, senza avanzi. Quanto è lungo ogni pezzo?','MCD',8,'cm','MCD(24, 40) = 8 cm: 3 pezzi + 5 pezzi = 8 pezzi.'],
+['Marta va in piscina ogni 4 giorni, Sara ogni 6. Oggi si sono incontrate. Tra quanti giorni si incontrano di nuovo?','mcm',12,'giorni','mcm(4, 6) = 12 giorni.']];
+$('x-prob').innerHTML=PB.map(([t,k,r,u,w],i)=>{const id='p'+i;
+  checks[id]={check(){const c=S[id],v=num(id+'i');
+    if(!c)return{hint:'Prima scegli: MCD o mcm?'};
+    if(c!==k)return{hint:k==='MCD'?'Qui devi dividere in parti uguali: serve il MCD.':'Qui cerchi quando le cose si ripetono insieme: serve il mcm.'};
+    if(v!==r)return{hint:isNaN(v)?'Ora scrivi il numero.':'La scelta è giusta, ricontrolla il calcolo.'};
+    return{ok:true,msg:w}},
+    sol(){pick(id,k);$(id+'i').value=r},text:w};
+  return ex(id,`<p class="q"><b>Problema ${i+1}.</b> ${t}</p><div class="chips">${opt(id,'MCD','MCD')}${opt(id,'mcm','mcm')}</div>
+  <label class="ans">Risposta: <input inputmode="numeric" id="${id}i" aria-label="Risposta"> ${u}</label>`)}).join('');
+
+/* Logica comune */
+function pick(g,v){S[g]=v;document.querySelectorAll(`[data-g="${g}"]`).forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===v))}
+function score(){$('score').textContent=`Corretti: ${done.size} / ${total}`;$('barfill').style.width=(done.size/total*100)+'%'}
+function run(id){const r=checks[id].check(),e=$(id),fb=e.querySelector('.fb');
+  if(r.ok){fb.className='fb ok';fb.textContent='Giusto! '+(r.msg||'');done.add(id);e.classList.add('ok')}
+  else{fb.className='fb no';fb.textContent=r.hint;done.delete(id);e.classList.remove('ok')}score()}
+function sol(id){checks[id].sol();const e=$(id),fb=e.querySelector('.fb');fb.className='fb sol';fb.textContent='Soluzione: '+checks[id].text;done.delete(id);e.classList.remove('ok');score()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='tog'){const g=b.dataset.g,v=+b.dataset.v,s=S[g]||(S[g]=new Set());s.has(v)?s.delete(v):s.add(v);
+    document.querySelectorAll(`[data-g="${g}"][data-v="${v}"]`).forEach(c=>c.setAttribute('aria-pressed',s.has(v)))}
+  else if(a==='pick'){pick(b.dataset.g,b.dataset.v);if(b.dataset.g.startsWith('v'))run(b.dataset.g)}
+  else if(a==='check')run(b.dataset.id);
+  else if(a==='sol')sol(b.dataset.id)});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;const x=e.target.closest('.ex');if(!x)return;
+  if(x.id==='pr')check();else if(checks[x.id])run(x.id)});
+$('reset').addEventListener('click',()=>{for(const k in S)delete S[k];done.clear();
+  document.querySelectorAll('[aria-pressed]').forEach(c=>c.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('.ex input').forEach(i=>i.value='');
+  document.querySelectorAll('.ex .fb').forEach(f=>{f.className='fb';f.textContent=''});
+  document.querySelectorAll('.ex.ok').forEach(x=>x.classList.remove('ok'));score();window.scrollTo({top:0})});
+
+/* 8. Allenamento */
+let P={},streak=0,helped=false;
+const smooth=n=>{for(const p of PR)while(n%p===0)n/=p;return n===1};
+function newP(){let a,b;do{a=2+Math.floor(Math.random()*29);b=2+Math.floor(Math.random()*29)}while(a===b||!smooth(a)||!smooth(b));
+  const k=Math.random()<.5?'MCD':'mcm';P={a,b,k,r:k==='MCD'?gcd(a,b):lcm(a,b)};helped=false;
+  $('pr-q').textContent=`Calcola il ${k} di ${a} e ${b}`;$('pr-l').textContent=`${k}(${a}, ${b})`;$('pr-h').textContent='';
+  $('pr-i').value='';$('pr-f').className='fb';$('pr-f').textContent=''}
+function check(){const v=num('pr-i'),f=$('pr-f');
+  if(isNaN(v)){f.className='fb no';f.textContent='Scrivi il risultato.';return}
+  if(v===P.r){if(!helped)streak++;f.className='fb ok';f.textContent='Giusto! Premi Nuovo per continuare.'}
+  else{streak=0;f.className='fb no';f.textContent='Non è giusto. Premi Aiutami per vedere la scomposizione.'}
+  $('pr-st').textContent='Giuste di fila: '+streak}
+$('pr-c').addEventListener('click',check);
+$('pr-n').addEventListener('click',newP);
+$('pr-s').addEventListener('click',()=>{helped=true;const{a,b,k,r}=P;
+  if($('pr-h').textContent){$('pr-f').className='fb sol';$('pr-f').textContent=`Soluzione: ${k} = ${r===1?'1':fstr(r)+' = '+r}`;return}
+  $('pr-h').textContent=`${a} = ${fstr(a)} · ${b} = ${fstr(b)} — ${k==='MCD'?'solo i comuni, esponente più piccolo':'tutti i fattori, esponente più grande'}. Premi ancora Aiutami per la soluzione.`});
+
+newP();score();
+}
+</script>
+</body>
+</html>

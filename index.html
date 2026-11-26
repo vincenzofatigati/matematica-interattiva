@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matematica interattiva</title>
+<meta name="description" content="Pagine interattive di matematica per la scuola: percentuali, multipli e divisori, MCD e mcm, quadrato di binomio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#f7f9fc,#141a26); --grid:light-dark(#dbe5f1,#1f2838);
+  --ink:light-dark(#1d2a44,#e7ecf5); --muted:light-dark(#5b6782,#9aa6bf);
+  --card:light-dark(#ffffff,#1b2231); --line:light-dark(#c9d4e4,#2e3a50);
+  --c1:light-dark(#d2343f,#ff6b74); --c2:light-dark(#1f8a5b,#4fd18f);
+  --c3:light-dark(#1f5fbf,#86b4ff); --c4:light-dark(#d9822b,#f0a75e);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+main{max-width:860px;margin:0 auto;padding:clamp(24px,5vw,56px) max(4vw,16px) 56px}
+h1{font-family:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;font-weight:800;font-size:clamp(2.1rem,6vw,3.2rem);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 28px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;list-style:none;margin:0;padding:0}
+a.card{display:flex;flex-direction:column;gap:8px;height:100%;background:var(--card);border:2px solid var(--line);border-top:6px solid var(--c);border-radius:14px;padding:18px 20px;color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}
+a.card:hover{transform:translateY(-2px);border-color:var(--c)}
+a.card:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.sym{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:1.9rem;color:var(--c);line-height:1}
+h2{margin:0;font-size:1.3rem}
+p{margin:0}
+.desc{color:var(--muted);font-size:.98rem}
+.go{margin-top:auto;padding-top:6px;font-weight:700;color:var(--c)}
+footer{margin-top:36px;color:var(--muted);font-size:.9rem}
+footer a{color:inherit}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}a.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Matematica interattiva</h1>
+  <p class="lead">Pagine da usare in classe o a casa, dal computer o dal telefono. Ogni pagina spiega una regola, la mostra con un disegno e propone esercizi con correzione immediata.</p>
+
+  <ul class="grid">
+    <li><a class="card" href="percentuali/" style="--c:var(--c1)">
+      <span class="sym">%</span>
+      <h2>Le percentuali</h2>
+      <p class="desc">Le tre formule (parte, percentuale, totale), un calcolatore passo passo, la griglia da 100 e la tabella delle percentuali da ricordare.</p>
+      <span class="go">Apri →</span></a></li>
+    <li><a class="card" href="multipli-divisori/" style="--c:var(--c2)">
+      <span class="sym">× ÷</span>
+      <h2>Multipli e divisori</h2>
+      <p class="desc">Rettangoli di piastrelle, divisione in gruppi con il resto, i salti dei multipli e la tabella del 100.</p>
+      <span class="go">Apri →</span></a></li>
+    <li><a class="card" href="mcd-mcm/" style="--c:var(--c3)">
+      <span class="sym">MCD · mcm</span>
+      <h2>MCD e mcm</h2>
+      <p class="desc">Esercizi con correzione e suggerimenti: divisori, elenchi, scomposizione in fattori primi, vero o falso, problemi e allenamento libero.</p>
+      <span class="go">Apri →</span></a></li>
+    <li><a class="card" href="quadrato-binomio/" style="--c:var(--c4)">
+      <span class="sym">(a+b)²</span>
+      <h2>Quadrato di binomio</h2>
+      <p class="desc">Sviluppo passo passo di qualunque quadrato di binomio, con il disegno delle aree ed esercizi generati a caso.</p>
+      <span class="go">Apri →</span></a></li>
+  </ul>
+
+  <footer>Materiali didattici a cura di Vincenzo Fatigati · <a href="https://github.com/vincenzofatigati/matematica-interattiva">codice su GitHub</a></footer>
+</main>
+</body>
+</html>

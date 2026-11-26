@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le percentuali</title>
+<meta name="description" content="Le tre formule delle percentuali (parte, percentuale, totale) con calcolatore passo passo e griglia da 100.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%25</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: foglio di quaderno a quadretti, una colonna; in alto le tre formule, sotto il laboratorio con la griglia da 100 */
+:root{
+  box-sizing:border-box;
+  --paper:#f7f9fc; --grid:#dbe5f1; --ink:#1d2a44; --muted:#5b6782;
+  --part:#1f6fd1; --part-soft:#dce9fb;   /* blu: la parte */
+  --tot:#c9d4e4;                          /* grigio: il totale */
+  --pct:#d2343f; --pct-soft:#fbe1e3;     /* rosso: la percentuale */
+  --card:#ffffff; --line:#c9d4e4; --hl:#fff3c4;
+  --f-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#141a26; --grid:#1f2838; --ink:#e7ecf5; --muted:#9aa6bf;
+  --part:#5fa2ff; --part-soft:#1a2b47; --tot:#2e3a50;
+  --pct:#ff6b74; --pct-soft:#3d1f25;
+  --card:#1b2231; --line:#2e3a50; --hl:#3a3418; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141a26; --grid:#1f2838; --ink:#e7ecf5; --muted:#9aa6bf;
+  --part:#5fa2ff; --part-soft:#1a2b47; --tot:#2e3a50;
+  --pct:#ff6b74; --pct-soft:#3d1f25;
+  --card:#1b2231; --line:#2e3a50; --hl:#3a3418; color-scheme:dark}
+
+body{
+  margin:0;
+  background:var(--paper); color:var(--ink); font-family:var(--f-body); font-size:18px; line-height:1.5;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:24px 48px;
+}
+.home{display:inline-block;max-width:760px;margin:0 auto 12px;color:var(--part);font-weight:700;text-decoration:none}
+.home-wrap{max-width:760px;margin:0 auto}
+main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--f-display);font-weight:800;margin:0;text-wrap:balance;line-height:1.1}
+h1{font-size:clamp(2rem,6vw,2.8rem)}
+h2{font-size:1.45rem}
+p{margin:0}
+.lead{color:var(--muted);max-width:60ch}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.p{color:var(--part);font-weight:700}
+.t{font-weight:700}
+.r{color:var(--pct);font-weight:700}
+
+/* Le tre formule */
+.formule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.formule{grid-template-columns:1fr}}
+.f{border:2px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.f .q{font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.f .eq{font-size:1.15rem;font-weight:700;line-height:1.6}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.95em}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.frac>span:last-child{padding:0 4px}
+.f .ex{font-size:.95rem;color:var(--muted)}
+
+/* Laboratorio */
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:inherit;font-weight:700;font-size:1rem;padding:12px 16px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;min-height:48px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--part);outline-offset:2px}
+.inputs{display:flex;flex-wrap:wrap;gap:16px}
+.inputs label{display:flex;flex-direction:column;gap:4px;font-weight:700;flex:1 1 180px}
+.inputs input{font:inherit;font-size:1.3rem;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);width:100%;box-sizing:border-box;font-variant-numeric:tabular-nums}
+.ask{font-size:1.1rem}
+.vis{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:560px){.vis{grid-template-columns:1fr}}
+.hundred{display:grid;grid-template-columns:repeat(10,22px);gap:3px}
+.hundred i{width:22px;height:22px;border-radius:4px;background:var(--tot);display:block}
+.hundred i.on{background:var(--pct)}
+.hundred i.half{background:linear-gradient(90deg,var(--pct) var(--fill),var(--tot) var(--fill))}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cap{font-size:.95rem;color:var(--muted)}
+.bar{height:34px;border-radius:8px;background:var(--tot);position:relative;overflow:hidden}
+.bar>div{position:absolute;inset:0 auto 0 0;background:var(--part);transition:width .35s}
+@media (prefers-reduced-motion:reduce){.bar>div{transition:none}}
+.barlab{display:flex;justify-content:space-between;font-size:.95rem;font-variant-numeric:tabular-nums}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:10px;align-items:baseline;font-variant-numeric:tabular-nums}
+.steps li::before{content:counter(s);font-family:var(--f-display);font-weight:800;color:var(--muted);min-width:1.2em}
+.result{background:var(--hl);border-radius:10px;padding:12px 14px;font-size:1.25rem;font-weight:700}
+.err{color:var(--pct);font-weight:700}
+
+/* Tabella equivalenze */
+.tab-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:1.05rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td:first-child{color:var(--pct);font-weight:700}
+.tip{border-left:4px solid var(--part);padding-left:12px}
+</style>
+</head>
+<body>
+<div class="home-wrap"><a class="home" href="../">← Tutte le pagine</a></div>
+<main>
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <h1>Le percentuali</h1>
+    <p class="lead">Il segno % vuol dire <strong>"su 100"</strong>. Il 30% di qualcosa sono 30 pezzi ogni 100. Ci sono sempre tre numeri: la <span class="p">parte</span>, il <span class="t">totale</span> e la <span class="r">percentuale</span>. Se ne conosci due, trovi il terzo.</p>
+  </header>
+
+  <section class="card" aria-labelledby="h-form">
+    <h2 id="h-form">Le tre formule</h2>
+    <div class="formule">
+      <div class="f">
+        <span class="q">Cerco la parte</span>
+        <span class="eq"><span class="p">parte</span> = <span class="t">totale</span> × <span class="frac"><span class="r">%</span><span>100</span></span></span>
+        <span class="ex">20% di 50 → 50 × 20 : 100 = 10</span>
+      </div>
+      <div class="f">
+        <span class="q">Cerco la percentuale</span>
+        <span class="eq"><span class="r">%</span> = <span class="frac"><span class="p">parte</span><span class="t">totale</span></span> × 100</span>
+        <span class="ex">10 su 50 → 10 : 50 × 100 = 20%</span>
+      </div>
+      <div class="f">
+        <span class="q">Cerco il totale</span>
+        <span class="eq"><span class="t">totale</span> = <span class="frac"><span class="p">parte</span><span class="r">%</span></span> × 100</span>
+        <span class="ex">10 è il 20% di? → 10 : 20 × 100 = 50</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-lab">
+    <h2 id="h-lab">Prova tu</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-parte" aria-selected="true" data-mode="parte">Cerco la parte</button>
+      <button role="tab" id="tab-pct" aria-selected="false" data-mode="pct">Cerco la %</button>
+      <button role="tab" id="tab-tot" aria-selected="false" data-mode="tot">Cerco il totale</button>
+    </div>
+    <p class="ask" id="ask"></p>
+    <div class="inputs" id="inputs"></div>
+    <div class="vis">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div class="hundred" id="hundred" aria-hidden="true"></div>
+        <span class="cap" id="hcap"></span>
+      </div>
+      <div class="side">
+        <div>
+          <div class="bar"><div id="barfill"></div></div>
+          <div class="barlab"><span id="blP"></span><span id="blT"></span></div>
+        </div>
+        <ol class="steps" id="steps"></ol>
+        <div class="result" id="result" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-eq">
+    <h2 id="h-eq">Percentuali da ricordare</h2>
+    <div class="tab-wrap">
+      <table>
+        <thead><tr><th>Percentuale</th><th>Frazione</th><th>Decimale</th><th>Vuol dire</th></tr></thead>
+        <tbody>
+          <tr><td>100%</td><td>1</td><td>1</td><td>tutto</td></tr>
+          <tr><td>50%</td><td>1/2</td><td>0,5</td><td>la metà: divido per 2</td></tr>
+          <tr><td>25%</td><td>1/4</td><td>0,25</td><td>un quarto: divido per 4</td></tr>
+          <tr><td>75%</td><td>3/4</td><td>0,75</td><td>tre quarti</td></tr>
+          <tr><td>20%</td><td>1/5</td><td>0,2</td><td>divido per 5</td></tr>
+          <tr><td>10%</td><td>1/10</td><td>0,1</td><td>divido per 10: sposto la virgola</td></tr>
+          <tr><td>1%</td><td>1/100</td><td>0,01</td><td>divido per 100</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tip"><strong>Trucco del 10%:</strong> il 10% di 80 è 8. Allora il 30% è 8 × 3 = 24, e il 5% è la metà di 8, cioè 4.</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  const defaults={parte:{a:50,b:20},pct:{a:10,b:50},tot:{a:10,b:20}};
+  const cfg={
+    parte:{ask:'Quanto è il <span class="r">%</span> di un <span class="t">totale</span>?',
+      la:['<span class="t">Totale</span>','a'],lb:['<span class="r">Percentuale</span> (%)','b']},
+    pct:{ask:'Che <span class="r">percentuale</span> è la <span class="p">parte</span> rispetto al <span class="t">totale</span>?',
+      la:['<span class="p">Parte</span>','a'],lb:['<span class="t">Totale</span>','b']},
+    tot:{ask:'La <span class="p">parte</span> è una certa <span class="r">%</span>. Quanto è il <span class="t">totale</span>?',
+      la:['<span class="p">Parte</span>','a'],lb:['<span class="r">Percentuale</span> (%)','b']}
+  };
+  let mode='parte';
+  const vals=JSON.parse(JSON.stringify(defaults));
+  const $=id=>document.getElementById(id);
+  const fmt=n=>{ if(!isFinite(n)) return '—'; const r=Math.round(n*100)/100; return r.toLocaleString('it-IT',{maximumFractionDigits:2}); };
+  const parse=s=>{ const v=parseFloat(String(s).replace(/\s/g,'').replace(',','.')); return isNaN(v)?null:v; };
+
+  const hundred=$('hundred');
+  for(let i=0;i<100;i++){ hundred.appendChild(document.createElement('i')); }
+
+  function buildInputs(){
+    const c=cfg[mode];
+    $('ask').innerHTML=c.ask;
+    $('inputs').innerHTML=
+      `<label for="in-a">${c.la[0]}<input id="in-a" inputmode="decimal" value="${fmt(vals[mode].a)}"></label>`+
+      `<label for="in-b">${c.lb[0]}<input id="in-b" inputmode="decimal" value="${fmt(vals[mode].b)}"></label>`;
+    ['a','b'].forEach(k=>$('in-'+k).addEventListener('input',e=>{ const v=parse(e.target.value); if(v!==null) vals[mode][k]=v; else vals[mode][k]=NaN; render(); }));
+    render();
+  }
+
+  function paint(p){
+    const cells=hundred.children; const pc=Math.max(0,Math.min(100,p));
+    for(let i=0;i<100;i++){
+      const el=cells[i]; el.className=''; el.style.removeProperty('--fill');
+      if(i+1<=Math.floor(pc)) el.className='on';
+      else if(i<pc){ el.className='half'; el.style.setProperty('--fill',((pc-i)*100)+'%'); }
+    }
+    $('hcap').innerHTML= p>100 ? `<span class="r">${fmt(p)}%</span>: più di tutto il totale` : `<span class="r">${fmt(p)}</span> quadretti su 100`;
+  }
+
+  function render(){
+    const {a,b}=vals[mode]; let parte,tot,p,steps=[],res,ok=isFinite(a)&&isFinite(b);
+    if(ok && mode==='parte'){ tot=a;p=b;parte=tot*p/100;
+      steps=[`Divido il totale per 100: ${fmt(tot)} : 100 = ${fmt(tot/100)} <span class="cap">(questo è l'1%)</span>`,
+             `Moltiplico per la percentuale: ${fmt(tot/100)} × ${fmt(p)} = ${fmt(parte)}`];
+      res=`Il ${fmt(p)}% di ${fmt(tot)} è <span class="p">${fmt(parte)}</span>`; }
+    if(ok && mode==='pct'){ parte=a;tot=b; if(tot===0){ok=false;} else { p=parte/tot*100;
+      steps=[`Divido la parte per il totale: ${fmt(parte)} : ${fmt(tot)} = ${fmt(parte/tot)}`,
+             `Moltiplico per 100: ${fmt(parte/tot)} × 100 = ${fmt(p)}`];
+      res=`${fmt(parte)} su ${fmt(tot)} è il <span class="r">${fmt(p)}%</span>`; } }
+    if(ok && mode==='tot'){ parte=a;p=b; if(p===0){ok=false;} else { tot=parte/p*100;
+      steps=[`Divido la parte per la percentuale: ${fmt(parte)} : ${fmt(p)} = ${fmt(parte/p)} <span class="cap">(questo è l'1%)</span>`,
+             `Moltiplico per 100: ${fmt(parte/p)} × 100 = ${fmt(tot)}`];
+      res=`${fmt(parte)} è il ${fmt(p)}% di <span class="t">${fmt(tot)}</span>`; } }
+
+    if(!ok){
+      $('steps').innerHTML=''; $('result').innerHTML='<span class="err">Scrivi due numeri (non zero al denominatore).</span>';
+      paint(0); $('barfill').style.width='0'; $('blP').textContent=''; $('blT').textContent=''; return;
+    }
+    $('steps').innerHTML=steps.map(s=>`<li><span>${s}</span></li>`).join('');
+    $('result').innerHTML=res;
+    paint(p);
+    $('barfill').style.width=Math.max(0,Math.min(100,p))+'%';
+    $('blP').innerHTML=`<span class="p">parte ${fmt(parte)}</span>`;
+    $('blT').innerHTML=`<span class="t">totale ${fmt(tot)}</span>`;
+  }
+
+  document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+    mode=b.dataset.mode;
+    document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
+    buildInputs();
+  }));
+  buildInputs();
+})();
+</script>
+</body>
+</html>

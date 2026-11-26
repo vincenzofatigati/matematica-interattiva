@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Multipli e divisori</title>
+<meta name="description" content="Divisori e multipli con rettangoli di piastrelle, divisione in gruppi con resto, salti e tabella del 100.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: un foglio di quaderno a quadretti, una colonna, quattro "esercizi" uno sotto l'altro */
+:root{
+  box-sizing:border-box; color-scheme:light;
+  --paper:#f7f9fc; --grid:#dbe5f1; --ink:#1d2a44; --muted:#5b6782;
+  --div:#d2343f; --div-soft:#fbe1e3;   /* penna rossa: divisori */
+  --mul:#1f8a5b; --mul-soft:#dcf2e6;   /* verde: multipli */
+  --rest:#e8a317; --card:#ffffff; --line:#c9d4e4;
+  --f-display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#141a26; --grid:#1f2838; --ink:#e7ecf5; --muted:#9aa6bf;
+  --div:#ff6b74; --div-soft:#3d1f25; --mul:#4fd18f; --mul-soft:#16342a;
+  --rest:#f5bd45; --card:#1b2231; --line:#2e3a50; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141a26; --grid:#1f2838; --ink:#e7ecf5; --muted:#9aa6bf;
+  --div:#ff6b74; --div-soft:#3d1f25; --mul:#4fd18f; --mul-soft:#16342a;
+  --rest:#f5bd45; --card:#1b2231; --line:#2e3a50; color-scheme:dark}
+
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+.wrap{max-width:860px;margin:0 auto;padding-block:28px 60px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:22px}
+.home{color:var(--ink);font-weight:700;text-decoration:none;opacity:.8}
+h1,h2{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+h1 .r{color:var(--div)} h1 .g{color:var(--mul)}
+h2{font-size:1.45rem;font-weight:800;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 small{font-family:var(--f-body);font-size:.85rem;font-weight:400;color:var(--muted)}
+p{margin:0;max-width:65ch}
+.lead{color:var(--muted)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+
+/* selettore numero */
+.picker{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.big{font-family:var(--f-display);font-weight:800;font-size:3.6rem;line-height:1;min-width:2.2ch;text-align:center;font-variant-numeric:tabular-nums}
+.btn{font:700 1.4rem var(--f-body);width:48px;height:48px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:active{transform:translateY(1px)}
+input[type=range]{flex:1;min-width:160px;accent-color:var(--ink);height:32px}
+:focus-visible{outline:3px solid var(--rest);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-variant-numeric:tabular-nums;font-weight:700;padding:4px 12px;border-radius:999px;border:2px solid currentColor}
+.chip.d{color:var(--div);background:var(--div-soft)}
+.chip.m{color:var(--mul);background:var(--mul-soft)}
+.chip small{font-weight:400;opacity:.8;margin-right:4px}
+.note{font-weight:700}
+.note.prime{color:var(--div)}
+
+/* rettangoli */
+.rects{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end}
+.rect{display:flex;flex-direction:column;gap:6px;align-items:flex-start;max-width:100%}
+.rect .scroll{overflow-x:auto;max-width:100%;padding-bottom:4px}
+.tiles{display:grid;gap:2px}
+.tile{width:var(--t);height:var(--t);border-radius:3px;background:var(--div)}
+.rect .lab{font-variant-numeric:tabular-nums;font-weight:700}
+.rect .lab b{color:var(--div)}
+
+/* divisione */
+.ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ctrl label{font-weight:700}
+.ctrl output{font-family:var(--f-display);font-weight:800;font-size:1.6rem;min-width:2ch;font-variant-numeric:tabular-nums}
+.groups{display:flex;flex-direction:column;gap:6px;overflow-x:auto}
+.grow{display:flex;gap:4px;align-items:center}
+.grow .tile{--t:20px;background:var(--mul);flex:none}
+.grow.rest .tile{background:var(--rest)}
+.grow .n{font-size:.8rem;color:var(--muted);width:2.4em;flex:none;font-variant-numeric:tabular-nums}
+.verdict{font-size:1.15rem;font-weight:700;padding:10px 14px;border-radius:10px;border:2px solid}
+.verdict.ok{color:var(--mul);background:var(--mul-soft)}
+.verdict.no{color:var(--ink);background:transparent;border-color:var(--rest)}
+.eq{font-variant-numeric:tabular-nums;font-family:var(--f-display);font-weight:800;font-size:1.5rem}
+
+/* tabella del 100 */
+.hundred{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:520px;width:100%}
+.cell{aspect-ratio:1;max-width:100%;display:grid;place-items:center;border-radius:6px;border:1.5px solid var(--line);
+  background:var(--card);color:var(--ink);font:700 clamp(.7rem,2.6vw,1rem) var(--f-body);font-variant-numeric:tabular-nums;cursor:pointer;padding:0}
+.cell.m{background:var(--mul);border-color:var(--mul);color:var(--card)}
+.cell.d{box-shadow:inset 0 0 0 3px var(--div)}
+.cell.cur{outline:3px solid var(--ink);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.92rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:18px;height:18px;border-radius:4px;display:inline-block;border:1.5px solid var(--line)}
+.sw.m{background:var(--mul);border-color:var(--mul)}
+.sw.d{box-shadow:inset 0 0 0 3px var(--div);background:var(--card)}
+.rule{border-left:4px solid var(--ink);padding-left:12px}
+@media (prefers-reduced-motion:no-preference){.tile{transition:background .2s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="../">← Tutte le pagine</a>
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <h1><span class="r">Divisori</span> e <span class="g">multipli</span></h1>
+    <p class="lead">Scegli un numero. Lo costruiamo con le piastrelle, lo dividiamo in gruppi e lo cerchiamo nella tabella del 100.</p>
+  </header>
+
+  <section class="card" aria-label="Scegli il numero">
+    <div class="picker">
+      <button class="btn" id="minus" aria-label="Diminuisci">−</button>
+      <div class="big" id="nBig">12</div>
+      <button class="btn" id="plus" aria-label="Aumenta">+</button>
+      <input type="range" id="n" min="1" max="100" value="12" aria-label="Numero">
+    </div>
+    <p class="rule"><b class="r" style="color:var(--div)">Divisore</b>: un numero che entra nel nostro numero un numero esatto di volte, senza resto.<br>
+    <b style="color:var(--mul)">Multiplo</b>: quello che ottieni moltiplicando il numero per 1, 2, 3, 4…</p>
+  </section>
+
+  <section class="card">
+    <h2>1 · I rettangoli <small>ogni rettangolo dà due divisori</small></h2>
+    <p>Prova a mettere <b id="t1">12</b> piastrelle in un rettangolo pieno, senza buchi. Le misure dei lati sono i divisori.</p>
+    <div class="rects" id="rects"></div>
+    <div class="chips" id="divChips"></div>
+    <p class="note" id="primeNote"></p>
+  </section>
+
+  <section class="card">
+    <h2>2 · Dividi in gruppi <small>c'è resto o no?</small></h2>
+    <div class="ctrl">
+      <label for="k">Gruppi da</label>
+      <input type="range" id="k" min="1" max="12" value="5">
+      <output id="kOut">5</output>
+    </div>
+    <div class="eq" id="eq"></div>
+    <div class="groups" id="groups"></div>
+    <div class="verdict" id="verdict"></div>
+  </section>
+
+  <section class="card">
+    <h2>3 · I salti <small>i primi dieci multipli</small></h2>
+    <p>Parti da 0 e salta sempre della stessa lunghezza: dove atterri c'è un multiplo.</p>
+    <div class="chips" id="mulChips"></div>
+  </section>
+
+  <section class="card">
+    <h2>4 · La tabella del 100 <small>tocca un numero per sceglierlo</small></h2>
+    <div class="legend">
+      <span><i class="sw m"></i>multipli di <b id="t2">12</b></span>
+      <span><i class="sw d"></i>divisori di <b id="t3">12</b></span>
+    </div>
+    <div class="hundred" id="hundred"></div>
+    <p>Guarda bene: il numero scelto è l'unico che è <b>sia</b> multiplo <b>sia</b> divisore di se stesso. I divisori sono pochi e stanno tutti prima; i multipli continuano all'infinito.</p>
+  </section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const nIn=$('n'), kIn=$('k');
+let n=12;
+
+function divisors(x){const d=[];for(let i=1;i<=x;i++) if(x%i===0) d.push(i);return d;}
+
+// tabella del 100
+const H=$('hundred'); const cells=[];
+for(let i=1;i<=100;i++){const b=document.createElement('button');b.className='cell';b.textContent=i;b.id='c'+i;
+  b.setAttribute('aria-label','Scegli '+i);b.onclick=()=>setN(i);H.appendChild(b);cells.push(b);}
+
+function renderRects(){
+  const R=$('rects'); R.innerHTML='';
+  const pairs=[]; for(let a=1;a*a<=n;a++) if(n%a===0) pairs.push([a,n/a]);
+  const t = n>60?8:n>30?11:14;
+  pairs.forEach(([a,b])=>{
+    const box=document.createElement('div');box.className='rect';
+    const sc=document.createElement('div');sc.className='scroll';
+    const g=document.createElement('div');g.className='tiles';g.style.setProperty('--t',t+'px');
+    g.style.gridTemplateColumns=`repeat(${b},${t}px)`;
+    for(let i=0;i<n;i++){const s=document.createElement('i');s.className='tile';g.appendChild(s);}
+    sc.appendChild(g);
+    const l=document.createElement('div');l.className='lab';
+    l.innerHTML=`<b>${a}</b> × <b>${b}</b> = ${n}`;
+    box.append(sc,l);R.appendChild(box);
+  });
+  const ds=divisors(n);
+  $('divChips').innerHTML='<span style="font-weight:700;align-self:center">Divisori di '+n+':</span>'+ds.map(d=>`<span class="chip d">${d}</span>`).join('');
+  const pn=$('primeNote');
+  if(n===1){pn.className='note';pn.textContent='1 ha un solo divisore: se stesso. Non è né primo né composto.';}
+  else if(ds.length===2){pn.className='note prime';pn.textContent=`${n} è un numero primo: si può fare solo il rettangolo lungo 1 × ${n}.`;}
+  else {pn.className='note';pn.textContent=`${n} ha ${ds.length} divisori: è un numero composto.`;}
+}
+
+function renderGroups(){
+  const k=+kIn.value; $('kOut').textContent=k;
+  const q=Math.floor(n/k), r=n%k;
+  const G=$('groups'); G.innerHTML='';
+  for(let i=0;i<q;i++){G.appendChild(row(k,false,i+1));}
+  if(r) G.appendChild(row(r,true));
+  $('eq').textContent = r? `${n} : ${k} = ${q} resto ${r}` : `${n} : ${k} = ${q}`;
+  const v=$('verdict');
+  if(r===0){v.className='verdict ok';v.innerHTML=`Nessuna piastrella avanza. <b>${k}</b> è un divisore di ${n}, e ${n} è un multiplo di ${k} (${k} × ${q}).`;}
+  else{v.className='verdict no';v.innerHTML=`Avanzano <b>${r}</b> piastrelle (in giallo). ${k} non è un divisore di ${n}.`;}
+}
+function row(len,rest,idx){const d=document.createElement('div');d.className='grow'+(rest?' rest':'');
+  const lab=document.createElement('span');lab.className='n';lab.textContent=rest?'resto':idx+'°';d.appendChild(lab);
+  for(let i=0;i<len;i++){const s=document.createElement('i');s.className='tile';d.appendChild(s);}return d;}
+
+function renderMul(){
+  $('mulChips').innerHTML=Array.from({length:10},(_,i)=>`<span class="chip m"><small>${n}×${i+1}</small>${n*(i+1)}</span>`).join('');
+}
+function renderHundred(){
+  cells.forEach((c,i)=>{const v=i+1;c.classList.toggle('m',v%n===0);c.classList.toggle('d',n%v===0);c.classList.toggle('cur',v===n);});
+}
+function setN(v){
+  n=Math.max(1,Math.min(100,v)); nIn.value=n; $('nBig').textContent=n;
+  ['t1','t2','t3'].forEach(id=>$(id).textContent=n);
+  kIn.max=Math.max(2,n); if(+kIn.value>n) kIn.value=Math.min(n, Math.max(2,Math.round(n/2)));
+  renderRects();renderGroups();renderMul();renderHundred();
+}
+nIn.oninput=()=>setN(+nIn.value);
+kIn.oninput=renderGroups;
+$('minus').onclick=()=>setN(n-1);$('plus').onclick=()=>setN(n+1);
+setN(12);
+</script>
+</body>
+</html>

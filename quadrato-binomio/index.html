@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadrato di binomio — calcolatore grafico</title>
+<meta name="description" content="Sviluppo passo passo del quadrato di binomio con interpretazione geometrica ed esercizi di allenamento.">
+<style>
+  :root{
+    --bg:#f7f6f2; --card:#fff; --ink:#1f2328; --muted:#5f6670; --line:#dcd9d0;
+    --a:#3b6fd6; --a-bg:#dbe6fb; --ab:#d9822b; --ab-bg:#fbe7d2; --b:#2e9e6b; --b-bg:#d6f1e3;
+    --neg:#c94a4a; --neg-bg:#f8dcdc; --cor:#7d55c7; --cor-bg:#e8defa; --accent:#1f2328;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#16181b; --card:#1f2226; --ink:#eceae4; --muted:#a3a8b0; --line:#363a40;
+      --a:#7ea4ef; --a-bg:#24365a; --ab:#f0a75e; --ab-bg:#4a3420; --b:#5fcf9b; --b-bg:#1d4232;
+      --neg:#ef8484; --neg-bg:#4d2626; --cor:#b294ef; --cor-bg:#3a2d57; --accent:#eceae4;}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+  .home{display:inline-block;margin-bottom:8px;color:var(--a);font-weight:600;text-decoration:none}
+  h1{font-size:1.35rem;margin:4px 0 2px}
+  .sub{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .tabs{display:flex;gap:6px;margin-bottom:14px}
+  .tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+  .tabs button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+  .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.4rem;font-weight:600}
+  .row input{width:96px;font:inherit;font-size:1.2rem;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
+  .row input:focus{outline:none;border-color:var(--a)}
+  .row select{font:inherit;font-size:1.2rem;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+  .hint{color:var(--muted);font-size:.85rem;margin-top:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 11px;font:inherit;font-size:.9rem;cursor:pointer}
+  .err{color:var(--neg);font-weight:600;margin-top:8px;min-height:1.2em}
+  .rule{font-size:1.15rem;text-align:center;padding:10px;border-radius:10px;background:var(--bg);margin-bottom:12px}
+  .step{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+  .step:first-of-type{border-top:none}
+  .dot{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;color:#fff}
+  .step .lbl{font-size:.85rem;color:var(--muted)}
+  .step .math{font-size:1.15rem}
+  .result{margin-top:10px;padding:12px;border-radius:12px;border:2px solid var(--accent);font-size:1.35rem;font-weight:700;text-align:center}
+  .note{font-size:.88rem;color:var(--muted);margin-top:8px}
+  .warn{font-size:.95rem;margin-top:10px;padding:10px;border-radius:10px;background:var(--neg-bg)}
+  svg{width:100%;height:auto;display:block;max-width:420px;margin:0 auto}
+  .legend{display:grid;gap:6px;margin-top:12px;font-size:.95rem}
+  .legend div{display:flex;gap:8px;align-items:center}
+  .sw{width:16px;height:16px;border-radius:4px;flex:none;border:1px solid rgba(0,0,0,.15)}
+  .btn{font:inherit;font-weight:600;padding:10px 16px;border-radius:10px;border:none;background:var(--accent);color:var(--bg);cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .ans{width:100%;font:inherit;font-size:1.15rem;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin:10px 0}
+  .q{font-size:1.6rem;font-weight:700;text-align:center;margin:6px 0}
+  .ok{color:var(--b);font-weight:700}
+  .ko{color:var(--neg);font-weight:700}
+  .score{float:right;color:var(--muted);font-size:.9rem}
+  .hidden{display:none}
+  h2{font-size:1.05rem;margin:0 0 10px}
+</style>
+</head>
+<body>
+<main>
+  <a class="home" href="../">← Tutte le pagine</a>
+  <h1>Quadrato di binomio</h1>
+  <p class="sub">Scrivi i due termini: lo sviluppo si calcola passo per passo e il quadrato si disegna diviso in aree.</p>
+
+  <div class="tabs">
+    <button id="tCalc" class="on">Calcola</button>
+    <button id="tEx">Esercitati</button>
+  </div>
+
+  <!-- CALCOLA -->
+  <section id="calc">
+    <div class="card">
+      <div class="row">
+        <span>(</span><input id="inA" value="x" aria-label="primo termine" autocomplete="off">
+        <select id="op" aria-label="segno"><option>+</option><option>−</option></select>
+        <input id="inB" value="2" aria-label="secondo termine" autocomplete="off"><span>)²</span>
+      </div>
+      <div class="hint">Esempi di termini: <b>x</b>, <b>3a</b>, <b>2xy</b>, <b>x^2</b>, <b>1/2b</b>, <b>5</b></div>
+      <div class="chips" id="chips"></div>
+      <div class="err" id="err"></div>
+    </div>
+
+    <div class="card" id="outAlg">
+      <h2>Sviluppo algebrico</h2>
+      <div class="rule" id="rule"></div>
+      <div id="steps"></div>
+      <div class="result" id="res"></div>
+      <div class="note" id="resNote"></div>
+    </div>
+
+    <div class="card" id="outGeo">
+      <h2>Interpretazione grafica</h2>
+      <div id="svgWrap"></div>
+      <div class="legend" id="legend"></div>
+      <div class="note">Le misure del disegno sono indicative: servono a vedere le parti, non a misurarle.</div>
+    </div>
+  </section>
+
+  <!-- ESERCITATI -->
+  <section id="ex" class="hidden">
+    <div class="card">
+      <span class="score" id="score">0 / 0</span>
+      <h2>Sviluppa</h2>
+      <div class="q" id="qText"></div>
+      <input class="ans" id="ans" placeholder="es. x^2+4x+4" autocomplete="off" autocapitalize="off">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="check">Controlla</button>
+        <button class="btn ghost" id="show">Mostra soluzione</button>
+        <button class="btn ghost" id="next">Nuovo</button>
+      </div>
+      <div id="fb" style="margin-top:12px"></div>
+      <div class="note">Scrivi le potenze con ^ (x^2) oppure con ². Non serve il segno ·</div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const UNSUP=Object.fromEntries(Object.entries(SUP).map(([k,v])=>[v,k]));
+const sup=n=>String(n).split('').map(c=>SUP[c]).join('');
+const $=id=>document.getElementById(id);
+
+/* ---------- frazioni ---------- */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}
+function fr(n,d=1){if(d<0){n=-n;d=-d}const g=gcd(n,d);return{n:n/g,d:d/g}}
+const fmul=(a,b)=>fr(a.n*b.n,a.d*b.d);
+const fadd=(a,b)=>fr(a.n*b.d+b.n*a.d,a.d*b.d);
+const fval=f=>f.n/f.d;
+function parseNum(s){
+  if(s.includes('/')){const[a,b]=s.split('/');return fr(+a,+b)}
+  if(s.includes('.')){const k=s.split('.')[1].length;return fr(Math.round(parseFloat(s)*10**k),10**k)}
+  return fr(+s,1);
+}
+
+/* ---------- monomi ---------- */
+function norm(raw){
+  return raw.replace(/\s+/g,'').replace(/,/g,'.').replace(/[·*]/g,'').replace(/[−–]/g,'-')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+[...m].map(c=>UNSUP[c]).join(''));
+}
+function parseMono(raw){
+  const s=norm(raw);
+  const m=s.match(/^([+-]?)(\d+(?:\.\d+)?(?:\/\d+)?)?((?:[a-zA-Z](?:\^\d+)?)*)$/);
+  if(!m||(!m[2]&&!m[3]))return null;
+  let c=m[2]?parseNum(m[2]):fr(1);
+  if(!isFinite(c.n)||c.d===0)return null;
+  if(m[1]==='-')c=fr(-c.n,c.d);
+  const vars={};
+  for(const v of m[3].matchAll(/([a-zA-Z])(?:\^(\d+))?/g)){vars[v[1]]=(vars[v[1]]||0)+(v[2]?+v[2]:1)}
+  for(const k in vars)if(vars[k]===0)delete vars[k];
+  return{c,vars};
+}
+function mmul(a,b){
+  const vars={...a.vars};
+  for(const k in b.vars)vars[k]=(vars[k]||0)+b.vars[k];
+  return{c:fmul(a.c,b.c),vars};
+}
+const neg=m=>({c:fr(-m.c.n,m.c.d),vars:{...m.vars}});
+const key=m=>Object.keys(m.vars).sort().map(k=>k+m.vars[k]).join('');
+const varStr=v=>Object.keys(v).sort().map(k=>k+(v[k]>1?sup(v[k]):'')).join('');
+function coefStr(f){const n=Math.abs(f.n);return f.d===1?String(n):n+'/'+f.d}
+function absStr(m){
+  if(m.c.n===0)return'0';
+  const vs=varStr(m.vars);
+  const one=Math.abs(m.c.n)===1&&m.c.d===1;
+  if(!vs)return coefStr(m.c);
+  return (one?'':coefStr(m.c))+vs;
+}
+function term(m,first){
+  const s=absStr(m), n=m.c.n<0;
+  if(first)return(n?'−':'')+s;
+  return(n?' − ':' + ')+s;
+}
+const paren=m=>{const s=absStr(m);const simple=m.c.n>0&&m.c.d===1&&(Object.keys(m.vars).length===0||Math.abs(m.c.n)===1)&&Object.keys(m.vars).length<=1&&!Object.values(m.vars).some(e=>e>1);return simple?s:'('+(m.c.n<0?'−':'')+s+')'};
+function polyStr(ms){
+  const t=ms.filter(m=>m.c.n!==0);
+  if(!t.length)return'0';
+  return t.map((m,i)=>term(m,i===0)).join('');
+}
+function combine(ms){
+  const map=new Map();
+  for(const m of ms){const k=key(m);map.set(k,map.has(k)?{c:fadd(map.get(k).c,m.c),vars:m.vars}:{c:m.c,vars:{...m.vars}})}
+  return[...map.values()].filter(m=>m.c.n!==0);
+}
+function parsePoly(raw){
+  let s=norm(raw);
+  if(!s)return null;
+  const parts=s.replace(/(?<!\^)([+-])/g,' $1').trim().split(' ').filter(Boolean);
+  const ms=[];
+  for(const p of parts){const m=parseMono(p);if(!m)return null;ms.push(m)}
+  return combine(ms);
+}
+function samePoly(p,q){
+  if(p.length!==q.length)return false;
+  const m=new Map(p.map(x=>[key(x),x.c]));
+  return q.every(x=>{const c=m.get(key(x));return c&&c.n===x.c.n&&c.d===x.c.d});
+}
+
+/* ---------- calcolo ---------- */
+function expand(a,b){ // b già con il segno
+  const sq1=mmul(a,a), dp=mmul({c:fr(2),vars:{}},mmul(a,b)), sq2=mmul(b,b);
+  return{sq1,dp,sq2};
+}
+
+/* ---------- disegno ---------- */
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function rect(x,y,w,h,fill,stroke,extra=''){return`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="2" ${extra}/>`}
+function label(x,y,t,size,color,weight=700){return`<text x="${x}" y="${y}" font-size="${size}" fill="${color}" font-weight="${weight}" text-anchor="middle" dominant-baseline="middle" font-family="system-ui,sans-serif">${t}</text>`}
+const fs=(w,h,t)=>Math.max(9,Math.min(18,Math.min(w,h)/3.2,(w*1.6)/Math.max(2,t.length)));
+
+function drawSum(A,B,va,vb){
+  const S=300,o=34;
+  const r=Math.min(3,Math.max(1/3,vb/va));
+  const P=S/(1+r),Q=S-P;
+  const sA=absStr(mmul(A,A)),sB=absStr(mmul(B,B)),sAB=absStr(mmul(A,B));
+  const la=absStr(A),lb=absStr(B);
+  let g='';
+  g+=rect(o,o,P,P,css('--a-bg'),css('--a'));
+  g+=rect(o+P,o,Q,P,css('--ab-bg'),css('--ab'));
+  g+=rect(o,o+P,P,Q,css('--ab-bg'),css('--ab'));
+  g+=rect(o+P,o+P,Q,Q,css('--b-bg'),css('--b'));
+  g+=label(o+P/2,o+P/2,sA,fs(P,P,sA),css('--a'));
+  g+=label(o+P+Q/2,o+P/2,sAB,fs(Q,P,sAB),css('--ab'));
+  g+=label(o+P/2,o+P+Q/2,sAB,fs(P,Q,sAB),css('--ab'));
+  g+=label(o+P+Q/2,o+P+Q/2,sB,fs(Q,Q,sB),css('--b'));
+  // lati
+  g+=label(o+P/2,o-14,la,15,css('--a'));g+=label(o+P+Q/2,o-14,lb,15,css('--b'));
+  g+=label(o-16,o+P/2,la,15,css('--a'));g+=label(o-16,o+P+Q/2,lb,15,css('--b'));
+  $('svgWrap').innerHTML=`<svg viewBox="0 0 ${S+o+10} ${S+o+10}" role="img" aria-label="Quadrato di lato a più b diviso in quattro parti">${g}</svg>`;
+  $('legend').innerHTML=
+   `<div><span class="sw" style="background:var(--a-bg);border-color:var(--a)"></span>quadrato del primo: ${sA}</div>
+    <div><span class="sw" style="background:var(--ab-bg);border-color:var(--ab)"></span>due rettangoli uguali: ${sAB} + ${sAB} = doppio prodotto</div>
+    <div><span class="sw" style="background:var(--b-bg);border-color:var(--b)"></span>quadrato del secondo: ${sB}</div>
+    <div style="margin-top:4px">Il lato del quadrato grande è <b>${la} + ${lb}</b>: la sua area è la somma delle quattro parti.</div>`;
+}
+
+function drawDiff(L,Sm,swapped){
+  const S=300,o=34;
+  const vl=Math.abs(fval(L.c)),vs=Math.abs(fval(Sm.c));
+  const r=Math.min(.7,Math.max(.22,vs/vl));
+  const P=S,Q=S*r,D=P-Q;
+  const ll=absStr(L),ls=absStr(Sm);
+  const sL=absStr(mmul(L,L)),sS=absStr(mmul(Sm,Sm)),sLS=absStr(mmul(L,Sm));
+  const res='('+ll+' − '+ls+')²';
+  let g='';
+  g+=rect(o,o,P,P,'none',css('--muted'),'stroke-dasharray="6 4"');
+  g+=rect(o,o,D,D,css('--b-bg'),css('--b'));
+  g+=rect(o+D,o,Q,D,css('--neg-bg'),css('--neg'));
+  g+=rect(o,o+D,D,Q,css('--neg-bg'),css('--neg'));
+  g+=rect(o+D,o+D,Q,Q,css('--cor-bg'),css('--cor'));
+  g+=label(o+D/2,o+D/2,res,fs(D,D,res),css('--b'));
+  g+=label(o+D+Q/2,o+D/2,'−',Math.min(28,Q/2),css('--neg'));
+  g+=label(o+D/2,o+D+Q/2,'−',Math.min(28,Q/2),css('--neg'));
+  g+=label(o+D+Q/2,o+D+Q/2,sS,fs(Q,Q,sS),css('--cor'));
+  g+=label(o+D/2,o-14,ll+' − '+ls,14,css('--b'));g+=label(o+D+Q/2,o-14,ls,14,css('--cor'));
+  g+=`<text x="${o-16}" y="${o+D/2}" font-size="14" fill="${css('--b')}" font-weight="700" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 ${o-16} ${o+D/2})" font-family="system-ui,sans-serif">${ll} − ${ls}</text>`;
+  g+=label(o-16,o+D+Q/2,ls,14,css('--cor'));
+  $('svgWrap').innerHTML=`<svg viewBox="0 0 ${S+o+10} ${S+o+10}" role="img" aria-label="Quadrato di lato a meno b ricavato dal quadrato di lato a">${g}</svg>`;
+  $('legend').innerHTML=
+   `<div><span class="sw" style="border:2px dashed var(--muted)"></span>parti dal quadrato grande di lato ${ll}: area ${sL}</div>
+    <div><span class="sw" style="background:var(--neg-bg);border-color:var(--neg)"></span>togli due strisce (${ls} × ${ll}): − ${sLS} − ${sLS}</div>
+    <div><span class="sw" style="background:var(--cor-bg);border-color:var(--cor)"></span>l'angolino ${sS} è stato tolto due volte: lo riaggiungi una volta, + ${sS}</div>
+    <div><span class="sw" style="background:var(--b-bg);border-color:var(--b)"></span>resta il quadrato di lato ${ll} − ${ls}</div>`
+   +(swapped?`<div class="note">Ho disegnato (${ll} − ${ls})² perché è uguale al tuo: un quadrato non cambia se inverti l'ordine della sottrazione.</div>`:'');
+}
+
+/* ---------- aggiornamento ---------- */
+function update(){
+  const a=parseMono($('inA').value), b0=parseMono($('inB').value);
+  const minus=$('op').value==='−';
+  if(!a||!b0){
+    $('err').textContent=!a?'Non capisco il primo termine.':'Non capisco il secondo termine.';
+    $('outAlg').style.opacity=$('outGeo').style.opacity=.35;return;
+  }
+  if(a.c.n===0||b0.c.n===0){$('err').textContent='Un termine vale zero: non è un binomio.';$('outAlg').style.opacity=$('outGeo').style.opacity=.35;return}
+  $('err').textContent='';$('outAlg').style.opacity=$('outGeo').style.opacity=1;
+  const b=minus?neg(b0):b0;
+  const{sq1,dp,sq2}=expand(a,b);
+  const isDiff=(a.c.n<0)!==(b.c.n<0);
+  $('rule').innerHTML=isDiff?'(a − b)² = a² <b style="color:var(--neg)">− 2ab</b> + b²':'(a + b)² = a² + 2ab + b²';
+  const pa=paren(a), pb=paren(b);
+  $('steps').innerHTML=
+   `<div class="step"><span class="dot" style="background:var(--a)">1</span><div><div class="lbl">Quadrato del primo termine</div><div class="math">${pa}² = <b>${term(sq1,true)}</b></div></div></div>
+    <div class="step"><span class="dot" style="background:var(--ab)">2</span><div><div class="lbl">Doppio prodotto del primo per il secondo</div><div class="math">2 · ${pa} · ${pb} = <b>${term(dp,true)}</b></div></div></div>
+    <div class="step"><span class="dot" style="background:var(--b)">3</span><div><div class="lbl">Quadrato del secondo termine</div><div class="math">${pb}² = <b>${term(sq2,true)}</b></div></div></div>`;
+  const comb=combine([sq1,dp,sq2]);
+  const raw=polyStr([sq1,dp,sq2]);
+  $('res').textContent='('+term(a,true)+(b.c.n<0?' − ':' + ')+absStr(b)+')² = '+polyStr(comb);
+  let note='I quadrati sono sempre positivi; il segno del doppio prodotto dipende dai segni dei due termini.';
+  if(comb.length<3)note='Attenzione: i due termini sono simili, quindi i risultati si sommano: '+raw+' = '+polyStr(comb)+'.';
+  $('resNote').textContent=note;
+  // grafica
+  if(key(a)===key(b)){
+    $('svgWrap').innerHTML='';$('legend').innerHTML='<div class="warn">I due termini sono simili: il binomio è in realtà un monomio, quindi il disegno non serve.</div>';return;
+  }
+  const A={c:fr(Math.abs(a.c.n),a.c.d),vars:a.vars}, B={c:fr(Math.abs(b.c.n),b.c.d),vars:b.vars};
+  if(!isDiff){drawSum(A,B,fval(A.c),fval(B.c))}
+  else{
+    const va=fval(A.c),vb=fval(B.c);
+    if(va>=vb)drawDiff(A,B,a.c.n<0); else drawDiff(B,A,a.c.n>0);
+  }
+}
+
+/* ---------- esempi ---------- */
+const EX=[['x','+','2'],['x','−','3'],['2a','+','b'],['3x','−','2y'],['x^2','+','1'],['1/2a','−','4']];
+$('chips').innerHTML=EX.map((e,i)=>`<button data-i="${i}">(${e[0].replace('^2','²')} ${e[1]} ${e[2]})²</button>`).join('');
+$('chips').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;const[x,o,y]=EX[i];$('inA').value=x;$('op').value=o;$('inB').value=y;update()};
+['inA','inB'].forEach(id=>$(id).addEventListener('input',update));
+$('op').addEventListener('change',update);
+try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',update)}catch(e){}
+
+/* ---------- tabs ---------- */
+function tab(t){$('calc').classList.toggle('hidden',t!=='calc');$('ex').classList.toggle('hidden',t!=='ex');$('tCalc').classList.toggle('on',t==='calc');$('tEx').classList.toggle('on',t==='ex')}
+$('tCalc').onclick=()=>tab('calc');$('tEx').onclick=()=>{tab('ex');if(!cur)newQ()};
+
+/* ---------- esercizi ---------- */
+const FIRST=['x','2x','3x','a','2a','y','3y','4x','5a','x^2','2b'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let cur=null,ok=0,tot=0,answered=false;
+function newQ(){
+  const a=parseMono(pick(FIRST));
+  const letter=Object.keys(a.vars)[0];
+  const others=['y','b','a','x'].filter(l=>l!==letter);
+  const second=Math.random()<.6?String(1+Math.floor(Math.random()*6)):(pick(['','2','3'])+pick(others));
+  const b0=parseMono(second), minus=Math.random()<.5;
+  const b=minus?neg(b0):b0;
+  const{sq1,dp,sq2}=expand(a,b);
+  cur={a,b,sol:combine([sq1,dp,sq2]),parts:[sq1,dp,sq2]};
+  $('qText').textContent='('+absStr(a)+(minus?' − ':' + ')+absStr(b0)+')²';
+  $('ans').value='';$('fb').innerHTML='';answered=false;
+}
+function showSol(prefix=''){
+  const[s1,d,s2]=cur.parts;
+  $('fb').innerHTML=prefix+`<div class="note" style="font-size:1rem;color:var(--ink)">
+   <div>1. quadrato del primo: <b>${term(s1,true)}</b></div>
+   <div>2. doppio prodotto: 2 · ${paren(cur.a)} · ${paren(cur.b)} = <b>${term(d,true)}</b></div>
+   <div>3. quadrato del secondo: <b>${term(s2,true)}</b></div>
+   <div style="margin-top:6px">Risultato: <b>${polyStr(cur.sol)}</b></div></div>`;
+}
+$('check').onclick=()=>{
+  const p=parsePoly($('ans').value);
+  if(!p){$('fb').innerHTML='<span class="ko">Non riesco a leggere la risposta. Scrivi ad esempio x^2+4x+4</span>';return}
+  const good=samePoly(p,cur.sol);
+  if(!answered){tot++;if(good)ok++;answered=true;$('score').textContent=ok+' / '+tot}
+  if(good){$('fb').innerHTML='<span class="ok">Giusto! ✔</span>'}
+  else{
+    let tip='';
+    const hasDp=p.some(m=>key(m)===key(cur.parts[1]));
+    if(!hasDp)tip=' Ti manca il doppio prodotto?';
+    else{const d=p.find(m=>key(m)===key(cur.parts[1]));if(d&&Math.sign(d.c.n)!==Math.sign(cur.parts[1].c.n))tip=' Controlla il segno del doppio prodotto.'}
+    $('fb').innerHTML='<span class="ko">Non ancora.'+tip+'</span>';
+  }
+};
+$('ans').addEventListener('keydown',e=>{if(e.key==='Enter')$('check').click()});
+$('show').onclick=()=>{if(!answered){tot++;answered=true;$('score').textContent=ok+' / '+tot}showSol()};
+$('next').onclick=newQ;
+
+update();
+})();
+</script>
+</body>
+</html>
