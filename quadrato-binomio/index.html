@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quadrato di binomio — calcolatore grafico</title>
-<meta name="description" content="Sviluppo passo passo del quadrato di binomio con interpretazione geometrica ed esercizi di allenamento.">
+<title>Prodotti notevoli — calcolatore grafico</title>
+<meta name="description" content="Sviluppo passo passo dei prodotti notevoli con interpretazione geometrica ed esercizi di allenamento.">
 <style>
   :root{
     --bg:#f7f6f2; --card:#fff; --ink:#1f2328; --muted:#5f6670; --line:#dcd9d0;
@@ -56,15 +56,15 @@
   .score{float:right;color:var(--muted);font-size:.9rem}
   .hidden{display:none}
   h2{font-size:1.05rem;margin:0 0 10px}
-</style>
+#modes button[aria-pressed="true"]{border:2px solid var(--ab);font-weight:bold}</style>
 </head>
 <body>
 <main>
   <a class="home" href="../">← Tutte le pagine</a>
-  <h1>Quadrato di binomio</h1>
-  <p class="sub">Scrivi i due termini: lo sviluppo si calcola passo per passo e il quadrato si disegna diviso in aree.</p>
+  <h1>Prodotti notevoli</h1>
+  <p class="sub">Scegli un prodotto, osserva le aree e prova a svilupparlo.</p>
 
-  <div class="tabs">
+  <div class="chips" id="modes"><button id="square" aria-pressed="true">Quadrato di binomio</button><button id="pair" aria-pressed="false">Somma per differenza</button></div><div class="tabs">
     <button id="tCalc" class="on">Calcola</button>
     <button id="tEx">Esercitati</button>
   </div>
@@ -75,7 +75,7 @@
       <div class="row">
         <span>(</span><input id="inA" value="x" aria-label="primo termine" autocomplete="off">
         <select id="op" aria-label="segno"><option>+</option><option>−</option></select>
-        <input id="inB" value="2" aria-label="secondo termine" autocomplete="off"><span>)²</span>
+        <input id="inB" value="2" aria-label="secondo termine" autocomplete="off"><span id="ending">)²</span>
       </div>
       <div class="hint">Esempi di termini: <b>x</b>, <b>3a</b>, <b>2xy</b>, <b>x^2</b>, <b>1/2b</b>, <b>5</b></div>
       <div class="chips" id="chips"></div>
@@ -267,6 +267,27 @@ function drawDiff(L,Sm,swapped){
 }
 
 /* ---------- aggiornamento ---------- */
+let paired=false;
+function expression(a,b){
+  return '('+term(a,true)+term(b,false)+')('+term(a,true)+term(neg(b),false)+')';
+}
+function renderPair(a,b){
+  const first=mmul(a,a), second=mmul(b,b), mixed=mmul(a,b);
+  const result=polyStr(combine([first,neg(second)]));
+  $('ending').textContent=')('+term(a,true)+term(neg(b),false)+')';
+  $('rule').textContent='(a + b)(a − b) = a² − b²';
+  const rows=[['Moltiplica il primo termine per la seconda parentesi',polyStr([first,neg(mixed)])],['Moltiplica il secondo termine per la stessa parentesi',polyStr([mixed,neg(second)])],['Somma i prodotti misti',polyStr([neg(mixed),mixed])+' = 0']];
+  $('steps').innerHTML=rows.map(([title,value],i)=>'<div class="step"><span class="dot" style="background:var(--'+['a','ab','b'][i]+')">'+(i+1)+'</span><div><div class="lbl">'+title+'</div><div class="math">'+value+'</div></div></div>').join('');
+  $('res').textContent=expression(a,b)+' = '+result;
+  $('resNote').textContent='Puoi leggere la formula anche al contrario per scomporre una differenza di quadrati.';
+  const blue=css('--a'),green=css('--b'),red=css('--neg');
+  const tile=(x,y,w,h,color,fill)=>rect(x,y,w,h,css(fill),color);
+  let g=tile(25,28,135,90,blue,'--a-bg')+tile(25,118,90,45,green,'--b-bg')+rect(115,118,45,45,'none',red,'stroke-dasharray="4 3"');
+  g+=label(92,15,'a',14,blue)+label(138,140,'b²',13,red);
+  g+=tile(25,212,135,90,blue,'--a-bg')+tile(160,212,45,90,green,'--b-bg')+label(115,198,'a + b',14,blue)+label(236,257,'a − b',14,green);
+  $('svgWrap').innerHTML='<svg viewBox="0 0 270 320" role="img" aria-label="Dal quadrato con un angolo rimosso al rettangolo di uguale area">'+g+'</svg>';
+  $('legend').textContent='Per a > b > 0, togli dal quadrato di lato a il quadratino di lato b. Ruota la striscia verde e accostala alla parte blu. Il rettangolo ha lati a + b e a − b e conserva l’area a² − b².';
+}
 function update(){
   const a=parseMono($('inA').value), b0=parseMono($('inB').value);
   const minus=$('op').value==='−';
@@ -276,6 +297,7 @@ function update(){
   }
   if(a.c.n===0||b0.c.n===0){$('err').textContent='Un termine vale zero: non è un binomio.';$('outAlg').style.opacity=$('outGeo').style.opacity=.35;return}
   $('err').textContent='';$('outAlg').style.opacity=$('outGeo').style.opacity=1;
+  if(paired){renderPair(a,b0);return}
   const b=minus?neg(b0):b0;
   const{sq1,dp,sq2}=expand(a,b);
   const isDiff=(a.c.n<0)!==(b.c.n<0);
@@ -306,7 +328,7 @@ function update(){
 /* ---------- esempi ---------- */
 const EX=[['x','+','2'],['x','−','3'],['2a','+','b'],['3x','−','2y'],['x^2','+','1'],['1/2a','−','4']];
 $('chips').innerHTML=EX.map((e,i)=>`<button data-i="${i}">(${e[0].replace('^2','²')} ${e[1]} ${e[2]})²</button>`).join('');
-$('chips').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;const[x,o,y]=EX[i];$('inA').value=x;$('op').value=o;$('inB').value=y;update()};
+$('chips').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;const[x,o,y]=EX[i];$('inA').value=x;$('op').value=paired?'+':o;$('inB').value=y;update()};
 ['inA','inB'].forEach(id=>$(id).addEventListener('input',update));
 $('op').addEventListener('change',update);
 try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',update)}catch(e){}
@@ -329,9 +351,11 @@ function newQ(){
   const{sq1,dp,sq2}=expand(a,b);
   cur={a,b,sol:combine([sq1,dp,sq2]),parts:[sq1,dp,sq2]};
   $('qText').textContent='('+absStr(a)+(minus?' − ':' + ')+absStr(b0)+')²';
+  if(paired){cur.sol=combine([sq1,neg(sq2)]);$('qText').textContent=expression(a,b0)}
   $('ans').value='';$('fb').innerHTML='';answered=false;
 }
 function showSol(prefix=''){
+  if(paired){$('fb').textContent='I prodotti misti si annullano. Sottrai i quadrati: '+polyStr([cur.parts[0],neg(cur.parts[2])])+' = '+polyStr(cur.sol);return}
   const[s1,d,s2]=cur.parts;
   $('fb').innerHTML=prefix+`<div class="note" style="font-size:1rem;color:var(--ink)">
    <div>1. quadrato del primo: <b>${term(s1,true)}</b></div>
@@ -348,7 +372,7 @@ $('check').onclick=()=>{
   else{
     let tip='';
     const hasDp=p.some(m=>key(m)===key(cur.parts[1]));
-    if(!hasDp)tip=' Ti manca il doppio prodotto?';
+    if(paired)tip=' Controlla i due quadrati e il segno meno.';else if(!hasDp)tip=' Ti manca il doppio prodotto?';
     else{const d=p.find(m=>key(m)===key(cur.parts[1]));if(d&&Math.sign(d.c.n)!==Math.sign(cur.parts[1].c.n))tip=' Controlla il segno del doppio prodotto.'}
     $('fb').innerHTML='<span class="ko">Non ancora.'+tip+'</span>';
   }
@@ -357,6 +381,19 @@ $('ans').addEventListener('keydown',e=>{if(e.key==='Enter')$('check').click()});
 $('show').onclick=()=>{if(!answered){tot++;answered=true;$('score').textContent=ok+' / '+tot}showSol()};
 $('next').onclick=newQ;
 
+const squareChips=$('chips').innerHTML;
+function selectMode(pair){
+  paired=pair;
+  $('pair').setAttribute('aria-pressed',String(pair));
+  $('square').setAttribute('aria-pressed',String(!pair));
+  $('op').disabled=pair;
+  if(pair)$('op').value='+';
+  $('ending').textContent=pair?')':' )²';
+  $('chips').innerHTML=pair?EX.map(([x,,y],i)=>'<button data-i="'+i+'">'+expression(parseMono(x),parseMono(y))+'</button>').join(''):squareChips;
+  update();newQ();
+}
+$('square').onclick=()=>selectMode(false);
+$('pair').onclick=()=>selectMode(true);
 update();
 })();
 </script>
