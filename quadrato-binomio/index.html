@@ -56,7 +56,15 @@
   .score{float:right;color:var(--muted);font-size:.9rem}
   .hidden{display:none}
   h2{font-size:1.05rem;margin:0 0 10px}
-#modes button[aria-pressed="true"]{border:2px solid var(--ab);font-weight:bold}</style>
+#modes button[aria-pressed="true"]{border:2px solid var(--ab);font-weight:bold}#pairIntro[hidden]{display:none}
+#pairIntro table{border-collapse:collapse;text-align:center;font-size:1.15rem}
+#pairIntro th,#pairIntro td{border:1px solid var(--line);padding:.35rem 1rem}
+#pairIntro .mixed{background:var(--ab-bg);font-weight:bold}
+.braceLine{font-size:clamp(1rem,4vw,1.45rem);line-height:1.35}
+.braced{display:inline-grid;vertical-align:top;text-align:center;font-weight:650}
+.braced svg{width:100%;height:.55em;color:var(--ab)}
+.braced small{font:600 .75rem/1.5 system-ui}
+</style>
 </head>
 <body>
 <main>
@@ -71,6 +79,15 @@
 
   <!-- CALCOLA -->
   <section id="calc">
+    <article id="pairIntro" class="card" hidden>
+      <h2>Come funziona la somma per differenza?</h2>
+      <p>Prendi x e 3. Nella prima parentesi li sommi, nella seconda li sottrai.</p>
+      <div class="braceLine"><span class="braced">(x + 3)<svg aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M1 1 Q1 6 9 6 H43 Q49 6 50 11 Q51 6 57 6 H91 Q99 6 99 1" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke"/></svg><small>somma</small></span> · <span class="braced">(x − 3)<svg aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M1 1 Q1 6 9 6 H43 Q49 6 50 11 Q51 6 57 6 H91 Q99 6 99 1" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke"/></svg><small>differenza</small></span></div>
+      <p>Moltiplica ogni termine della prima parentesi per entrambi i termini della seconda.</p>
+      <table aria-label="I quattro prodotti"><thead><tr><th>×</th><th scope="col">x</th><th scope="col">−3</th></tr></thead><tbody><tr><th scope="row">x</th><td>x²</td><td class="mixed">−3x</td></tr><tr><th scope="row">+3</th><td class="mixed">+3x</td><td>−9</td></tr></tbody></table>
+      <p>Somma le quattro caselle. I due termini evidenziati sono opposti.</p>
+      <div class="braceLine">x² <span class="braced">− 3x + 3x<svg aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M1 1 Q1 6 9 6 H43 Q49 6 50 11 Q51 6 57 6 H91 Q99 6 99 1" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke"/></svg><small>somma zero</small></span> − 9 = <b>x² − 9</b></div>
+    </article>
     <div class="card">
       <div class="row">
         <span>(</span><input id="inA" value="x" aria-label="primo termine" autocomplete="off">
@@ -383,6 +400,8 @@ $('next').onclick=newQ;
 
 const squareChips=$('chips').innerHTML;
 function selectMode(pair){
+  if(pair && !paired && $('inA').value==='x' && $('inB').value==='2') $('inB').value='3';
+  $('pairIntro').hidden=!pair;
   paired=pair;
   $('pair').setAttribute('aria-pressed',String(pair));
   $('square').setAttribute('aria-pressed',String(!pair));
