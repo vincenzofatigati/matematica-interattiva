@@ -35,6 +35,8 @@ h3{font-size:19px;margin:18px 0 8px}
 p{margin:0 0 10px}
 .tabs{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;margin:0 -8px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px)}
 .tabs button{min-height:48px;padding:6px 4px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.15}
+.tabs5{grid-template-columns:repeat(5,1fr);gap:5px}
+.tabs .ts{display:none}
 .tabs button small{font-weight:400;font-size:12px;color:var(--soft)}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .tabs button[aria-selected=true] small{color:inherit;opacity:.8}
@@ -138,7 +140,7 @@ svg{display:block;width:100%;height:auto;max-width:440px;margin:6px auto}
 footer{margin-top:36px;color:var(--soft);font-size:14px}
 footer a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (max-width:520px){.tabs button{font-size:14px}.tabs button small{display:none}.kp{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:520px){.tabs button{font-size:14px}.tabs5 button{font-size:12.5px;padding:4px 1px;letter-spacing:-.01em}.tabs5 .tl{display:none}.tabs5 .ts{display:inline}.tabs button small{display:none}.kp{grid-template-columns:repeat(6,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{
   body{background:#fff;color:#000;font-size:13px}
@@ -155,19 +157,53 @@ footer a{color:inherit}
 <div class="wrap">
   <nav class="crumbs noprint" aria-label="Navigazione"><a href="../">← Tutte le pagine</a><a class="sib" href="../somma-differenza/">Prodotti notevoli: somma per differenza →</a></nav>
   <h1>Quadrato di binomio</h1>
-  <p class="sub">(<span class="kA">a</span> + <span class="kB">b</span>)² — prima capisci da dove viene la regola, poi calcola, esercitati e impara a usarla al contrario.</p>
+  <p class="sub">(<span class="kA">a</span> + <span class="kB">b</span>)² — la regola in breve, poi le schede per capire il perché, calcolare, esercitarti e scomporre.</p>
 
-  <p class="start noprint">Prima volta? Inizia da <b>Capisci</b>, poi prova un <a href="#esercitati" data-go="esercitati" data-guided>esercizio guidato</a>.</p>
+  <p class="start noprint">Prima volta? Parti da <b>In breve</b>. Le altre schede servono per approfondire: <b>Capisci</b> spiega il perché, poi c’è l’<a href="#esercitati" data-go="esercitati" data-guided>esercizio guidato</a>.</p>
 
-  <div class="tabs noprint" id="tabs" role="tablist" aria-label="Sezioni">
-    <button role="tab" id="tab-capisci" aria-controls="panel-capisci">1 Capisci<small>la regola</small></button>
-    <button role="tab" id="tab-calcola" aria-controls="panel-calcola">2 Calcola<small>passo passo</small></button>
-    <button role="tab" id="tab-esercitati" aria-controls="panel-esercitati">3 Esercitati<small>con correzione</small></button>
-    <button role="tab" id="tab-scomponi" aria-controls="panel-scomponi">4 Scomponi<small>al contrario</small></button>
+  <div class="tabs tabs5 noprint" id="tabs" role="tablist" aria-label="Sezioni">
+    <button role="tab" id="tab-breve" aria-controls="panel-breve">In breve<small>per iniziare</small></button>
+    <button role="tab" id="tab-capisci" aria-controls="panel-capisci">Capisci<small>il perché</small></button>
+    <button role="tab" id="tab-calcola" aria-controls="panel-calcola">Calcola<small>passo passo</small></button>
+    <button role="tab" id="tab-esercitati" aria-controls="panel-esercitati"><span class="tl">Esercitati</span><span class="ts">Esercizi</span><small>con correzione</small></button>
+    <button role="tab" id="tab-scomponi" aria-controls="panel-scomponi">Scomponi<small>al contrario</small></button>
   </div>
 
+  <!-- ===================== IN BREVE ===================== -->
+  <section role="tabpanel" id="panel-breve" aria-labelledby="tab-breve" tabindex="0">
+    <article class="card">
+      <h2>La regola</h2>
+      <div class="rule">(<span class="kA">a</span> ± <span class="kB">b</span>)² = <span class="kA">a²</span> ± <span class="kX">2ab</span> + <span class="kB">b²</span></div>
+      <p class="say">quadrato del primo, ± doppio prodotto, + quadrato del secondo</p>
+    </article>
+    <article class="card">
+      <h2>Prova con un binomio</h2>
+      <div class="fz">
+        <span>(</span><input class="mf sm" id="b-inA" value="x" aria-label="primo termine" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <span class="seg" id="b-op"><button data-v="+" aria-pressed="true" aria-label="più">+</button><button data-v="-" aria-pressed="false" aria-label="meno">−</button></span>
+        <input class="mf sm" id="b-inB" value="3" aria-label="secondo termine" autocomplete="off" autocapitalize="off" spellcheck="false"><span>)²</span>
+      </div>
+      <div class="preview" id="b-prev" aria-live="polite"></div>
+      <div class="chips" id="b-chips"></div>
+    </article>
+    <article class="card" id="b-outAlg">
+      <h2>I tre passaggi</h2>
+      <div class="steps" id="b-steps"></div>
+      <div class="result" id="b-res" aria-live="polite"></div>
+    </article>
+    <article class="card" id="b-outGeo">
+      <h2>Il disegno</h2>
+      <div id="b-svgWrap"></div>
+      <div class="legend" id="b-legend"></div>
+    </article>
+    <div class="row noprint">
+      <button class="btn" data-go="esercitati" data-guided>Prova un esercizio guidato →</button>
+      <button class="ghost" data-go="capisci">Voglio capire il perché</button>
+    </div>
+  </section>
+
   <!-- ===================== CAPISCI ===================== -->
-  <section role="tabpanel" id="panel-capisci" aria-labelledby="tab-capisci" tabindex="0">
+  <section role="tabpanel" id="panel-capisci" aria-labelledby="tab-capisci" tabindex="0" hidden>
     <article class="card">
       <h2><span class="num">1</span>Una domanda</h2>
       <p>Quanto fa <b>21²</b>? Molti pensano così: 21 = 20 + 1, quindi 21² = 20² + 1² = 400 + 1 = <b>401</b>.</p>
@@ -605,14 +641,16 @@ function drawAreas(){
 ['sa','sb','miss'].forEach(id=>$(id).addEventListener('input',drawAreas));
 drawAreas();
 
-/* ---------- CALCOLA ---------- */
-let opMinus=true;
-const getOp=seg('op',v=>{opMinus=v==='-';update()});
+/* ---------- CALCOLA e IN BREVE: stesso calcolatore, due copie ---------- */
+function makeCalc(P){
+const q=id=>$(P+id)||document.createElement('div');
+let opMinus=q('op').querySelector('[aria-pressed=true]').dataset.v==='-';
+const getOp=seg(P+'op',v=>{opMinus=v==='-';update()});
 const EX=[['x','+','3'],['x','-','5'],['2a','+','b'],['3x','-','2y'],['x^2','+','1'],['1/2a','-','4'],['-x','+','2']];
-$('chips').innerHTML=EX.map((e,i)=>'<button data-i="'+i+'">('+e[0].replace('^2','²')+' '+(e[1]==='-'?'−':'+')+' '+e[2]+')²</button>').join('');
-$('chips').onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i==null)return;const[x,o,y]=EX[i];$('inA').value=x;$('inB').value=y;
-  $('op').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===o));opMinus=o==='-';update()};
-['inA','inB'].forEach(id=>$(id).addEventListener('input',update));
+q('chips').innerHTML=EX.map((e,i)=>'<button data-i="'+i+'">('+e[0].replace('^2','²')+' '+(e[1]==='-'?'−':'+')+' '+e[2]+')²</button>').join('');
+q('chips').onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i==null)return;const[x,o,y]=EX[i];q('inA').value=x;q('inB').value=y;
+  q('op').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===o));opMinus=o==='-';update()};
+['inA','inB'].forEach(id=>q(id).addEventListener('input',update));
 
 function readTerm(id,name){
   const r=parseExpr($(id).value);
@@ -622,33 +660,33 @@ function readTerm(id,name){
   return{m:r.p[0]};
 }
 function update(){
-  const A=readTerm('inA','primo'),B0=readTerm('inB','secondo');
+  const A=readTerm(P+'inA','primo'),B0=readTerm(P+'inB','secondo');
   const bad=A.err||B0.err;
-  $('outAlg').style.opacity=$('outGeo').style.opacity=bad?.35:1;
-  if(bad){$('prev').innerHTML='<span class="err">'+esc(bad)+'</span>';return}
+  q('outAlg').style.opacity=q('outGeo').style.opacity=bad?.35:1;
+  if(bad){q('prev').innerHTML='<span class="err">'+esc(bad)+'</span>';return}
   const a=A.m,b=opMinus?mneg(B0.m):B0.m;
-  $('prev').innerHTML='Ho letto: <b>'+sqHTML(a,b)+'</b> &nbsp;→ primo termine <span class="kA">'+monoHTML(a)+'</span>, secondo <span class="kB">'+monoHTML(b)+'</span>';
+  q('prev').innerHTML='Ho letto: <b>'+sqHTML(a,b)+'</b> &nbsp;→ primo termine <span class="kA">'+monoHTML(a)+'</span>, secondo <span class="kB">'+monoHTML(b)+'</span>';
   const{s1,dp,s2}=partsOf(a,b);
   const minus=dp.c.n<0;
-  $('rule').innerHTML=minus?'(<span class="kA">a</span> − <span class="kB">b</span>)² = <span class="kA">a²</span> <span class="kR">−</span> <span class="kX">2ab</span> + <span class="kB">b²</span>':'(<span class="kA">a</span> + <span class="kB">b</span>)² = <span class="kA">a²</span> + <span class="kX">2ab</span> + <span class="kB">b²</span>';
-  $('steps').innerHTML=
+  q('rule').innerHTML=minus?'(<span class="kA">a</span> − <span class="kB">b</span>)² = <span class="kA">a²</span> <span class="kR">−</span> <span class="kX">2ab</span> + <span class="kB">b²</span>':'(<span class="kA">a</span> + <span class="kB">b</span>)² = <span class="kA">a²</span> + <span class="kX">2ab</span> + <span class="kB">b²</span>';
+  q('steps').innerHTML=
    `<div class="step"><span class="dot dA">1</span><div><div class="lbl">Quadrato del primo termine</div><div class="math">${parHTML(a)}² = <span class="kA">${monoHTML(s1)}</span></div></div></div>
     <div class="step"><span class="dot dX">2</span><div><div class="lbl">Doppio prodotto del primo per il secondo${minus?' — i segni sono diversi, quindi è negativo':''}</div><div class="math">2 · ${parHTML(a)} · ${parHTML(b)} = <span class="kX">${monoHTML(dp)}</span></div></div></div>
     <div class="step"><span class="dot dB">3</span><div><div class="lbl">Quadrato del secondo termine (sempre positivo)</div><div class="math">${parHTML(b)}² = <span class="kB">+${absHTML(s2)}</span></div></div></div>`;
   const sol=combine([s1,dp,s2]);
-  $('res').innerHTML=sqHTML(a,b)+' = '+polyHTML(sol);
-  $('resNote').textContent=sol.length<3?'Attenzione: i due termini sono simili, quindi i risultati si sommano: '+polyTxt([s1,dp,s2])+' = '+polyTxt(sol)+'.':'Al contrario, '+polyTxt(sol)+' si scompone in '+binTxt(a,b)+'². Lo vedi nella scheda Scomponi.';
+  q('res').innerHTML=sqHTML(a,b)+' = '+polyHTML(sol);
+  q('resNote').textContent=sol.length<3?'Attenzione: i due termini sono simili, quindi i risultati si sommano: '+polyTxt([s1,dp,s2])+' = '+polyTxt(sol)+'.':'Al contrario, '+polyTxt(sol)+' si scompone in '+binTxt(a,b)+'². Lo vedi nella scheda Scomponi.';
   // controllo numerico
   const vals=pickVals([a,b]);
   const L=fpow(fadd(pval([a],vals),pval([b],vals)),2),Rv=pval(sol,vals);
-  $('check').innerHTML=Object.keys(vals).length?
+  q('check').innerHTML=Object.keys(vals).length?
     `<p>Sostituisco ${valsTxt(vals)}.</p><p class="math">Prima: ${esc(binTxt(a,b))}² → (${fTxt(pval([a],vals))} ${pval([b],vals).n<0?'−':'+'} ${coefTxt(pval([b],vals))})² = <b>${fTxt(L)}</b><br>Dopo: ${polyHTML(sol)} → <b>${fTxt(Rv)}</b> <span class="${feq(L,Rv)?'kB':'kR'}">${feq(L,Rv)?'✓ uguali':'✗'}</span></p>`
     :'<p>Ci sono solo numeri: il risultato è già un numero.</p>';
   // disegno
-  if(mkey(a)===mkey(b)){$('svgWrap').innerHTML='';$('legend').innerHTML='<div class="warnbox">I due termini sono simili: il binomio in realtà è un monomio, quindi il disegno non serve.</div>';return}
+  if(mkey(a)===mkey(b)){q('svgWrap').innerHTML='';q('legend').innerHTML='<div class="warnbox">I due termini sono simili: il binomio in realtà è un monomio, quindi il disegno non serve.</div>';return}
   const Aa=mabs(a),Bb=mabs(b);
   if(!minus)drawSum(Aa,Bb);
-  else{const va=fval(Aa.c),vb=fval(Bb.c);if(va>=vb)drawDiff(Aa,Bb,a.c.n<0);else drawDiff(Bb,Aa,a.c.n>0)}
+  else if(a.c.n>0)drawDiff(Aa,Bb,false);else drawDiff(Bb,Aa,true)
 }
 const Rr=(x,y,w,h,f,s,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:${f==='none'?'none':'var('+f+')'};stroke:var(${s});stroke-width:2.5${extra}"/>`;
 const Tt=(x,y,t,s,c,rot)=>`<text x="${x}" y="${y}" style="fill:var(${c});font:700 ${s}px Atkinson Hyperlegible,system-ui,sans-serif" text-anchor="middle" dominant-baseline="central"${rot?` transform="rotate(-90 ${x} ${y})"`:''}>${esc(t)}</text>`;
@@ -659,8 +697,8 @@ function drawSum(A,B){
   let g=Rr(o,o,P,P,'--Ab','--A')+Rr(o+P,o,Q,P,'--Xb','--X')+Rr(o,o+P,P,Q,'--Xb','--X')+Rr(o+P,o+P,Q,Q,'--Bb','--B');
   g+=Tt(o+P/2,o+P/2,sA,fsz(P,P,sA),'--A')+Tt(o+P+Q/2,o+P/2,sAB,fsz(Q,P,sAB),'--X')+Tt(o+P/2,o+P+Q/2,sAB,fsz(P,Q,sAB),'--X')+Tt(o+P+Q/2,o+P+Q/2,sB,fsz(Q,Q,sB),'--B');
   g+=Tt(o+P/2,o-14,la,15,'--A')+Tt(o+P+Q/2,o-14,lb,15,'--B')+Tt(o-16,o+P/2,la,15,'--A')+Tt(o-16,o+P+Q/2,lb,15,'--B');
-  $('svgWrap').innerHTML=`<svg viewBox="0 0 ${S+o+10} ${S+o+10}" role="img" aria-label="Quadrato di lato ${esc(la)} più ${esc(lb)} diviso in quattro parti">${g}</svg>`;
-  $('legend').innerHTML=`<div><span class="sw" style="background:var(--Ab);border-color:var(--A)"></span>quadrato del primo: ${esc(sA)}</div>
+  q('svgWrap').innerHTML=`<svg viewBox="0 0 ${S+o+10} ${S+o+10}" role="img" aria-label="Quadrato di lato ${esc(la)} più ${esc(lb)} diviso in quattro parti">${g}</svg>`;
+  q('legend').innerHTML=`<div><span class="sw" style="background:var(--Ab);border-color:var(--A)"></span>quadrato del primo: ${esc(sA)}</div>
     <div><span class="sw" style="background:var(--Xb);border-color:var(--X)"></span>due rettangoli uguali: ${esc(sAB)} + ${esc(sAB)} = doppio prodotto</div>
     <div><span class="sw" style="background:var(--Bb);border-color:var(--B)"></span>quadrato del secondo: ${esc(sB)}</div>
     <div>Il lato del quadrato grande è <b>${esc(la)} + ${esc(lb)}</b>: la sua area è la somma delle quattro parti.</div>`;
@@ -671,14 +709,16 @@ function drawDiff(L,Sm,swapped){
   let g=Rr(o,o,P,P,'none','--soft',';stroke-dasharray:6 4')+Rr(o,o,D,D,'--Bb','--B')+Rr(o+D,o,Q,D,'--Rb','--R')+Rr(o,o+D,D,Q,'--Rb','--R')+Rr(o+D,o+D,Q,Q,'--Pb','--P');
   g+=Tt(o+D/2,o+D/2,res,fsz(D,D,res),'--B')+Tt(o+D+Q/2,o+D/2,'−',Math.min(28,Q/2),'--R')+Tt(o+D/2,o+D+Q/2,'−',Math.min(28,Q/2),'--R')+Tt(o+D+Q/2,o+D+Q/2,sS,fsz(Q,Q,sS),'--P');
   g+=Tt(o+D/2,o-14,ll+' − '+ls,14,'--B')+Tt(o+D+Q/2,o-14,ls,14,'--P')+Tt(o-16,o+D/2,ll+' − '+ls,14,'--B',1)+Tt(o-16,o+D+Q/2,ls,14,'--P');
-  $('svgWrap').innerHTML=`<svg viewBox="0 0 ${S+o+10} ${S+o+10}" role="img" aria-label="Quadrato di lato ${esc(ll)} meno ${esc(ls)} ricavato dal quadrato di lato ${esc(ll)}">${g}</svg>`;
-  $('legend').innerHTML=`<div><span class="sw" style="border:2px dashed var(--soft)"></span>parti dal quadrato grande di lato ${esc(ll)}: area ${esc(sL)}</div>
+  q('svgWrap').innerHTML=`<svg viewBox="0 0 ${S+o+10} ${S+o+10}" role="img" aria-label="Quadrato di lato ${esc(ll)} meno ${esc(ls)} ricavato dal quadrato di lato ${esc(ll)}">${g}</svg>`;
+  q('legend').innerHTML=`<div><span class="sw" style="border:2px dashed var(--soft)"></span>parti dal quadrato grande di lato ${esc(ll)}: area ${esc(sL)}</div>
     <div><span class="sw" style="background:var(--Rb);border-color:var(--R)"></span>togli due strisce (${esc(ls)} × ${esc(ll)}): − ${esc(sLS)} − ${esc(sLS)}</div>
     <div><span class="sw" style="background:var(--Pb);border-color:var(--P)"></span>l’angolino ${esc(sS)} l’hai tolto due volte: lo rimetti una volta, + ${esc(sS)}</div>
     <div><span class="sw" style="background:var(--Bb);border-color:var(--B)"></span>resta il quadrato di lato ${esc(ll)} − ${esc(ls)}</div>`
    +(swapped?`<div class="note">Ho disegnato (${esc(ll)} − ${esc(ls)})² perché è uguale al tuo: un quadrato non cambia se inverti l’ordine della sottrazione.</div>`:'');
 }
 update();
+}
+makeCalc('');makeCalc('b-');
 
 /* quadrati a mente */
 function quick(){
@@ -993,7 +1033,7 @@ function newSc(){
 $('cmpBtn').onclick=()=>{const open=$('cmpBtn').getAttribute('aria-expanded')!=='true';document.querySelectorAll('.cmpr').forEach(x=>x.classList.toggle('later',!open));$('cmpBtn').setAttribute('aria-expanded',open);$('cmpBtn').textContent=open?'Nascondi il confronto':'Mostra il confronto'};
 document.querySelectorAll('[data-guided]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const g=$('kind1').querySelector('[data-v=guidato]');if(g.getAttribute('aria-pressed')!=='true')g.click()}));
 
-setupTabs(['capisci','calcola','esercitati','scomponi']);
+setupTabs(['breve','capisci','calcola','esercitati','scomponi']);
 
 })();
 </script>
