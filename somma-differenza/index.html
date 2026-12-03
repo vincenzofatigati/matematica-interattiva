@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Somma per differenza — prodotti notevoli</title>
+<meta name="description" content="La somma per differenza spiegata passo passo: tabella dei prodotti, disegno animato, calcolatore, esercizi guidati con correzione e scomposizione della differenza di quadrati.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* VOICE: calma, chiara, incoraggiante, frasi corte (pensata anche per BES e DSA)
+   IDEA: il quaderno a quadretti; ogni parte della formula ha sempre lo stesso colore
+   COLORI: blu = primo termine (a), arancione = doppio prodotto / prodotti misti, verde = secondo termine (b), rosso = correzione */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1828);--grid:light-dark(#dbe7f5,#1a2840);--card:light-dark(#ffffff,#152238);
+--ink:light-dark(#18284a,#e7eefb);--soft:light-dark(#55658a,#9fb0cf);--line:light-dark(#c9d6ea,#2a3b5c);
+--A:light-dark(#1f5fbf,#86b4ff);--Ab:light-dark(#e6efff,#1d3260);
+--X:light-dark(#b45a0c,#f5a55a);--Xb:light-dark(#fdeedd,#43301b);
+--B:light-dark(#137a43,#62d495);--Bb:light-dark(#e3f6ea,#123826);
+--R:light-dark(#d1253a,#ff7584);--Rb:light-dark(#fde8eb,#3a1a24);
+--P:light-dark(#6a45b8,#b99cf2);--Pb:light-dark(#efe8fc,#2f2550)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",Verdana,system-ui,sans-serif;overflow-x:clip;
+background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:800px;margin:0 auto;padding:clamp(18px,4vw,44px) max(4vw,14px) 64px}
+.home{display:inline-block;margin:0 0 10px;color:var(--A);font-weight:700;text-decoration:none}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 10px}
+.crumbs a{color:var(--A);font-weight:700;text-decoration:none}
+.crumbs .sib{font-weight:400;color:var(--soft)}
+h1{font-family:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;font-weight:800;font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px}
+h3{font-size:19px;margin:18px 0 8px}
+.sub{color:var(--soft);margin:0 0 16px;max-width:60ch}
+p{margin:0 0 10px}
+.tabs{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;margin:0 -8px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px)}
+.tabs button{min-height:48px;padding:6px 4px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.15}
+.tabs button small{font-weight:400;font-size:12px;color:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.tabs button[aria-selected=true] small{color:inherit;opacity:.8}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px);margin-top:18px;box-shadow:0 2px 0 var(--line)}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--card);font-weight:700;font-size:15px;margin-right:8px;vertical-align:2px}
+.rule{background:var(--Ab);border-radius:12px;padding:12px 16px;margin:10px 0;font-size:clamp(19px,4.6vw,26px);font-weight:700;text-align:center}
+.rule.small{font-size:19px}
+.say{color:var(--soft);text-align:center;margin-top:-4px}
+.kA{color:var(--A);font-weight:700}.kX{color:var(--X);font-weight:700}.kB{color:var(--B);font-weight:700}.kR{color:var(--R);font-weight:700}.kP{color:var(--P);font-weight:700}
+.math{font-size:20px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.78em;line-height:1.05;margin:0 .08em}
+.fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 .12em}
+.fr span:last-child{padding:0 .12em}
+sup{font-size:.68em;line-height:0}
+i{font-style:italic;font-family:"Times New Roman",Georgia,serif;font-size:1.1em}
+.warnbox{background:var(--Rb);border-left:6px solid var(--R);border-radius:10px;padding:12px 16px;margin:10px 0}
+.okbox{background:var(--Bb);border-left:6px solid var(--B);border-radius:10px;padding:12px 16px;margin:10px 0}
+.tipbox{background:var(--Xb);border-left:6px solid var(--X);border-radius:10px;padding:12px 16px;margin:10px 0}
+.later{display:none!important}
+.btn,.ghost{font:inherit;font-weight:700;min-height:46px;padding:0 18px;border-radius:12px;cursor:pointer}
+.btn{background:var(--A);color:var(--card);border:0}
+.ghost{background:transparent;color:var(--A);border:2px solid var(--line)}
+.btn:disabled,.ghost:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--R);outline-offset:2px}
+input.mf,input.num1{font:inherit;font-size:19px;font-weight:700;min-height:48px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input.mf{width:100%}
+input.sm{width:7.5em;text-align:center}
+input.xs{width:5.2em;text-align:center}
+input.mf.good{border-color:var(--B);background:var(--Bb)}
+input.mf.bad{border-color:var(--R);background:var(--Rb)}
+.fz{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:21px;font-weight:700}
+.preview{min-height:1.6em;color:var(--soft);font-size:15px;margin-top:4px}
+.preview b{color:var(--ink);font-size:19px}
+.err{color:var(--R);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button,.seg button{min-height:44px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:inherit;font-size:16px;padding:0 14px;cursor:pointer}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button[aria-pressed=true]{border-color:var(--A);background:var(--Ab);color:var(--A);font-weight:700}
+.ctl{display:grid;gap:10px;margin-bottom:6px}
+.ctl .lab{font-size:14px;color:var(--soft);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.kp{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px;max-width:420px}
+.kp button{min-height:42px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.steps{display:grid;gap:0}
+.step{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px dashed var(--line)}
+.step:first-child{border-top:0}
+.dot{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff}
+.dA{background:var(--A)}.dX{background:var(--X)}.dB{background:var(--B)}.dR{background:var(--R)}.dP{background:var(--P)}.dK{background:var(--ink);color:var(--card)}
+.step .lbl{font-size:15px;color:var(--soft)}
+.result{margin-top:12px;padding:12px 14px;border-radius:12px;border:2px solid var(--ink);font-size:clamp(19px,4.5vw,24px);font-weight:700;text-align:center}
+.note{font-size:15px;color:var(--soft);margin-top:8px}
+table.prod{border-collapse:separate;border-spacing:4px;margin:10px auto;font-size:20px;font-weight:700;text-align:center}
+table.prod th{padding:6px 12px;color:var(--soft);font-weight:700}
+table.prod td{padding:10px 14px;border-radius:10px;min-width:72px;border:2px solid var(--line);transition:opacity .3s}
+table.prod td.cA{background:var(--Ab);border-color:var(--A);color:var(--A)}
+table.prod td.cX{background:var(--Xb);border-color:var(--X);color:var(--X)}
+table.prod td.cB{background:var(--Bb);border-color:var(--B);color:var(--B)}
+table.prod td.hid{color:transparent;background:transparent;border-style:dashed}
+table.prod td.gone{text-decoration:line-through;text-decoration-thickness:3px;opacity:.55}
+svg{display:block;width:100%;height:auto;max-width:440px;margin:6px auto}
+.legend{display:grid;gap:6px;margin-top:10px;font-size:16px}
+.legend div{display:flex;gap:8px;align-items:center}
+.sw{width:18px;height:18px;border-radius:4px;flex:none;border:2px solid}
+.sl{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:6px 0}
+.sl input{width:100%;accent-color:var(--A)}
+.sl output{font-weight:700;min-width:2ch;text-align:right}
+.score{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:14px}
+.score .bar{flex:1 1 140px;height:12px;background:var(--Ab);border-radius:99px;overflow:hidden}
+.score .bar i{display:block;height:100%;width:0;background:var(--B);transition:width .4s}
+.score b{font-weight:700}
+.score .sc-reset{min-height:36px;padding:0 10px;font-size:14px}
+.q{font-size:clamp(24px,6vw,32px);font-weight:700;text-align:center;margin:8px 0 14px}
+.fb{margin:12px 0 0;font-weight:700}
+.fb:empty{display:none}
+.fb .ok{color:var(--B)}.fb .ko{color:var(--R)}
+.fb .det{font-weight:400;margin-top:6px}
+.gl{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center}
+.gl .lbl{font-size:15px;color:var(--soft)}
+.gl .mark{grid-column:2;font-size:15px;font-weight:700;margin-top:-6px}
+.gl .mark:empty{display:none}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button{text-align:left;min-height:48px;padding:8px 14px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-size:18px;cursor:pointer}
+.opts button.right{border-color:var(--B);background:var(--Bb)}
+.opts button.wrong{border-color:var(--R);background:var(--Rb)}
+.opts button:disabled{cursor:default}
+.next-row{display:flex;justify-content:flex-end;margin-top:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.mini{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.mini h3{margin-top:0}
+.ex-pick{display:flex;flex-wrap:wrap;gap:8px}
+.ex-pick button{min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:19px;font-weight:700;cursor:pointer}
+.ex-pick button[aria-pressed=true]{border-color:var(--ink)}
+.hl-a{background:var(--Ab);color:var(--A);border-radius:6px;padding:0 4px}
+.hl-b{background:var(--Bb);color:var(--B);border-radius:6px;padding:0 4px}
+footer{margin-top:36px;color:var(--soft);font-size:14px}
+footer a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:520px){.tabs button{font-size:14px}.tabs button small{display:none}.kp{grid-template-columns:repeat(6,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  body{background:#fff;color:#000;font-size:13px}
+  .tabs,.noprint,.kp,.score,[role=tabpanel]:not(#panel-capisci){display:none!important}
+  #panel-capisci{display:block!important}
+  .later{display:block!important}
+  table.prod td.hid{color:inherit!important;border-style:solid}
+  .card{box-shadow:none;break-inside:avoid;margin-top:10px;padding:12px}
+}
+
+#strip{transform-box:view-box;transform-origin:0 0;transition:transform 1.1s ease-in-out}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumbs noprint" aria-label="Navigazione"><a href="../">← Tutte le pagine</a><a class="sib" href="../quadrato-binomio/">Prodotti notevoli: quadrato di binomio →</a></nav>
+  <h1>Somma per differenza</h1>
+  <p class="sub">(<span class="kA">a</span> + <span class="kB">b</span>)(<span class="kA">a</span> − <span class="kB">b</span>) — prima capisci da dove viene la regola, poi calcola, esercitati e impara a usarla al contrario.</p>
+
+  <div class="tabs noprint" id="tabs" role="tablist" aria-label="Sezioni">
+    <button role="tab" id="tab-capisci" aria-controls="panel-capisci">1 Capisci<small>la regola</small></button>
+    <button role="tab" id="tab-calcola" aria-controls="panel-calcola">2 Calcola<small>passo passo</small></button>
+    <button role="tab" id="tab-esercitati" aria-controls="panel-esercitati">3 Esercitati<small>con correzione</small></button>
+    <button role="tab" id="tab-scomponi" aria-controls="panel-scomponi">4 Scomponi<small>al contrario</small></button>
+  </div>
+
+  <!-- ===================== CAPISCI ===================== -->
+  <section role="tabpanel" id="panel-capisci" aria-labelledby="tab-capisci" tabindex="0">
+    <article class="card">
+      <h2><span class="num">1</span>Una domanda</h2>
+      <p>Sai calcolare <b>49 · 51</b> a mente, in pochi secondi?</p>
+      <p>Un indizio: 49 e 51 sono alla stessa distanza da 50. Uno è 50 − 1, l’altro è 50 + 1.</p>
+      <button class="ghost noprint" id="p1btn" aria-expanded="false">Mostra il trucco</button>
+      <div id="p1ans" class="later okbox">49 · 51 = (<span class="kA">50</span> − <span class="kB">1</span>)(<span class="kA">50</span> + <span class="kB">1</span>) = <span class="kA">50²</span> − <span class="kB">1²</span> = 2500 − 1 = <b>2499</b>.<br>Basta fare un quadrato e una sottrazione. Adesso vediamo perché funziona.</div>
+    </article>
+
+    <article class="card">
+      <h2><span class="num">2</span>Moltiplica tutto</h2>
+      <p>Nella prima parentesi <span class="kA">a</span> e <span class="kB">b</span> si <b>sommano</b>, nella seconda si <b>sottraggono</b>. Ogni termine della prima si moltiplica per ogni termine della seconda: sono <b>4 prodotti</b>.</p>
+      <table class="prod" aria-label="Tabella dei quattro prodotti">
+        <thead><tr><th>×</th><th scope="col" class="kA">a</th><th scope="col" class="kB">− b</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="kA">a</th><td id="c11" class="cA">a²</td><td id="c12" class="cX">−ab</td></tr>
+          <tr><th scope="row" class="kB">+ b</th><td id="c21" class="cX">+ab</td><td id="c22" class="cB">−b²</td></tr>
+        </tbody>
+      </table>
+      <div class="row noprint" style="justify-content:center"><button class="btn" id="tbtn">Mostra il primo prodotto</button></div>
+      <p id="tsum" class="later" style="text-align:center;margin-top:10px">Le due caselle arancioni sono <b>opposte</b>: −ab + ab = 0. Si annullano!<br>Restano solo <span class="kA">a²</span> e <span class="kB">−b²</span>.</p>
+    </article>
+
+    <article class="card">
+      <h2><span class="num">3</span>La regola</h2>
+      <div class="rule">(<span class="kA">a</span> + <span class="kB">b</span>)(<span class="kA">a</span> − <span class="kB">b</span>) = <span class="kA">a²</span> − <span class="kB">b²</span></div>
+      <p class="say">il quadrato del primo, meno il quadrato del secondo</p>
+      <p style="margin-top:12px">Il risultato si chiama <b>differenza di quadrati</b>. Non c’è il termine di mezzo: i prodotti misti si sono annullati.</p>
+    </article>
+
+    <article class="card">
+      <h2><span class="num">4</span>Chi è <span class="kA">a</span>? Chi è <span class="kB">b</span>?</h2>
+      <p>Guarda i segni nelle due parentesi:</p>
+      <p>• il termine con lo <b>stesso segno</b> in tutte e due è <span class="hl-a">a</span>;<br>• il termine che <b>cambia segno</b> è <span class="hl-b">b</span>, e il suo quadrato si sottrae.</p>
+      <div class="ex-pick noprint" id="who"></div>
+      <div id="whoOut" class="mini" style="margin-top:12px" aria-live="polite"></div>
+    </article>
+
+    <article class="card">
+      <h2><span class="num">5</span>Guarda le aree</h2>
+      <p>Da un quadrato di lato <span class="kA">a</span> togli un quadratino di lato <span class="kB">b</span>: resta <span class="kA">a²</span> − <span class="kB">b²</span>. Poi sposta la striscia arancione.</p>
+      <div class="noprint">
+        <label class="sl"><span class="kA">a</span><input type="range" id="sa" min="3" max="9" value="7"><output id="oa">7</output></label>
+        <label class="sl"><span class="kB">b</span><input type="range" id="sb" min="1" max="6" value="3"><output id="ob">3</output></label>
+      </div>
+      <div id="geoA"></div>
+      <div class="row noprint" style="justify-content:center"><button class="btn" id="move">Sposta la striscia</button></div>
+      <p id="geoSum" class="math" style="text-align:center" aria-live="polite"></p>
+    </article>
+
+    <article class="card">
+      <h2><span class="num">6</span>Gli errori più comuni</h2>
+      <div class="warnbox"><b>Il segno in mezzo è meno</b><br>(x + 3)(x − 3) = x² <b>−</b> 9, non x² + 9.</div>
+      <div class="warnbox"><b>Non è un quadrato di binomio</b><br>Non c’è il doppio prodotto: (x + 3)(x − 3) ≠ x² − 6x + 9. Quello è (x − 3)².</div>
+      <div class="warnbox"><b>Attento a chi cambia segno</b><br>(x + 3)(3 − x): qui è <b>x</b> a cambiare segno, quindi il risultato è 9 − x², non x² − 9.</div>
+      <div class="warnbox"><b>Il numero va al quadrato insieme alla lettera</b><br>(2x + 5)(2x − 5) = <b>4x²</b> − 25, non 2x² − 25.</div>
+    </article>
+
+    <article class="card" id="ex1">
+      <h2><span class="num">7</span>Un esempio svolto</h2>
+      <div class="q">(<span class="kA">3x</span> + <span class="kB">2y</span>)(<span class="kA">3x</span> − <span class="kB">2y</span>)</div>
+      <div class="steps">
+        <div class="step st"><span class="dot dK">?</span><div><div class="lbl">Chi resta uguale? Chi cambia segno?</div><div class="math"><span class="kA">3x</span> ha lo stesso segno, <span class="kB">2y</span> cambia segno</div></div></div>
+        <div class="step st"><span class="dot dA">1</span><div><div class="lbl">Quadrato del termine che resta uguale</div><div class="math">(3x)² = <span class="kA">9x²</span></div></div></div>
+        <div class="step st"><span class="dot dB">2</span><div><div class="lbl">Quadrato del termine che cambia segno</div><div class="math">(2y)² = <span class="kB">4y²</span></div></div></div>
+        <div class="step st"><span class="dot dK">=</span><div><div class="lbl">Sottrai</div><div class="math"><b><span class="kA">9x²</span> − <span class="kB">4y²</span></b></div></div></div>
+      </div>
+      <div class="row noprint"><button class="btn" id="exbtn">Passo successivo</button></div>
+    </article>
+
+    <div class="row noprint" style="justify-content:space-between">
+      <button class="btn" data-go="calcola">Ora prova tu → Calcola</button>
+      <button class="ghost" onclick="window.print()">Stampa la scheda</button>
+    </div>
+  </section>
+
+  <!-- ===================== CALCOLA ===================== -->
+  <section role="tabpanel" id="panel-calcola" aria-labelledby="tab-calcola" tabindex="0" hidden>
+    <article class="card">
+      <h2>Scrivi i due termini</h2>
+      <div class="two">
+        <div><label class="lab" for="inA"><span class="kA">a</span>: il termine che resta uguale</label><input class="mf" id="inA" value="3x" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div><label class="lab" for="inB"><span class="kB">b</span>: il termine che cambia segno</label><input class="mf" id="inB" value="2y" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      </div>
+      <div class="lab" style="margin-top:12px">Ordine delle parentesi</div>
+      <div class="seg" id="ord"><button data-v="0" aria-pressed="true">(a + b)(a − b)</button><button data-v="1" aria-pressed="false">(a − b)(a + b)</button><button data-v="2" aria-pressed="false">(b + a)(a − b)</button></div>
+      <div class="preview" id="prev" aria-live="polite"></div>
+      <div class="note">Si scrive così: <b>x^2</b> oppure <b>x²</b> per le potenze, <b>1/2a</b> per ½·a. Non serve il segno ·</div>
+      <div class="chips" id="chips"></div>
+    </article>
+
+    <article class="card" id="outAlg">
+      <h2>Sviluppo passo passo</h2>
+      <div class="rule small">(<span class="kA">a</span> + <span class="kB">b</span>)(<span class="kA">a</span> − <span class="kB">b</span>) = <span class="kA">a²</span> − <span class="kB">b²</span></div>
+      <div class="steps" id="steps"></div>
+      <div class="result" id="res" aria-live="polite"></div>
+      <div class="note" id="resNote"></div>
+      <h3>Controllo con i numeri</h3>
+      <div id="check"></div>
+    </article>
+
+    <article class="card">
+      <h2>Trucco: prodotti a mente</h2>
+      <p>Scrivi due numeri alla stessa distanza da un numero tondo, per esempio 47 e 53.</p>
+      <div class="fz"><input class="num1 xs" id="qp" type="number" inputmode="numeric" value="47" aria-label="primo numero"><span>·</span><input class="num1 xs" id="qq" type="number" inputmode="numeric" value="53" aria-label="secondo numero"></div>
+      <div id="qOut" class="math" style="margin-top:10px" aria-live="polite"></div>
+    </article>
+  </section>
+
+  <!-- ===================== ESERCITATI ===================== -->
+  <section role="tabpanel" id="panel-esercitati" aria-labelledby="tab-esercitati" tabindex="0" hidden>
+    <div class="score" id="score1"><span>Giuste <b class="sc-ok">0 su 0</b></span><span>Di fila <b class="sc-st">0</b></span><span>Record <b class="sc-best">0</b></span><span class="bar"><i></i></span><button class="ghost sc-reset">Azzera</button></div>
+    <article class="card">
+      <div class="ctl">
+        <div><div class="lab">Livello</div><div class="seg" id="lvl1"><button data-v="1" aria-pressed="true">Base</button><button data-v="2" aria-pressed="false">Medio</button><button data-v="3" aria-pressed="false">Avanzato</button></div></div>
+        <div><div class="lab">Tipo di esercizio</div><div class="seg" id="kind1"><button data-v="guidato" aria-pressed="true">Guidato</button><button data-v="libero" aria-pressed="false">Libero</button><button data-v="completa" aria-pressed="false">Completa</button><button data-v="errore" aria-pressed="false">Trova l’errore</button><button data-v="riconosci" aria-pressed="false">Riconosci</button></div></div>
+      </div>
+    </article>
+    <article class="card" id="exCard"><div id="exBody"></div></article>
+  </section>
+
+  <!-- ===================== SCOMPONI ===================== -->
+  <section role="tabpanel" id="panel-scomponi" aria-labelledby="tab-scomponi" tabindex="0" hidden>
+    <article class="card">
+      <h2>Leggi la regola al contrario</h2>
+      <div class="rule small"><span class="kA">a²</span> − <span class="kB">b²</span> = (<span class="kA">a</span> + <span class="kB">b</span>)(<span class="kA">a</span> − <span class="kB">b</span>)</div>
+      <p>Un binomio si scompone così solo se:</p>
+      <p><b>1.</b> i due termini sono <b>quadrati</b>;<br><b>2.</b> fra loro c’è il segno <b>meno</b>.</p>
+      <p>Il termine positivo diventa <span class="kA">a</span>, quello negativo diventa <span class="kB">b</span>: 9 − x² = (3 + x)(3 − x).</p>
+      <div class="tipbox">Una <b>somma</b> di quadrati, come x² + 9, non si scompone in questo modo.</div>
+    </article>
+    <div class="score" id="score2"><span>Giuste <b class="sc-ok">0 su 0</b></span><span>Di fila <b class="sc-st">0</b></span><span>Record <b class="sc-best">0</b></span><span class="bar"><i></i></span><button class="ghost sc-reset">Azzera</button></div>
+    <article class="card">
+      <div class="ctl">
+        <div><div class="lab">Livello</div><div class="seg" id="lvl2"><button data-v="1" aria-pressed="true">Base</button><button data-v="2" aria-pressed="false">Medio</button><button data-v="3" aria-pressed="false">Avanzato</button></div></div>
+        <div><div class="lab">Modo</div><div class="seg" id="kind2"><button data-v="guidato" aria-pressed="true">Guidato</button><button data-v="libero" aria-pressed="false">Libero</button></div></div>
+      </div>
+    </article>
+    <article class="card" id="scCard"><div id="scBody"></div></article>
+  </section>
+
+  <footer>Materiali didattici a cura di Vincenzo Fatigati · <a href="https://github.com/vincenzofatigati/matematica-interattiva">codice su GitHub</a> · Il punteggio resta solo su questo dispositivo.</footer>
+</div>
+
+<script>
+(function(){
+/* ================= MOTORE ALGEBRICO COMUNE ================= */
+const $=id=>document.getElementById(id);
+const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const UNSUP=Object.fromEntries(Object.entries(SUP).map(([k,v])=>[v,k]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* --- frazioni --- */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}
+function fr(n,d=1){if(d<0){n=-n;d=-d}const g=gcd(n,d);return{n:n/g,d:d/g}}
+const fmul=(a,b)=>fr(a.n*b.n,a.d*b.d);
+const fadd=(a,b)=>fr(a.n*b.d+b.n*a.d,a.d*b.d);
+const fneg=a=>fr(-a.n,a.d);
+const fdiv=(a,b)=>fr(a.n*b.d,a.d*b.n);
+const feq=(a,b)=>a.n===b.n&&a.d===b.d;
+const fval=f=>f.n/f.d;
+function fpow(f,e){let r=fr(1);for(let i=0;i<e;i++)r=fmul(r,f);return r}
+
+/* --- monomi e polinomi: un polinomio è un array di monomi {c,v} --- */
+const M=(c,v={})=>({c:typeof c==='number'?fr(c):c,v:{...v}});
+const mkey=m=>Object.keys(m.v).sort().map(k=>k+m.v[k]).join('');
+const mdeg=m=>Object.values(m.v).reduce((s,e)=>s+e,0);
+function mmul(a,b){const v={...a.v};for(const k in b.v)v[k]=(v[k]||0)+b.v[k];return{c:fmul(a.c,b.c),v}}
+const mneg=m=>({c:fneg(m.c),v:{...m.v}});
+const mabs=m=>({c:fr(Math.abs(m.c.n),m.c.d),v:{...m.v}});
+const msq=m=>mmul(m,m);
+const meq=(a,b)=>feq(a.c,b.c)&&mkey(a)===mkey(b);
+function combine(ms){
+  const map=new Map();
+  for(const m of ms){const k=mkey(m);map.set(k,map.has(k)?{c:fadd(map.get(k).c,m.c),v:m.v}:{c:m.c,v:{...m.v}})}
+  return[...map.values()].filter(m=>m.c.n!==0);
+}
+const padd=(...ps)=>combine(ps.flat());
+const pneg=p=>p.map(mneg);
+function pmul(p,q){const r=[];for(const a of p)for(const b of q)r.push(mmul(a,b));return combine(r)}
+function ppow(p,e){let r=[M(1)];for(let i=0;i<e;i++)r=pmul(r,p);return r}
+function peq(p,q){p=combine(p);q=combine(q);if(p.length!==q.length)return false;const m=new Map(p.map(x=>[mkey(x),x.c]));return q.every(x=>{const c=m.get(mkey(x));return c&&feq(c,x.c)})}
+const pdeg=p=>Math.max(0,...p.map(mdeg));
+function pval(p,vals){return p.reduce((s,m)=>{let t=m.c;for(const k in m.v)t=fmul(t,fpow(vals[k]||fr(2),m.v[k]));return fadd(s,t)},fr(0))}
+
+/* --- parser: accetta x^2, x², 1/2a (= ½·a), 3·x, 2,5x, parentesi e potenze --- */
+function normIn(raw){
+  return String(raw).replace(/\s+/g,'').replace(/,/g,'.').replace(/[·×*]/g,'*').replace(/[−–—]/g,'-').replace(/:/g,'/')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+[...m].map(c=>UNSUP[c]).join(''));
+}
+function parseExpr(raw){
+  const s=normIn(raw);
+  if(!s)return{err:'vuoto'};
+  const toks=s.match(/\d+(?:\.\d+)?|[a-zA-Z]|[-+*/^()]|./g);
+  let i=0;const peek=()=>toks[i],next=()=>toks[i++];
+  const fail=msg=>{throw new Error(msg)};
+  function atom(){
+    const t=next();
+    if(t===undefined)fail('Manca qualcosa alla fine.');
+    if(/^\d/.test(t)){
+      if(t.includes('.')){const k=t.split('.')[1].length;return{t:'num',p:[M(fr(Math.round(parseFloat(t)*10**k),10**k))]}}
+      return{t:'num',p:[M(+t)]};
+    }
+    if(/^[a-zA-Z]$/.test(t))return{t:'var',p:[M(1,{[t]:1})]};
+    if(t==='('){const e=expr();if(next()!==')')fail('Manca una parentesi chiusa.');return{t:'par',p:e.p,inner:e}}
+    fail(t===')'?'C’è una parentesi chiusa di troppo.':'Non capisco il simbolo «'+t+'».');
+  }
+  function power(){
+    let a=atom();
+    if(peek()==='^'){next();const e=next();if(!/^\d+$/.test(e||''))fail('Dopo ^ scrivi un numero intero.');const n=+e;if(n>12)fail('Esponente troppo grande.');
+      a={t:'pow',p:ppow(a.p,n),base:a,e:n}}
+    return a;
+  }
+  function term(){
+    const fs=[power()];
+    for(;;){
+      const t=peek();
+      if(t==='*'){next();fs.push(power());continue}
+      if(t==='/'){next();const d=power();if(d.p.length!==1||Object.keys(d.p[0].v).length)fail('Puoi dividere solo per un numero.');if(d.p[0].c.n===0)fail('Non si divide per zero.');
+        fs.push({t:'num',p:[M(fdiv(fr(1),d.p[0].c))],div:true});continue}
+      if(t!==undefined&&(/^[a-zA-Z0-9(]/.test(t))){fs.push(power());continue}
+      break;
+    }
+    let p=[M(1)];for(const f of fs)p=pmul(p,f.p);
+    return fs.length===1?{...fs[0],p}:{t:'mul',p,fs};
+  }
+  function expr(){
+    const terms=[];let sign=1;
+    if(peek()==='+'||peek()==='-')sign=next()==='-'?-1:1;
+    terms.push({sign,n:term()});
+    while(peek()==='+'||peek()==='-'){const sg=next()==='-'?-1:1;terms.push({sign:sg,n:term()})}
+    const p=padd(...terms.map(x=>x.sign<0?pneg(x.n.p):x.n.p));
+    return terms.length===1&&terms[0].sign>0?terms[0].n:{t:'add',p,terms};
+  }
+  try{
+    const e=expr();
+    if(i<toks.length)fail(toks[i]===')'?'C’è una parentesi chiusa di troppo.':'Non capisco «'+toks.slice(i).join('')+'».');
+    return{ast:e,p:e.p};
+  }catch(er){return{err:er.message}}
+}
+function parseMono(raw){const r=parseExpr(raw);if(r.err)return null;if(r.p.length!==1)return null;return r.p[0]}
+/* quanti fattori non costanti contiene una scrittura (per capire se è "scomposta") */
+function factorCount(ast){
+  let node=ast;
+  if(node.t==='add'){if(node.terms.length!==1)return 0;node=node.terms[0].n}
+  const fs=node.t==='mul'?node.fs:[node];
+  let k=0;
+  for(const f of fs){
+    if(f.t==='pow'){if(pdeg(f.base.p)>0&&f.base.p.length>1)k+=f.e;else if(pdeg(f.base.p)>0)k+=0}
+    else if(f.t==='par'){if(f.p.length>1&&pdeg(f.p)>0)k+=1}
+  }
+  return k;
+}
+const hasParen=raw=>/[()]/.test(raw);
+
+/* --- scrittura in testo semplice (per SVG, aria-label) --- */
+const varTxt=v=>Object.keys(v).sort().map(k=>k+(v[k]>1?String(v[k]).split('').map(c=>SUP[c]).join(''):'')).join('');
+const coefTxt=f=>{const n=Math.abs(f.n);return f.d===1?String(n):n+'/'+f.d};
+function absTxt(m){if(m.c.n===0)return'0';const vs=varTxt(m.v);const one=Math.abs(m.c.n)===1&&m.c.d===1;if(!vs)return coefTxt(m.c);return(one?'':coefTxt(m.c))+vs}
+function monoTxt(m){return(m.c.n<0?'−':'')+absTxt(m)}
+function polyTxt(p){p=p.filter(m=>m.c.n!==0);if(!p.length)return'0';return p.map((m,i)=>i===0?monoTxt(m):(m.c.n<0?' − ':' + ')+absTxt(m)).join('')}
+const simple=m=>m.c.n>0&&m.c.d===1&&(Object.keys(m.v).length===0||(m.c.n===1&&Object.keys(m.v).length===1&&Object.values(m.v)[0]===1));
+const parTxt=m=>simple(m)?absTxt(m):'('+monoTxt(m)+')';
+
+/* --- scrittura in HTML con frazioni impilate --- */
+const varHTML=v=>Object.keys(v).sort().map(k=>'<i>'+k+'</i>'+(v[k]>1?'<sup>'+v[k]+'</sup>':'')).join('');
+const fracHTML=(n,d)=>'<span class="fr"><span>'+n+'</span><span>'+d+'</span></span>';
+function absHTML(m){
+  if(m.c.n===0)return'0';
+  const vs=varHTML(m.v),n=Math.abs(m.c.n),d=m.c.d;
+  const c=d===1?String(n):fracHTML(n,d);
+  if(!vs)return c;
+  return(n===1&&d===1?'':c)+vs;
+}
+const monoHTML=m=>(m.c.n<0?'−':'')+absHTML(m);
+function polyHTML(p){p=p.filter(m=>m.c.n!==0);if(!p.length)return'0';return p.map((m,i)=>i===0?monoHTML(m):(m.c.n<0?' − ':' + ')+absHTML(m)).join('')}
+const parHTML=m=>simple(m)?absHTML(m):'('+monoHTML(m)+')';
+/* binomio con il segno corretto fra i termini: (3x − 2) */
+const binHTML=(a,b)=>'('+monoHTML(a)+(b.c.n<0?' − ':' + ')+absHTML(b)+')';
+const binTxt=(a,b)=>'('+monoTxt(a)+(b.c.n<0?' − ':' + ')+absTxt(b)+')';
+const col=(c,h)=>'<span class="k'+c+'">'+h+'</span>';
+
+/* --- verifica numerica: sostituisce valori piccoli alle lettere --- */
+const VALS={x:2,y:3,a:2,b:3,z:4,t:2,k:3,m:2,n:3};
+function pickVals(...ps){const vars=new Set();ps.flat().forEach(m=>Object.keys(m.v).forEach(k=>vars.add(k)));const o={};[...vars].sort().forEach(k=>o[k]=fr(VALS[k]||2));return o}
+const fTxt=f=>(f.n<0?'−':'')+coefTxt(f);
+const valsTxt=o=>Object.keys(o).map(k=>'<i>'+k+'</i> = '+fTxt(o[k])).join(', ');
+
+/* --- tastierina matematica: inserisce nel campo attivo --- */
+let lastField=null;
+document.addEventListener('focusin',e=>{if(e.target.matches('input.mf'))lastField=e.target});
+function keypad(){
+  const keys=[['x','x'],['y','y'],['a','a'],['b','b'],['²','²'],['³','³'],['+','+'],['−','−'],['/','/'],['(','('],[')',')'],['⌫','BS']];
+  return'<div class="kp" role="group" aria-label="Tastiera matematica">'+keys.map(([l,v])=>'<button type="button" data-k="'+v+'" aria-label="'+(v==='BS'?'cancella':l)+'">'+l+'</button>').join('')+'</div>';
+}
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.kp button'))e.preventDefault()});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.kp button');if(!b)return;
+  const scope=b.closest('.card');
+  let f=lastField&&scope&&scope.contains(lastField)?lastField:scope&&scope.querySelector('input.mf:not([disabled])');
+  if(!f)return;
+  const s=f.selectionStart??f.value.length,en=f.selectionEnd??f.value.length;
+  if(b.dataset.k==='BS'){if(s===en&&s>0)f.setRangeText('',s-1,s,'end');else f.setRangeText('',s,en,'end')}
+  else f.setRangeText(b.dataset.k,s,en,'end');
+  f.focus({preventScroll:true});f.dispatchEvent(new Event('input',{bubbles:true}));
+});
+
+/* --- schede (tab) accessibili, sincronizzate con l'indirizzo #... --- */
+function setupTabs(names){
+  const tabs=names.map(n=>$('tab-'+n));
+  function show(n,focus){
+    if(!names.includes(n))n=names[0];
+    names.forEach((m,i)=>{const on=m===n;tabs[i].setAttribute('aria-selected',on);tabs[i].tabIndex=on?0:-1;$('panel-'+m).hidden=!on});
+    if(focus)$('tab-'+n).focus();
+    if(location.hash.slice(1)!==n)history.replaceState(null,'','#'+n);
+    document.dispatchEvent(new CustomEvent('tabshow',{detail:n}));
+  }
+  tabs.forEach((t,i)=>{
+    t.onclick=()=>{show(names[i]);window.scrollTo({top:$('tabs').offsetTop-8,behavior:'smooth'})};
+    t.onkeydown=e=>{let j=null;if(e.key==='ArrowRight')j=(i+1)%names.length;if(e.key==='ArrowLeft')j=(i+names.length-1)%names.length;if(e.key==='Home')j=0;if(e.key==='End')j=names.length-1;if(j!==null){e.preventDefault();show(names[j],true)}};
+  });
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{show(b.dataset.go);window.scrollTo({top:$('tabs').offsetTop-8,behavior:'smooth'})});
+  window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+}
+
+/* --- gruppi di pulsanti a scelta singola --- */
+function seg(id,onChange){
+  const box=$(id);
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));onChange(b.dataset.v)});
+  return()=>box.querySelector('[aria-pressed=true]').dataset.v;
+}
+
+/* --- punteggio salvato nel browser (nessun dato esce dal dispositivo) --- */
+function Score(storeKey,el){
+  let s={ok:0,tot:0,streak:0,best:0};
+  try{Object.assign(s,JSON.parse(localStorage.getItem(storeKey)||'{}'))}catch(e){}
+  function save(){try{localStorage.setItem(storeKey,JSON.stringify(s))}catch(e){}}
+  function render(){
+    el.querySelector('.sc-ok').textContent=s.ok+' su '+s.tot;
+    el.querySelector('.sc-st').textContent=s.streak;
+    el.querySelector('.sc-best').textContent=s.best;
+    el.querySelector('.bar i').style.width=(s.tot?Math.round(100*s.ok/s.tot):0)+'%';
+  }
+  el.querySelector('.sc-reset').onclick=()=>{s={ok:0,tot:0,streak:0,best:0};save();render()};
+  render();
+  return{add(good){s.tot++;if(good){s.ok++;s.streak++;s.best=Math.max(s.best,s.streak)}else s.streak=0;save();render()}};
+}
+
+/* --- rivelazione passo passo --- */
+function stepper(btnId,listSel){
+  const btn=$(btnId),items=[...document.querySelectorAll(listSel)];let k=0;
+  function reset(){k=0;items.forEach(x=>x.classList.add('later'));btn.textContent='Passo successivo';btn.disabled=false}
+  btn.onclick=()=>{
+    if(k>=items.length){reset();return}
+    items[k].classList.remove('later');k++;
+    if(k>=items.length)btn.textContent='Ricomincia';
+  };
+  reset();
+}
+const announce=(el,html)=>{el.innerHTML=html};
+
+/* ================= PAGINA: SOMMA PER DIFFERENZA ================= */
+const TWO=M(2);
+function badSq(m){const v={};for(const k in m.v)v[k]=m.v[k]*2;return{c:fr(Math.abs(m.c.n),m.c.d),v}}
+const isPoly1=(r,m)=>!r.err&&peq(r.p,[m]);
+const parenHTML=(t1,t2)=>'('+monoHTML(t1)+(t2.c.n<0?' − ':' + ')+absHTML(t2)+')';
+const parenTxt=(t1,t2)=>'('+monoTxt(t1)+(t2.c.n<0?' − ':' + ')+absTxt(t2)+')';
+/* un esercizio: A resta uguale, B cambia segno; p1 e p2 sono le due parentesi (già nell'ordine da mostrare) */
+function mkPair(A,B,mix){
+  let p1=[A,B],p2=[A,mneg(B)];
+  if(mix){if(Math.random()<.5)p1=[p1[1],p1[0]];if(Math.random()<.5)p2=[p2[1],p2[0]];if(Math.random()<.5)[p1,p2]=[p2,p1]}
+  else if(Math.random()<.4)[p1,p2]=[p2,p1];
+  return{A,B,p1,p2,sol:combine([msq(A),mneg(msq(B))])};
+}
+const prodHTML=P=>parenHTML(...P.p1)+parenHTML(...P.p2);
+const prodTxt=P=>parenTxt(...P.p1)+parenTxt(...P.p2);
+
+/* ---------- CAPISCI ---------- */
+$('p1btn').onclick=()=>{$('p1ans').classList.remove('later');$('p1btn').setAttribute('aria-expanded','true');$('p1btn').hidden=true};
+(function(){
+  const cells=['c11','c12','c21','c22'],labels=['Mostra il secondo prodotto','Mostra il terzo prodotto','Mostra il quarto prodotto','Somma tutto','Ricomincia'];
+  let k=0;
+  const reset=()=>{k=0;cells.forEach(c=>$(c).classList.add('hid'));['c12','c21'].forEach(c=>$(c).classList.remove('gone'));$('tsum').classList.add('later');$('tbtn').textContent='Mostra il primo prodotto'};
+  $('tbtn').onclick=()=>{
+    if(k<4)$(cells[k]).classList.remove('hid');else if(k===4){$('tsum').classList.remove('later');['c12','c21'].forEach(c=>$(c).classList.add('gone'))}else{reset();return}
+    $('tbtn').textContent=labels[k];k++;
+  };
+  reset();
+})();
+stepper('exbtn','#ex1 .st');
+
+/* chi è a, chi è b */
+const WHO=[[M(1,{x:1}),M(3),0],[M(3),M(1,{x:1}),0],[M(1,{x:1}),M(3),1],[M(3),M(1,{x:1}),2],[M(-1,{x:1}),M(2),0]];
+function whoForms(A,B,f){ // f=0: (A+B)(A−B); 1: (B+A)(A−B); 2: (B+A)(−B+A)
+  if(f===0)return[[A,B],[A,mneg(B)]];
+  if(f===1)return[[B,A],[A,mneg(B)]];
+  return[[B,A],[mneg(B),A]];
+}
+const hl=(m,cls,first)=>'<span class="'+cls+'">'+(first?monoHTML(m):(m.c.n<0?'− ':'+ ')+absHTML(m))+'</span>';
+function whoShow(i){
+  const[A,B,f]=WHO[i],ps=whoForms(A,B,f);
+  const ph=ps.map(p=>'('+p.map((m,j)=>hl(m,mkey(m)===mkey(A)&&feq(m.c,A.c)?'hl-a':'hl-b',j===0)).join(' ')+')').join('');
+  $('whoOut').innerHTML=`<div class="math" style="text-align:center">${ph} = <b>${polyHTML(combine([msq(A),mneg(msq(B))]))}</b></div>
+    <p class="note" style="text-align:center"><span class="kA">${monoHTML(A)}</span> ha lo stesso segno nelle due parentesi → è <span class="kA">a</span>. <span class="kB">${absHTML(B)}</span> cambia segno → è <span class="kB">b</span>.</p>`;
+  $('who').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+}
+$('who').innerHTML=WHO.map(([A,B,f],i)=>{const ps=whoForms(A,B,f);return'<button data-i="'+i+'" aria-pressed="false">'+ps.map(p=>parenHTML(...p)).join('')+'</button>'}).join('');
+$('who').onclick=e=>{const b=e.target.closest('button');if(b)whoShow(+b.dataset.i)};
+whoShow(0);
+
+/* aree con la striscia che si sposta */
+let moved=false;
+function drawAreas(){
+  const sa=$('sa'),sb=$('sb');sb.max=+sa.value-1;if(+sb.value>+sb.max)sb.value=sb.max;
+  const a=+sa.value,b=+sb.value;$('oa').value=a;$('ob').value=b;
+  const o=30,u=300/(a+b),A=a*u,Bq=b*u,D=A-Bq;
+  const grid=(w,h)=>{let g='';for(let i=1;i<w/u-0.01;i++)g+=`<line x1="${i*u}" y1="0" x2="${i*u}" y2="${h}"/>`;for(let j=1;j<h/u-0.01;j++)g+=`<line x1="0" y1="${j*u}" x2="${w}" y2="${j*u}"/>`;return`<g style="stroke:currentColor;opacity:.22;stroke-width:1">${g}</g>`};
+  const R=(x,y,w,h,f,s,dash)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:${f?'var('+f+')':'none'};stroke:var(${s});stroke-width:2.5${dash?';stroke-dasharray:7 5':''}"/>`;
+  const hid=moved?['ta','ta2','tcorner']:['tab','tamb'];
+  const T=(x,y,t,s,c,id='')=>`<text ${id?'id="'+id+'"':''} x="${x}" y="${y}" style="fill:var(${c});font:700 ${s}px Atkinson Hyperlegible,system-ui,sans-serif;transition:opacity .6s;opacity:${hid.includes(id)?0:1}" text-anchor="middle" dominant-baseline="central">${t}</text>`;
+  let g='';
+  g+='<g id="corner" style="transition:opacity .6s;opacity:'+(moved?0:1)+'">'+R(o+D,o+D,Bq,Bq,'','--R',1)+'</g>'+T(o+D+Bq/2,o+D+Bq/2,'− '+b*b,Math.max(11,Math.min(18,Bq/2.4)),'--R','tcorner');
+  g+=`<g transform="translate(${o} ${o})">`+R(0,0,A,D,'--Ab','--A')+grid(A,D)+T(A/2,D/2,a+' × '+(a-b),Math.max(12,Math.min(20,D/2.5)),'--A')+'</g>';
+  g+=`<g id="strip" style="transform:translate(${o}px,${o+D}px)">`+R(0,0,D,Bq,'--Xb','--X')+grid(D,Bq)+T(D/2,Bq/2,(a-b)+' × '+b,Math.max(11,Math.min(18,Bq/2.4)),'--X')+'</g>';
+  g+=T(o+A/2,o-13,'a = '+a,15,'--A','ta')+T(o-14,o+A/2,a,15,'--A','ta2');
+  g+=T(o+(A+Bq)/2,o-13,'a + b = '+(a+b),15,'--P','tab')+T(o-16,o+D/2,a-b,15,'--P','tamb');
+  $('geoA').innerHTML=`<svg viewBox="0 0 ${o+A+Bq+10} ${o+A+10}" role="img" aria-label="Quadrato di lato ${a} senza un angolo di lato ${b}; la striscia si sposta e forma un rettangolo ${a+b} per ${a-b}">${g}</svg>`;
+  setMoved(moved,true);
+}
+function setMoved(m,instant){
+  moved=m;const a=+$('sa').value,b=+$('sb').value,o=30,u=300/(a+b),A=a*u,Bq=b*u,D=A-Bq;
+  const s=$('strip');if(instant)s.style.transition='none';
+  s.style.transform=m?`translate(${o+A+Bq}px,${o}px) rotate(90deg)`:`translate(${o}px,${o+D}px)`;
+  if(instant){s.getBoundingClientRect();s.style.transition=''}
+  const vis=(id,on)=>{$(id).style.opacity=on?1:0};
+  vis('ta',!m);vis('ta2',!m);vis('tab',m);vis('tamb',m);vis('tcorner',!m);vis('corner',!m);
+  $('move').textContent=m?'Rimetti a posto la striscia':'Sposta la striscia';
+  $('geoSum').innerHTML=m?`Rettangolo: (<span class="kA">${a}</span> + <span class="kB">${b}</span>) × (<span class="kA">${a}</span> − <span class="kB">${b}</span>) = ${a+b} × ${a-b} = <b>${(a+b)*(a-b)}</b>`
+    :`Quadrato meno quadratino: <span class="kA">${a}²</span> − <span class="kB">${b}²</span> = ${a*a} − ${b*b} = <b>${a*a-b*b}</b>`;
+}
+$('move').onclick=()=>setMoved(!moved);
+['sa','sb'].forEach(id=>$(id).addEventListener('input',drawAreas));
+drawAreas();
+
+/* ---------- CALCOLA ---------- */
+let ord=0;
+seg('ord',v=>{ord=+v;update()});
+const EX=[['x','3'],['2a','5'],['3x','2y'],['x^2','1'],['1/2a','4'],['5','x'],['-x','2']];
+$('chips').innerHTML=EX.map((e,i)=>{const A=parseMono(e[0]),B=parseMono(e[1]);return'<button data-i="'+i+'">'+parenTxt(A,B)+parenTxt(A,mneg(B))+'</button>'}).join('');
+$('chips').onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i==null)return;$('inA').value=EX[i][0];$('inB').value=EX[i][1];update()};
+['inA','inB'].forEach(id=>$(id).addEventListener('input',update));
+function readTerm(id,name){
+  const r=parseExpr($(id).value);
+  if(r.err)return{err:'Il termine '+name+': '+(r.err==='vuoto'?'scrivi qualcosa.':r.err)};
+  if(r.p.length!==1)return{err:'Il termine '+name+' deve essere un solo monomio.'};
+  if(r.p[0].c.n===0)return{err:'Il termine '+name+' vale zero.'};
+  return{m:r.p[0]};
+}
+function update(){
+  const RA=readTerm('inA','a'),RB=readTerm('inB','b'),bad=RA.err||RB.err;
+  $('outAlg').style.opacity=bad?.35:1;
+  if(bad){$('prev').innerHTML='<span class="err">'+esc(bad)+'</span>';return}
+  const A=RA.m,B=RB.m;
+  if(mkey(A)===mkey(B)){$('prev').innerHTML='<span class="err">I due termini sono simili: scegline due diversi.</span>';$('outAlg').style.opacity=.35;return}
+  const ps=ord===0?[[A,B],[A,mneg(B)]]:ord===1?[[A,mneg(B)],[A,B]]:[[B,A],[A,mneg(B)]];
+  const head=parenHTML(...ps[0])+parenHTML(...ps[1]);
+  $('prev').innerHTML='Ho letto: <b>'+head+'</b>';
+  // tabella dei prodotti
+  const r1=ps[0],c2=ps[1];
+  const cls=m=>{const k=mkey(m);if(k===mkey(msq(A))&&feq(m.c,msq(A).c))return'cA';if(k===mkey(msq(B))&&feq(m.c,mneg(msq(B)).c))return'cB';return'cX gone'};
+  const th=(m,j)=>(j===0?monoHTML(m):(m.c.n<0?'− ':'+ ')+absHTML(m));
+  let tb='<table class="prod" aria-label="Tabella dei quattro prodotti"><thead><tr><th>×</th>'+c2.map((m,j)=>'<th scope="col">'+th(m,j)+'</th>').join('')+'</tr></thead><tbody>';
+  r1.forEach((m,i)=>{tb+='<tr><th scope="row">'+th(m,i)+'</th>'+c2.map(n=>{const p=mmul(m,n);return'<td class="'+cls(p)+'">'+monoHTML(p)+'</td>'}).join('')+'</tr>'});
+  tb+='</tbody></table>';
+  const mixed=mmul(A,B);
+  $('steps').innerHTML=
+   `<div class="step"><span class="dot dK">1</span><div><div class="lbl">Moltiplica ogni termine per ogni termine</div>${tb}</div></div>
+    <div class="step"><span class="dot dX">2</span><div><div class="lbl">I prodotti misti sono opposti e si annullano</div><div class="math"><span class="kX">${monoHTML(mneg(mixed))} + ${absHTML(mixed)} = 0</span></div></div></div>
+    <div class="step"><span class="dot dA">3</span><div><div class="lbl">Quadrato del termine che resta uguale</div><div class="math">${parHTML(A)}² = <span class="kA">${monoHTML(msq(A))}</span></div></div></div>
+    <div class="step"><span class="dot dB">4</span><div><div class="lbl">Meno il quadrato del termine che cambia segno</div><div class="math">${parHTML(B)}² = ${monoHTML(msq(B))} → si sottrae: <span class="kB">${monoHTML(mneg(msq(B)))}</span></div></div></div>`;
+  const sol=combine([msq(A),mneg(msq(B))]);
+  $('res').innerHTML=head+' = '+polyHTML(sol);
+  $('resNote').textContent='Al contrario, '+polyTxt(sol)+' si scompone in '+parenTxt(A,B)+parenTxt(A,mneg(B))+'. Lo vedi nella scheda Scomponi.';
+  const vals=pickVals([A,B]);
+  const ev=p=>pval(p,vals);
+  const L=fmul(ev(ps[0]),ev(ps[1])),Rv=ev(sol);
+  $('check').innerHTML=Object.keys(vals).length?
+   `<p>Sostituisco ${valsTxt(vals)}.</p><p class="math">Prima: ${head} → ${fTxt(ev(ps[0]))} · ${fTxt(ev(ps[1]))} = <b>${fTxt(L)}</b><br>Dopo: ${polyHTML(sol)} → <b>${fTxt(Rv)}</b> <span class="${feq(L,Rv)?'kB':'kR'}">${feq(L,Rv)?'✓ uguali':'✗'}</span></p>`
+   :'<p>Ci sono solo numeri: il risultato è già un numero.</p>';
+}
+update();
+function quick(){
+  const p=Math.round(+$('qp').value),q=Math.round(+$('qq').value);
+  if(!(p>0&&q>0&&p<10000&&q<10000)){$('qOut').innerHTML='<span class="err">Scrivi due numeri interi positivi.</span>';return}
+  if((p+q)%2){$('qOut').innerHTML=`${p} e ${q} non hanno un numero intero esattamente in mezzo: prova con due numeri pari o due dispari, per esempio ${p} e ${q+1}.`;return}
+  const m=(p+q)/2,d=Math.abs(p-q)/2;
+  if(d===0){$('qOut').innerHTML=`I due numeri sono uguali: è un quadrato, ${p}² = ${p*p}.`;return}
+  const lo=Math.min(p,q),hi=Math.max(p,q);
+  $('qOut').innerHTML=`${lo} · ${hi} = (<span class="kA">${m}</span> − <span class="kB">${d}</span>)(<span class="kA">${m}</span> + <span class="kB">${d}</span>) = <span class="kA">${m}²</span> − <span class="kB">${d}²</span> = ${m*m} − ${d*d} = <b>${p*q}</b>`;
+}
+['qp','qq'].forEach(id=>$(id).addEventListener('input',quick));quick();
+
+/* ---------- GENERATORI ---------- */
+const LET=['x','a','y'];
+function genAB(level){
+  let A,B;
+  if(level===1){A=M(1,{[pick(LET)]:1});B=M(rnd(1,10))}
+  else if(level===2){
+    const L=pick(LET),L2=pick(['x','y','a','b'].filter(z=>z!==L)),t=rnd(1,4);
+    if(t===1){A=M(rnd(2,6),{[L]:1});B=M(rnd(1,9))}
+    else if(t===2){A=M(rnd(1,4),{[L]:1});B=M(rnd(1,4),{[L2]:1})}
+    else if(t===3){A=M(rnd(1,9));B=M(1,{[L]:1})}
+    else{A=M(1,{[L]:1});B=M(rnd(2,9))}
+  }else{
+    const t=rnd(1,6);
+    if(t===1){A=M(fr(1,pick([2,3])),{x:1});B=M(rnd(1,6))}
+    else if(t===2){A=M(1,{x:2});B=M(rnd(1,7))}
+    else if(t===3){A=M(rnd(2,5),{a:1});B=M(fr(1,pick([2,3,5])))}
+    else if(t===4){A=M(-rnd(1,3),{x:1});B=M(rnd(1,6))}
+    else if(t===5){A=M(rnd(1,3),{x:1,y:1});B=M(rnd(2,5))}
+    else{A=M(rnd(2,4),{a:2});B=M(rnd(2,5),{b:1})}
+  }
+  return{A,B};
+}
+function gen(level){const{A,B}=genAB(level);return mkPair(A,B,level>1)}
+
+/* ---------- ESERCITATI ---------- */
+const sc1=Score('mi-sd-ese',$('score1'));
+let lvl1=1,kind1='guidato',cur=null;
+seg('lvl1',v=>{lvl1=+v;newEx()});
+seg('kind1',v=>{kind1=v;newEx()});
+function finish(fbEl,good,html){if(!cur.scored){cur.scored=true;sc1.add(good)}fbEl.innerHTML=html}
+const nextBtn='<div class="next-row"><button class="btn" data-next>Nuovo esercizio →</button></div>';
+$('exBody').addEventListener('click',e=>{if(e.target.closest('[data-next]'))newEx()});
+$('scBody').addEventListener('click',e=>{if(e.target.closest('[data-next]'))newSc()});
+function diagnose(p,A,B){
+  const a2=msq(A),b2=msq(B),sol=combine([a2,mneg(b2)]),ab=mmul(TWO,mmul(A,B));
+  const C=[
+    [[a2,b2],'Il segno in mezzo è meno: (a + b)(a − b) = a² − b².'],
+    [[mneg(a2),b2],'Hai invertito i ruoli: si sottrae il quadrato del termine che <b>cambia segno</b>, cioè '+absHTML(B)+'.'],
+    [[a2,mneg(ab),b2],'Non è un quadrato di binomio: i prodotti misti si annullano, il termine di mezzo non c’è.'],
+    [[a2,ab,b2],'Non è un quadrato di binomio: i prodotti misti si annullano, il termine di mezzo non c’è.'],
+    [[a2,mneg(ab),mneg(b2)],'I prodotti misti sono opposti: si annullano, non si sommano.'],
+    [[a2,ab,mneg(b2)],'I prodotti misti sono opposti: si annullano, non si sommano.'],
+    [[badSq(A),mneg(b2)],'Eleva al quadrato anche il numero: '+parHTML(A)+'² = '+monoHTML(a2)+'.'],
+    [[a2,mneg(badSq(B))],'Eleva al quadrato anche il numero: '+parHTML(B)+'² = '+monoHTML(b2)+'.'],
+    [[badSq(A),mneg(badSq(B))],'Eleva al quadrato anche i numeri, non solo le lettere.'],
+  ];
+  for(const[c,msg]of C)if(!peq(combine(c),sol)&&peq(p,c))return msg;
+  return'Ricorda: quadrato del termine che resta uguale, meno quadrato del termine che cambia segno.';
+}
+function solHTML(P){
+  return`<div class="det"><div><span class="kA">${monoHTML(P.A)}</span> ha lo stesso segno nelle due parentesi, <span class="kB">${absHTML(P.B)}</span> cambia segno.</div>
+    <div>${parHTML(P.A)}² − ${parHTML(mabs(P.B))}² = <b>${polyHTML(P.sol)}</b></div></div>`;
+}
+function newEx(){
+  const P=gen(lvl1);cur={...P,scored:false};
+  const{A,B,sol}=P,a2=msq(A),b2=msq(B),Bx=$('exBody');
+  if(kind1==='libero'){
+    Bx.innerHTML=`<h2>Sviluppa</h2><div class="q">${prodHTML(P)}</div>
+      <label class="lab" for="ans">La tua risposta</label><input class="mf" id="ans" placeholder="es. x^2 - 9" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="preview" id="ansPrev"></div>${keypad()}
+      <div class="row"><button class="btn" id="chk">Controlla</button><button class="ghost" id="hint">Un aiuto</button><button class="ghost" id="show">Mostra la soluzione</button></div>
+      <div class="fb" id="fb" aria-live="polite"></div>`;
+    $('ans').addEventListener('input',()=>{const r=parseExpr($('ans').value);$('ansPrev').innerHTML=!$('ans').value||r.err?'':'Ho letto: <b>'+polyHTML(r.p)+'</b>'});
+    $('ans').addEventListener('keydown',e=>{if(e.key==='Enter')$('chk').click()});
+    let hints=0;
+    $('hint').onclick=()=>{hints++;const h=[`Il termine che ha lo stesso segno nelle due parentesi è <span class="kA">${monoHTML(A)}</span>.`,`Il termine che cambia segno è <span class="kB">${absHTML(B)}</span>.`,`Calcola ${parHTML(A)}² − ${parHTML(mabs(B))}².`];$('fb').innerHTML='<div class="det">'+h.slice(0,hints).join('<br>')+'</div>';if(hints>=3)$('hint').disabled=true};
+    $('chk').onclick=()=>{
+      const raw=$('ans').value,r=parseExpr(raw);
+      if(r.err){$('fb').innerHTML='<span class="ko">'+esc(r.err==='vuoto'?'Scrivi la risposta.':r.err)+'</span>';return}
+      if(hasParen(raw)){$('fb').innerHTML='<span class="ko">Scrivi il risultato sviluppato, senza parentesi.</span>';return}
+      if(peq(r.p,sol)){$('ans').classList.add('good');return finish($('fb'),true,'<span class="ok">Giusto! ✓</span>'+nextBtn)}
+      finish($('fb'),false,'<span class="ko">Non ancora.</span><div class="det">'+diagnose(r.p,A,B)+'</div>');
+    };
+    $('show').onclick=()=>finish($('fb'),false,solHTML(P)+nextBtn);
+    setTimeout(()=>$('ans').focus({preventScroll:true}),0);
+  }
+  else if(kind1==='guidato'){
+    Bx.innerHTML=`<h2>Un passo alla volta</h2><div class="q">${prodHTML(P)}</div>
+      <div class="gl">
+        <span class="dot dA">a</span><div><div class="lbl">Il termine che ha lo <b>stesso segno</b> nelle due parentesi</div><input class="mf sm" id="g1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="termine che resta uguale"></div><div class="mark" id="m1"></div>
+        <span class="dot dB">b</span><div><div class="lbl">Il termine che <b>cambia segno</b> (scrivilo senza segno)</div><input class="mf sm" id="g2" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="termine che cambia segno"></div><div class="mark" id="m2"></div>
+        <span class="dot dK">=</span><div><div class="lbl">Risultato: <span class="kA">a²</span> − <span class="kB">b²</span> =</div><input class="mf" id="g3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="risultato"></div><div class="mark" id="m3"></div>
+      </div>${keypad()}
+      <div class="row"><button class="btn" id="chk">Controlla</button><button class="ghost" id="show">Mostra la soluzione</button></div>
+      <div class="fb" id="fb" aria-live="polite"></div>`;
+    const ids=['g1','g2','g3'];ids.forEach((id,i)=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){if(i<2&&!$(ids[i+1]).value)$(ids[i+1]).focus();else $('chk').click()}}));
+    $('chk').onclick=()=>{
+      const rs=ids.map(id=>parseExpr($(id).value));
+      if(rs.some(r=>r.err==='vuoto')){$('fb').innerHTML='<span class="ko">Riempi tutte e tre le caselle.</span>';return}
+      const eqPM=(r,m)=>!r.err&&(peq(r.p,[m])||peq(r.p,[mneg(m)]));
+      const swapped=eqPM(rs[0],B)&&eqPM(rs[1],A);
+      const ok=[isPoly1(rs[0],A),eqPM(rs[1],B),!rs[2].err&&peq(rs[2].p,sol)];
+      const m=[
+        ok[0]?'':swapped?'Li hai scambiati: guarda quale termine ha lo stesso segno nelle due parentesi.':eqPM(rs[0],A)?'Scrivilo con il suo segno: '+monoHTML(A)+'.':'Cerca il termine scritto uguale, con lo stesso segno, nelle due parentesi.',
+        ok[1]?'':swapped?'Questo è il termine che resta uguale.':'Cerca il termine che è + in una parentesi e − nell’altra.',
+        ok[2]?'':rs[2].err?esc(rs[2].err):diagnose(rs[2].p,A,B)];
+      ids.forEach((id,i)=>{$(id).classList.toggle('good',ok[i]);$(id).classList.toggle('bad',!ok[i]);$('m'+(i+1)).innerHTML=ok[i]?'<span class="kB">✓</span>':'<span class="kR">✗ '+m[i]+'</span>'});
+      if(ok.every(Boolean))finish($('fb'),true,'<span class="ok">Tutto giusto! ✓</span>'+nextBtn);
+      else finish($('fb'),false,'<span class="ko">Correggi le caselle rosse e premi di nuovo Controlla.</span>');
+    };
+    $('show').onclick=()=>finish($('fb'),false,solHTML(P)+nextBtn);
+    setTimeout(()=>$('g1').focus({preventScroll:true}),0);
+  }
+  else if(kind1==='completa'){
+    const inp=(id,w='xs')=>`<input class="mf ${w}" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="casella da completare">`;
+    const t=rnd(1,3);let q,check;
+    if(t===1){q=`(${monoHTML(A)} + ${inp('k1')})(${monoHTML(A)} − ${inp('k2')}) = ${polyHTML(sol)}`;check=()=>{const r=['k1','k2'].map(id=>parseExpr($(id).value));return[isPoly1(r[0],B),isPoly1(r[1],B)]}}
+    else if(t===2){q=`(${inp('k1')} + ${absHTML(B)})(${inp('k2')} − ${absHTML(B)}) = ${polyHTML(sol)}`;check=()=>{const r=['k1','k2'].map(id=>parseExpr($(id).value));const same=!r[0].err&&!r[1].err&&peq(r[0].p,r[1].p);const g=x=>!x.err&&(peq(x.p,[A])||peq(x.p,[mneg(A)]));return[g(r[0])&&same,g(r[1])&&same]}}
+    else{q=`(${monoHTML(A)} + ${absHTML(B)})(${monoHTML(A)} − ${absHTML(B)}) = ${inp('k1','sm')} − ${inp('k2','sm')}`;check=()=>{const r=['k1','k2'].map(id=>parseExpr($(id).value));return[isPoly1(r[0],a2),isPoly1(r[1],b2)]}}
+    Bx.innerHTML=`<h2>Completa le caselle</h2><div class="fz" style="justify-content:center;margin:14px 0">${q}</div>${keypad()}
+      <div class="row"><button class="btn" id="chk">Controlla</button><button class="ghost" id="show">Mostra la soluzione</button></div>
+      <div class="fb" id="fb" aria-live="polite"></div>`;
+    $('chk').onclick=()=>{
+      const ok=check();['k1','k2'].forEach((id,i)=>{$(id).classList.toggle('good',ok[i]);$(id).classList.toggle('bad',!ok[i])});
+      if(ok.every(Boolean))return finish($('fb'),true,'<span class="ok">Giusto! ✓</span>'+nextBtn);
+      finish($('fb'),false,'<span class="ko">Non ancora.</span><div class="det">'+(t===2?'Nelle due caselle va lo stesso termine.':t===3?'Eleva al quadrato i due termini, anche i numeri.':'Il termine che cambia segno è lo stesso nelle due parentesi.')+'</div>');
+    };
+    $('show').onclick=()=>finish($('fb'),false,'<div class="det">('+monoHTML(A)+' + '+absHTML(B)+')('+monoHTML(A)+' − '+absHTML(B)+') = '+polyHTML(sol)+'</div>'+nextBtn);
+  }
+  else if(kind1==='errore'){
+    const st=[a2,b2],res=[...sol];
+    const errs=[];
+    if(!meq(badSq(A),a2))errs.push([0,()=>{st[0]=badSq(A)},'Il numero non è stato elevato al quadrato: '+parHTML(A)+'² = '+monoHTML(a2)+'.']);
+    if(!meq(badSq(B),b2))errs.push([1,()=>{st[1]=badSq(B)},'Il numero non è stato elevato al quadrato: '+parHTML(mabs(B))+'² = '+monoHTML(b2)+'.']);
+    errs.push([2,'plus','Il segno è sbagliato: è una <b>differenza</b> di quadrati, '+polyHTML(sol)+'.']);
+    errs.push([2,'swap','Ha invertito i quadrati: si sottrae il quadrato del termine che cambia segno.']);
+    errs.push([2,'mid','Ha aggiunto un termine di mezzo, come in un quadrato di binomio: qui i prodotti misti si annullano.']);
+    const none=Math.random()<.2,e=none?null:pick(errs);
+    let fin=null;
+    if(e&&typeof e[1]==='function')e[1]();
+    fin=combine([st[0],mneg(st[1])]);
+    if(e&&e[1]==='plus')fin=combine([a2,b2]);
+    if(e&&e[1]==='swap')fin=combine([mneg(a2),b2]);
+    if(e&&e[1]==='mid')fin=[a2,mneg(mmul(TWO,mmul(A,B))),b2];
+    Bx.innerHTML=`<h2>Trova l’errore</h2><p>Un compagno ha svolto ${prodHTML(P)} così. Dov’è l’errore?</p>
+      <div class="steps">
+        <div class="step"><span class="dot dA">1</span><div><div class="lbl">Quadrato del termine che resta uguale</div><div class="math">${parHTML(A)}² = ${monoHTML(st[0])}</div></div></div>
+        <div class="step"><span class="dot dB">2</span><div><div class="lbl">Quadrato del termine che cambia segno</div><div class="math">${parHTML(mabs(B))}² = ${monoHTML(st[1])}</div></div></div>
+        <div class="step"><span class="dot dK">3</span><div><div class="lbl">Risultato</div><div class="math">${polyHTML(fin)}</div></div></div></div>
+      <div class="opts" id="opts"><button data-v="0">Nel passo 1</button><button data-v="1">Nel passo 2</button><button data-v="2">Nel passo 3</button><button data-v="-1">Non c’è nessun errore</button></div>
+      <div class="fb" id="fb" aria-live="polite"></div>`;
+    const right=e?e[0]:-1;
+    $('opts').onclick=ev=>{
+      const btn=ev.target.closest('button');if(!btn||cur.scored)return;
+      const good=+btn.dataset.v===right;
+      $('opts').querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.v===right)x.classList.add('right')});
+      if(!good)btn.classList.add('wrong');
+      finish($('fb'),good,(good?'<span class="ok">Esatto! ✓</span>':'<span class="ko">No.</span>')+'<div class="det">'+(e?e[2]:'Lo svolgimento è giusto: '+polyHTML(sol)+'.')+'</div>'+nextBtn);
+    };
+  }
+  else{ // riconosci
+    const t=rnd(1,4);let p1,p2,right,why;
+    const X=mabs(B);
+    if(t===1){p1=P.p1;p2=P.p2;right='sd';why='Un termine resta uguale e l’altro cambia segno: è una somma per differenza, = '+polyHTML(sol)+'.'}
+    else if(t===2){p1=[A,X];p2=[A,X];if(Math.random()<.5){p1=[A,mneg(X)];p2=[A,mneg(X)]}right='qb';why='Le due parentesi sono uguali: è un quadrato di binomio, '+parenHTML(...p1)+'².'}
+    else if(t===3){p1=[A,X];const other=mkey(X)===''&&X.c.d===1?M(X.c.n+rnd(1,3)):mmul(M(2),X);p2=[A,mneg(other)];right='no';why='I secondi termini sono diversi ('+absHTML(X)+' e '+absHTML(other)+'): non è un prodotto notevole, si moltiplica termine per termine.'}
+    else{p1=[A,X];p2=[mmul(M(2),A),mneg(X)];right='no';why='I primi termini sono diversi ('+monoHTML(A)+' e '+monoHTML(p2[0])+'): non è un prodotto notevole.'}
+    if(lvl1>1&&Math.random()<.5){if(Math.random()<.5)p1=[p1[1],p1[0]];if(Math.random()<.5)p2=[p2[1],p2[0]]}
+    Bx.innerHTML=`<h2>Che prodotto è?</h2><div class="q">${parenHTML(...p1)}${parenHTML(...p2)}</div>
+      <div class="opts" id="opts"><button data-v="sd">Somma per differenza</button><button data-v="qb">Quadrato di binomio</button><button data-v="no">Nessuno dei due</button></div>
+      <div class="fb" id="fb" aria-live="polite"></div>`;
+    $('opts').onclick=ev=>{
+      const btn=ev.target.closest('button');if(!btn||cur.scored)return;
+      const good=btn.dataset.v===right;
+      $('opts').querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.v===right)x.classList.add('right')});
+      if(!good)btn.classList.add('wrong');
+      finish($('fb'),good,(good?'<span class="ok">Esatto! ✓</span>':'<span class="ko">No.</span>')+'<div class="det">'+why+'</div>'+nextBtn);
+    };
+  }
+}
+document.addEventListener('tabshow',e=>{if(e.detail==='esercitati'&&!cur)newEx();if(e.detail==='scomponi'&&!scur)newSc()});
+
+/* ---------- SCOMPONI ---------- */
+const sc2=Score('mi-sd-sco',$('score2'));
+let lvl2=1,kind2='guidato',scur=null;
+seg('lvl2',v=>{lvl2=+v;newSc()});
+seg('kind2',v=>{kind2=v;newSc()});
+function genBin(level){
+  let{A,B}=genAB(level);
+  if(A.c.n<0)A=mneg(A);
+  if(level===3&&Math.random()<.25){A=M(1,{x:2});B=M(pick([1,4,9]))} // x⁴ − 1, x⁴ − 16, x⁴ − 81: si scompone due volte
+  const a2=msq(A),b2=msq(B),r=Math.random();
+  let poly=[a2,mneg(b2)],isD=true,why='',deeper=Object.values(A.v).some(e=>e===2)&&B.c.d===1&&Number.isInteger(Math.sqrt(B.c.n))&&!Object.keys(B.v).length;
+  if(r<.3){
+    isD=false;deeper=false;const t=rnd(1,3);
+    if(t===1){poly=[a2,b2];why='C’è il segno +: una <b>somma</b> di quadrati non si scompone come somma per differenza.'}
+    else if(t===2&&Object.keys(A.v).length===1){const L=Object.keys(A.v)[0];const odd={c:a2.c,v:{[L]:A.v[L]*2+1}};poly=[odd,mneg(b2)];why=monoHTML(odd)+' non è un quadrato: l’esponente è dispari.'}
+    else{poly=[a2,mneg(mmul(TWO,mmul(A,B))),b2];why='Ha tre termini: non è una differenza di due quadrati. È un quadrato di binomio, '+parenHTML(A,mneg(B))+'² (lo trovi nell’altra pagina).'}
+  }
+  if(level>1&&poly.length===2&&Math.random()<.4)poly=[poly[1],poly[0]];
+  return{A,B,poly,isD,why,deeper,ans:isD?parenHTML(A,B)+parenHTML(A,mneg(B)):''};
+}
+function scFinish(good,html){if(!scur.scored){scur.scored=true;sc2.add(good)}$('sfb').innerHTML=html}
+function checkFactor(raw,T){
+  const r=parseExpr(raw),target=combine(T.poly);
+  if(r.err)return{msg:r.err==='vuoto'?'Scrivi la scomposizione.':r.err};
+  const k=factorCount(r.ast);
+  if(k<2)return{msg:'Scrivi il binomio come prodotto di due parentesi, per esempio (x + 3)(x − 3).'};
+  if(peq(r.p,target))return{ok:true,more:T.deeper&&k<3};
+  if(peq(r.p,pneg(target)))return{msg:'Quasi: hai scambiato il termine positivo con quello negativo. Il termine positivo è '+monoHTML(msq(T.A))+'.',p:r.p};
+  return{msg:'Se sviluppi la tua risposta ottieni '+polyHTML(r.p)+', non il binomio di partenza.',p:r.p};
+}
+const moreTip=T=>T.deeper?' Puoi scomporre ancora: '+parenHTML(T.A,mneg(T.B))+' è di nuovo una differenza di quadrati.':'';
+function newSc(){
+  const T=genBin(lvl2);scur={...T,scored:false};const Bx=$('scBody');
+  if(kind2==='libero'){
+    Bx.innerHTML=`<h2>Scomponi, se si può</h2><div class="q">${polyHTML(T.poly)}</div>
+      <label class="lab" for="sans">Scrivi il prodotto</label><input class="mf" id="sans" placeholder="es. (x + 3)(x - 3)" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="preview" id="sPrev"></div>${keypad()}
+      <div class="row"><button class="btn" id="schk">Controlla</button><button class="ghost" id="sno">Non è una differenza di quadrati</button><button class="ghost" id="sshow">Mostra la soluzione</button></div>
+      <div class="fb" id="sfb" aria-live="polite"></div>`;
+    $('sans').addEventListener('keydown',e=>{if(e.key==='Enter')$('schk').click()});
+    $('sans').addEventListener('input',()=>{const r=parseExpr($('sans').value);$('sPrev').innerHTML=!$('sans').value||r.err?'':'Sviluppato fa: <b>'+polyHTML(r.p)+'</b>'});
+    $('schk').onclick=()=>{
+      if(!T.isD)return scFinish(false,'<span class="ko">Attenzione: questo non è una differenza di quadrati.</span><div class="det">'+T.why+'</div>'+nextBtn);
+      const c=checkFactor($('sans').value,T);
+      if(c.ok)return scFinish(true,'<span class="ok">Giusto! ✓</span><div class="det">'+polyHTML(T.poly)+' = '+T.ans+(c.more?'.'+moreTip(T):'')+'</div>'+nextBtn);
+      if(!c.p){$('sfb').innerHTML='<span class="ko">'+c.msg+'</span>';return}
+      scFinish(false,'<span class="ko">Non ancora.</span><div class="det">'+c.msg+'</div>');
+    };
+    $('sno').onclick=()=>{
+      if(!T.isD)scFinish(true,'<span class="ok">Esatto! ✓</span><div class="det">'+T.why+'</div>'+nextBtn);
+      else scFinish(false,'<span class="ko">Invece sì.</span><div class="det">'+monoHTML(msq(T.A))+' e '+monoHTML(msq(T.B))+' sono quadrati e fra loro c’è il meno: '+polyHTML(T.poly)+' = '+T.ans+'.</div>'+nextBtn);
+    };
+    $('sshow').onclick=()=>scFinish(false,'<div class="det">'+(T.isD?polyHTML(T.poly)+' = '+T.ans+(T.deeper?'.'+moreTip(T):''):T.why)+'</div>'+nextBtn);
+    return;
+  }
+  Bx.innerHTML=`<h2>Scomponi passo passo</h2><div class="q">${polyHTML(T.poly)}</div><div id="gs"></div><div class="fb" id="sfb" aria-live="polite"></div>`;
+  const gs=$('gs');let wrong=false;
+  gs.innerHTML=`<div class="mini"><p><b>1. Sono due quadrati con il segno meno fra loro?</b></p><div class="row" id="q1"><button class="ghost" data-v="1">Sì</button><button class="ghost" data-v="0">No</button></div><div class="fb" id="q1fb"></div></div>`;
+  $('q1').onclick=e=>{
+    const v=e.target.closest('button')?.dataset.v;if(v==null)return;
+    $('q1').querySelectorAll('button').forEach(x=>x.disabled=true);
+    const right=T.isD?'1':'0';if(v!==right)wrong=true;
+    if(!T.isD)return scFinish(!wrong,(wrong?'<span class="ko">Guarda meglio.</span>':'<span class="ok">Esatto! ✓</span>')+'<div class="det">'+T.why+'</div>'+nextBtn);
+    $('q1fb').innerHTML=v===right?'<span class="ok">✓</span>':'<span class="ko">Invece sì: '+monoHTML(msq(T.A))+' e '+monoHTML(msq(T.B))+' sono quadrati e c’è il meno.</span>';
+    gs.insertAdjacentHTML('beforeend',`<div class="mini" style="margin-top:10px"><p><b>2. Di cosa sono quadrati?</b></p>
+      <div class="gl"><span class="dot dA">a</span><div><div class="lbl">Il termine positivo, ${monoHTML(msq(T.A))}, è il quadrato di</div><input class="mf xs" id="ra" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="base del termine positivo"></div><div class="mark" id="mra"></div>
+      <span class="dot dB">b</span><div><div class="lbl">Il termine negativo, ${monoHTML(mneg(msq(T.B)))}: senza il meno, è il quadrato di</div><input class="mf xs" id="rb" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="base del termine negativo"></div><div class="mark" id="mrb"></div></div>
+      ${keypad()}<div class="row"><button class="btn" id="c2">Controlla</button></div></div>`);
+    $('c2').onclick=()=>{
+      const ra=parseMono($('ra').value),rb=parseMono($('rb').value);
+      const oka=ra&&peq([msq(ra)],[msq(T.A)]),okb=rb&&peq([msq(rb)],[msq(T.B)]);
+      [['ra',oka,'mra',msq(T.A)],['rb',okb,'mrb',msq(T.B)]].forEach(([id,ok,mid,sq])=>{$(id).classList.toggle('good',!!ok);$(id).classList.toggle('bad',!ok);
+        $(mid).innerHTML=ok?'<span class="kB">✓</span>':'<span class="kR">✗ Cerca un termine che, moltiplicato per sé stesso, dà '+monoHTML(sq)+'.</span>'});
+      if(!(oka&&okb)){wrong=true;return}
+      $('c2').disabled=$('ra').disabled=$('rb').disabled=true;
+      gs.insertAdjacentHTML('beforeend',`<div class="mini" style="margin-top:10px"><p><b>3. Scrivi (a + b)(a − b)</b> con a = ${monoHTML(mabs(ra))} e b = ${monoHTML(mabs(rb))}.</p>
+        <input class="mf" id="rf" placeholder="es. (x + 3)(x - 3)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="scomposizione">${keypad()}
+        <div class="row"><button class="btn" id="c3">Controlla</button><button class="ghost" id="s3">Mostra la soluzione</button></div></div>`);
+      $('rf').addEventListener('keydown',e=>{if(e.key==='Enter')$('c3').click()});
+      $('c3').onclick=()=>{
+        const c=checkFactor($('rf').value,T);
+        if(c.ok){$('rf').classList.add('good');return scFinish(!wrong,'<span class="ok">Giusto! ✓</span><div class="det">'+polyHTML(T.poly)+' = '+T.ans+(c.more?'.'+moreTip(T):'')+'</div>'+nextBtn)}
+        wrong=true;$('rf').classList.add('bad');$('sfb').innerHTML='<span class="ko">'+c.msg+'</span>';
+      };
+      $('s3').onclick=()=>scFinish(false,'<div class="det">'+polyHTML(T.poly)+' = '+T.ans+'</div>'+nextBtn);
+      setTimeout(()=>$('rf').focus({preventScroll:true}),0);
+    };
+  };
+}
+
+setupTabs(['capisci','calcola','esercitati','scomponi']);
+
+})();
+</script>
+</body>
+</html>

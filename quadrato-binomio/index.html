@@ -2,418 +2,966 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prodotti notevoli — calcolatore grafico</title>
-<meta name="description" content="Sviluppo passo passo dei prodotti notevoli con interpretazione geometrica ed esercizi di allenamento.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quadrato di binomio — prodotti notevoli</title>
+<meta name="description" content="Il quadrato di binomio spiegato passo passo: regola, disegno delle aree, calcolatore, esercizi guidati con correzione e scomposizione del trinomio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
-  :root{
-    --bg:#f7f6f2; --card:#fff; --ink:#1f2328; --muted:#5f6670; --line:#dcd9d0;
-    --a:#3b6fd6; --a-bg:#dbe6fb; --ab:#d9822b; --ab-bg:#fbe7d2; --b:#2e9e6b; --b-bg:#d6f1e3;
-    --neg:#c94a4a; --neg-bg:#f8dcdc; --cor:#7d55c7; --cor-bg:#e8defa; --accent:#1f2328;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{--bg:#16181b; --card:#1f2226; --ink:#eceae4; --muted:#a3a8b0; --line:#363a40;
-      --a:#7ea4ef; --a-bg:#24365a; --ab:#f0a75e; --ab-bg:#4a3420; --b:#5fcf9b; --b-bg:#1d4232;
-      --neg:#ef8484; --neg-bg:#4d2626; --cor:#b294ef; --cor-bg:#3a2d57; --accent:#eceae4;}
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  main{max-width:760px;margin:0 auto;padding:18px 14px 40px}
-  .home{display:inline-block;margin-bottom:8px;color:var(--a);font-weight:600;text-decoration:none}
-  h1{font-size:1.35rem;margin:4px 0 2px}
-  .sub{color:var(--muted);margin:0 0 16px;font-size:.95rem}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-  .tabs{display:flex;gap:6px;margin-bottom:14px}
-  .tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
-  .tabs button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-  .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.4rem;font-weight:600}
-  .row input{width:96px;font:inherit;font-size:1.2rem;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
-  .row input:focus{outline:none;border-color:var(--a)}
-  .row select{font:inherit;font-size:1.2rem;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
-  .hint{color:var(--muted);font-size:.85rem;margin-top:8px}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-  .chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 11px;font:inherit;font-size:.9rem;cursor:pointer}
-  .err{color:var(--neg);font-weight:600;margin-top:8px;min-height:1.2em}
-  .rule{font-size:1.15rem;text-align:center;padding:10px;border-radius:10px;background:var(--bg);margin-bottom:12px}
-  .step{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
-  .step:first-of-type{border-top:none}
-  .dot{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;color:#fff}
-  .step .lbl{font-size:.85rem;color:var(--muted)}
-  .step .math{font-size:1.15rem}
-  .result{margin-top:10px;padding:12px;border-radius:12px;border:2px solid var(--accent);font-size:1.35rem;font-weight:700;text-align:center}
-  .note{font-size:.88rem;color:var(--muted);margin-top:8px}
-  .warn{font-size:.95rem;margin-top:10px;padding:10px;border-radius:10px;background:var(--neg-bg)}
-  svg{width:100%;height:auto;display:block;max-width:420px;margin:0 auto}
-  .legend{display:grid;gap:6px;margin-top:12px;font-size:.95rem}
-  .legend div{display:flex;gap:8px;align-items:center}
-  .sw{width:16px;height:16px;border-radius:4px;flex:none;border:1px solid rgba(0,0,0,.15)}
-  .btn{font:inherit;font-weight:600;padding:10px 16px;border-radius:10px;border:none;background:var(--accent);color:var(--bg);cursor:pointer}
-  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-  .ans{width:100%;font:inherit;font-size:1.15rem;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin:10px 0}
-  .q{font-size:1.6rem;font-weight:700;text-align:center;margin:6px 0}
-  .ok{color:var(--b);font-weight:700}
-  .ko{color:var(--neg);font-weight:700}
-  .score{float:right;color:var(--muted);font-size:.9rem}
-  .hidden{display:none}
-  h2{font-size:1.05rem;margin:0 0 10px}
-#modes button[aria-pressed="true"]{border:2px solid var(--ab);font-weight:bold}#pairIntro[hidden]{display:none}
-#pairIntro table{border-collapse:collapse;text-align:center;font-size:1.15rem}
-#pairIntro th,#pairIntro td{border:1px solid var(--line);padding:.35rem 1rem}
-#pairIntro .mixed{background:var(--ab-bg);font-weight:bold}
-.braceLine{font-size:clamp(1rem,4vw,1.45rem);line-height:1.35}
-.braced{display:inline-grid;vertical-align:top;text-align:center;font-weight:650}
-.braced svg{width:100%;height:.55em;color:var(--ab)}
-.braced small{font:600 .75rem/1.5 system-ui}
+/* VOICE: calma, chiara, incoraggiante, frasi corte (pensata anche per BES e DSA)
+   IDEA: il quaderno a quadretti; ogni parte della formula ha sempre lo stesso colore
+   COLORI: blu = primo termine (a), arancione = doppio prodotto / prodotti misti, verde = secondo termine (b), rosso = correzione */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1828);--grid:light-dark(#dbe7f5,#1a2840);--card:light-dark(#ffffff,#152238);
+--ink:light-dark(#18284a,#e7eefb);--soft:light-dark(#55658a,#9fb0cf);--line:light-dark(#c9d6ea,#2a3b5c);
+--A:light-dark(#1f5fbf,#86b4ff);--Ab:light-dark(#e6efff,#1d3260);
+--X:light-dark(#b45a0c,#f5a55a);--Xb:light-dark(#fdeedd,#43301b);
+--B:light-dark(#137a43,#62d495);--Bb:light-dark(#e3f6ea,#123826);
+--R:light-dark(#d1253a,#ff7584);--Rb:light-dark(#fde8eb,#3a1a24);
+--P:light-dark(#6a45b8,#b99cf2);--Pb:light-dark(#efe8fc,#2f2550)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",Verdana,system-ui,sans-serif;overflow-x:clip;
+background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:800px;margin:0 auto;padding:clamp(18px,4vw,44px) max(4vw,14px) 64px}
+.home{display:inline-block;margin:0 0 10px;color:var(--A);font-weight:700;text-decoration:none}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 10px}
+.crumbs a{color:var(--A);font-weight:700;text-decoration:none}
+.crumbs .sib{font-weight:400;color:var(--soft)}
+h1{font-family:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;font-weight:800;font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px}
+h3{font-size:19px;margin:18px 0 8px}
+.sub{color:var(--soft);margin:0 0 16px;max-width:60ch}
+p{margin:0 0 10px}
+.tabs{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;margin:0 -8px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px)}
+.tabs button{min-height:48px;padding:6px 4px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.15}
+.tabs button small{font-weight:400;font-size:12px;color:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.tabs button[aria-selected=true] small{color:inherit;opacity:.8}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px);margin-top:18px;box-shadow:0 2px 0 var(--line)}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--card);font-weight:700;font-size:15px;margin-right:8px;vertical-align:2px}
+.rule{background:var(--Ab);border-radius:12px;padding:12px 16px;margin:10px 0;font-size:clamp(19px,4.6vw,26px);font-weight:700;text-align:center}
+.rule.small{font-size:19px}
+.say{color:var(--soft);text-align:center;margin-top:-4px}
+.kA{color:var(--A);font-weight:700}.kX{color:var(--X);font-weight:700}.kB{color:var(--B);font-weight:700}.kR{color:var(--R);font-weight:700}.kP{color:var(--P);font-weight:700}
+.math{font-size:20px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.78em;line-height:1.05;margin:0 .08em}
+.fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 .12em}
+.fr span:last-child{padding:0 .12em}
+sup{font-size:.68em;line-height:0}
+i{font-style:italic;font-family:"Times New Roman",Georgia,serif;font-size:1.1em}
+.warnbox{background:var(--Rb);border-left:6px solid var(--R);border-radius:10px;padding:12px 16px;margin:10px 0}
+.okbox{background:var(--Bb);border-left:6px solid var(--B);border-radius:10px;padding:12px 16px;margin:10px 0}
+.tipbox{background:var(--Xb);border-left:6px solid var(--X);border-radius:10px;padding:12px 16px;margin:10px 0}
+.later{display:none!important}
+.btn,.ghost{font:inherit;font-weight:700;min-height:46px;padding:0 18px;border-radius:12px;cursor:pointer}
+.btn{background:var(--A);color:var(--card);border:0}
+.ghost{background:transparent;color:var(--A);border:2px solid var(--line)}
+.btn:disabled,.ghost:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--R);outline-offset:2px}
+input.mf,input.num1{font:inherit;font-size:19px;font-weight:700;min-height:48px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input.mf{width:100%}
+input.sm{width:7.5em;text-align:center}
+input.xs{width:5.2em;text-align:center}
+input.mf.good{border-color:var(--B);background:var(--Bb)}
+input.mf.bad{border-color:var(--R);background:var(--Rb)}
+.fz{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:21px;font-weight:700}
+.preview{min-height:1.6em;color:var(--soft);font-size:15px;margin-top:4px}
+.preview b{color:var(--ink);font-size:19px}
+.err{color:var(--R);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button,.seg button{min-height:44px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:inherit;font-size:16px;padding:0 14px;cursor:pointer}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button[aria-pressed=true]{border-color:var(--A);background:var(--Ab);color:var(--A);font-weight:700}
+.ctl{display:grid;gap:10px;margin-bottom:6px}
+.ctl .lab{font-size:14px;color:var(--soft);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.kp{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px;max-width:420px}
+.kp button{min-height:42px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.steps{display:grid;gap:0}
+.step{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px dashed var(--line)}
+.step:first-child{border-top:0}
+.dot{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff}
+.dA{background:var(--A)}.dX{background:var(--X)}.dB{background:var(--B)}.dR{background:var(--R)}.dP{background:var(--P)}.dK{background:var(--ink);color:var(--card)}
+.step .lbl{font-size:15px;color:var(--soft)}
+.result{margin-top:12px;padding:12px 14px;border-radius:12px;border:2px solid var(--ink);font-size:clamp(19px,4.5vw,24px);font-weight:700;text-align:center}
+.note{font-size:15px;color:var(--soft);margin-top:8px}
+table.prod{border-collapse:separate;border-spacing:4px;margin:10px auto;font-size:20px;font-weight:700;text-align:center}
+table.prod th{padding:6px 12px;color:var(--soft);font-weight:700}
+table.prod td{padding:10px 14px;border-radius:10px;min-width:72px;border:2px solid var(--line);transition:opacity .3s}
+table.prod td.cA{background:var(--Ab);border-color:var(--A);color:var(--A)}
+table.prod td.cX{background:var(--Xb);border-color:var(--X);color:var(--X)}
+table.prod td.cB{background:var(--Bb);border-color:var(--B);color:var(--B)}
+table.prod td.hid{color:transparent;background:transparent;border-style:dashed}
+table.prod td.gone{text-decoration:line-through;text-decoration-thickness:3px;opacity:.55}
+svg{display:block;width:100%;height:auto;max-width:440px;margin:6px auto}
+.legend{display:grid;gap:6px;margin-top:10px;font-size:16px}
+.legend div{display:flex;gap:8px;align-items:center}
+.sw{width:18px;height:18px;border-radius:4px;flex:none;border:2px solid}
+.sl{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:6px 0}
+.sl input{width:100%;accent-color:var(--A)}
+.sl output{font-weight:700;min-width:2ch;text-align:right}
+.score{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:14px}
+.score .bar{flex:1 1 140px;height:12px;background:var(--Ab);border-radius:99px;overflow:hidden}
+.score .bar i{display:block;height:100%;width:0;background:var(--B);transition:width .4s}
+.score b{font-weight:700}
+.score .sc-reset{min-height:36px;padding:0 10px;font-size:14px}
+.q{font-size:clamp(24px,6vw,32px);font-weight:700;text-align:center;margin:8px 0 14px}
+.fb{margin:12px 0 0;font-weight:700}
+.fb:empty{display:none}
+.fb .ok{color:var(--B)}.fb .ko{color:var(--R)}
+.fb .det{font-weight:400;margin-top:6px}
+.gl{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center}
+.gl .lbl{font-size:15px;color:var(--soft)}
+.gl .mark{grid-column:2;font-size:15px;font-weight:700;margin-top:-6px}
+.gl .mark:empty{display:none}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button{text-align:left;min-height:48px;padding:8px 14px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-size:18px;cursor:pointer}
+.opts button.right{border-color:var(--B);background:var(--Bb)}
+.opts button.wrong{border-color:var(--R);background:var(--Rb)}
+.opts button:disabled{cursor:default}
+.next-row{display:flex;justify-content:flex-end;margin-top:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.mini{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.mini h3{margin-top:0}
+.ex-pick{display:flex;flex-wrap:wrap;gap:8px}
+.ex-pick button{min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:19px;font-weight:700;cursor:pointer}
+.ex-pick button[aria-pressed=true]{border-color:var(--ink)}
+.hl-a{background:var(--Ab);color:var(--A);border-radius:6px;padding:0 4px}
+.hl-b{background:var(--Bb);color:var(--B);border-radius:6px;padding:0 4px}
+footer{margin-top:36px;color:var(--soft);font-size:14px}
+footer a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:520px){.tabs button{font-size:14px}.tabs button small{display:none}.kp{grid-template-columns:repeat(6,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  body{background:#fff;color:#000;font-size:13px}
+  .tabs,.noprint,.kp,.score,[role=tabpanel]:not(#panel-capisci){display:none!important}
+  #panel-capisci{display:block!important}
+  .later{display:block!important}
+  table.prod td.hid{color:inherit!important;border-style:solid}
+  .card{box-shadow:none;break-inside:avoid;margin-top:10px;padding:12px}
+}
+
 </style>
 </head>
 <body>
-<main>
-  <a class="home" href="../">← Tutte le pagine</a>
-  <h1>Prodotti notevoli</h1>
-  <p class="sub">Scegli un prodotto, osserva le aree e prova a svilupparlo.</p>
+<div class="wrap">
+  <nav class="crumbs noprint" aria-label="Navigazione"><a href="../">← Tutte le pagine</a><a class="sib" href="../somma-differenza/">Prodotti notevoli: somma per differenza →</a></nav>
+  <h1>Quadrato di binomio</h1>
+  <p class="sub">(<span class="kA">a</span> + <span class="kB">b</span>)² — prima capisci da dove viene la regola, poi calcola, esercitati e impara a usarla al contrario.</p>
 
-  <div class="chips" id="modes"><button id="square" aria-pressed="true">Quadrato di binomio</button><button id="pair" aria-pressed="false">Somma per differenza</button></div><div class="tabs">
-    <button id="tCalc" class="on">Calcola</button>
-    <button id="tEx">Esercitati</button>
+  <div class="tabs noprint" id="tabs" role="tablist" aria-label="Sezioni">
+    <button role="tab" id="tab-capisci" aria-controls="panel-capisci">1 Capisci<small>la regola</small></button>
+    <button role="tab" id="tab-calcola" aria-controls="panel-calcola">2 Calcola<small>passo passo</small></button>
+    <button role="tab" id="tab-esercitati" aria-controls="panel-esercitati">3 Esercitati<small>con correzione</small></button>
+    <button role="tab" id="tab-scomponi" aria-controls="panel-scomponi">4 Scomponi<small>al contrario</small></button>
   </div>
 
-  <!-- CALCOLA -->
-  <section id="calc">
-    <article id="pairIntro" class="card" hidden>
-      <h2>Come funziona la somma per differenza?</h2>
-      <p>Prendi x e 3. Nella prima parentesi li sommi, nella seconda li sottrai.</p>
-      <div class="braceLine"><span class="braced">(x + 3)<svg aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M1 1 Q1 6 9 6 H43 Q49 6 50 11 Q51 6 57 6 H91 Q99 6 99 1" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke"/></svg><small>somma</small></span> · <span class="braced">(x − 3)<svg aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M1 1 Q1 6 9 6 H43 Q49 6 50 11 Q51 6 57 6 H91 Q99 6 99 1" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke"/></svg><small>differenza</small></span></div>
-      <p>Moltiplica ogni termine della prima parentesi per entrambi i termini della seconda.</p>
-      <table aria-label="I quattro prodotti"><thead><tr><th>×</th><th scope="col">x</th><th scope="col">−3</th></tr></thead><tbody><tr><th scope="row">x</th><td>x²</td><td class="mixed">−3x</td></tr><tr><th scope="row">+3</th><td class="mixed">+3x</td><td>−9</td></tr></tbody></table>
-      <p>Somma le quattro caselle. I due termini evidenziati sono opposti.</p>
-      <div class="braceLine">x² <span class="braced">− 3x + 3x<svg aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M1 1 Q1 6 9 6 H43 Q49 6 50 11 Q51 6 57 6 H91 Q99 6 99 1" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke"/></svg><small>somma zero</small></span> − 9 = <b>x² − 9</b></div>
+  <!-- ===================== CAPISCI ===================== -->
+  <section role="tabpanel" id="panel-capisci" aria-labelledby="tab-capisci" tabindex="0">
+    <article class="card">
+      <h2><span class="num">1</span>Una domanda</h2>
+      <p>Quanto fa <b>21²</b>? Molti pensano così: 21 = 20 + 1, quindi 21² = 20² + 1² = 400 + 1 = <b>401</b>.</p>
+      <p>Ma 21 · 21 = <b>441</b>. Mancano <b>40</b>. Dove sono finiti?</p>
+      <button class="ghost noprint" id="p1btn" aria-expanded="false">Scopri dove sono finiti</button>
+      <div id="p1ans" class="later okbox">Il 40 viene dal <span class="kX">doppio prodotto</span>: 2 · 20 · 1 = 40.<br>(20 + 1)² = <span class="kA">400</span> + <span class="kX">40</span> + <span class="kB">1</span> = 441. Adesso vediamo perché.</div>
     </article>
-    <div class="card">
-      <div class="row">
-        <span>(</span><input id="inA" value="x" aria-label="primo termine" autocomplete="off">
-        <select id="op" aria-label="segno"><option>+</option><option>−</option></select>
-        <input id="inB" value="2" aria-label="secondo termine" autocomplete="off"><span id="ending">)²</span>
+
+    <article class="card">
+      <h2><span class="num">2</span>Moltiplica tutto</h2>
+      <p>Elevare al quadrato vuol dire moltiplicare per sé stesso: (<span class="kA">a</span> + <span class="kB">b</span>)² = (<span class="kA">a</span> + <span class="kB">b</span>)(<span class="kA">a</span> + <span class="kB">b</span>).</p>
+      <p>Ogni termine della prima parentesi si moltiplica per ogni termine della seconda: sono <b>4 prodotti</b>.</p>
+      <table class="prod" aria-label="Tabella dei quattro prodotti">
+        <thead><tr><th>×</th><th scope="col" class="kA">a</th><th scope="col" class="kB">+ b</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="kA">a</th><td id="c11" class="cA">a²</td><td id="c12" class="cX">ab</td></tr>
+          <tr><th scope="row" class="kB">+ b</th><td id="c21" class="cX">ab</td><td id="c22" class="cB">b²</td></tr>
+        </tbody>
+      </table>
+      <div class="row noprint" style="justify-content:center"><button class="btn" id="tbtn">Mostra il primo prodotto</button></div>
+      <p id="tsum" class="later" style="text-align:center;margin-top:10px">Somma le quattro caselle: <span class="kA">a²</span> + <span class="kX">ab + ab</span> + <span class="kB">b²</span>.<br>Le due caselle arancioni sono <b>uguali</b>: ab + ab = <span class="kX">2ab</span>. Ecco il doppio prodotto.</p>
+    </article>
+
+    <article class="card">
+      <h2><span class="num">3</span>La regola</h2>
+      <div class="rule">(<span class="kA">a</span> + <span class="kB">b</span>)² = <span class="kA">a²</span> + <span class="kX">2ab</span> + <span class="kB">b²</span></div>
+      <p class="say">quadrato del primo, più il doppio prodotto, più il quadrato del secondo</p>
+      <div class="rule">(<span class="kA">a</span> − <span class="kB">b</span>)² = <span class="kA">a²</span> <span class="kR">−</span> <span class="kX">2ab</span> + <span class="kB">b²</span></div>
+      <p class="say">cambia solo il segno del doppio prodotto: <b>i quadrati sono sempre positivi</b></p>
+      <p style="margin-top:12px">Il risultato si chiama <b>trinomio</b>, perché ha tre termini.</p>
+    </article>
+
+    <article class="card">
+      <h2><span class="num">4</span>Guarda le aree</h2>
+      <p>Un quadrato di lato <span class="kA">a</span> + <span class="kB">b</span> si divide in 4 parti. Muovi i cursori e conta i quadretti.</p>
+      <div class="noprint">
+        <label class="sl"><span class="kA">a</span><input type="range" id="sa" min="1" max="9" value="5"><output id="oa">5</output></label>
+        <label class="sl"><span class="kB">b</span><input type="range" id="sb" min="1" max="9" value="2"><output id="ob">2</output></label>
       </div>
-      <div class="hint">Esempi di termini: <b>x</b>, <b>3a</b>, <b>2xy</b>, <b>x^2</b>, <b>1/2b</b>, <b>5</b></div>
+      <div id="geoA"></div>
+      <p id="geoSum" class="math" style="text-align:center"></p>
+      <label class="row noprint" style="justify-content:center;gap:8px"><input type="checkbox" id="miss" style="width:22px;height:22px"> Mostra l’errore: fare solo <span class="kA">a²</span> + <span class="kB">b²</span></label>
+      <p id="missTxt" class="later warnbox"></p>
+    </article>
+
+    <article class="card">
+      <h2><span class="num">5</span>Gli errori più comuni</h2>
+      <div class="warnbox"><b>(a + b)² ≠ a² + b²</b><br>Prova con i numeri: (3 + 4)² = 7² = <b>49</b>, ma 3² + 4² = 9 + 16 = <b>25</b>. Mancano 24 = <span class="kX">2 · 3 · 4</span>.</div>
+      <div class="warnbox"><b>Il numero va al quadrato insieme alla lettera</b><br>(3x)² = 3x · 3x = <b>9x²</b>, non 3x².</div>
+      <div class="warnbox"><b>Il quadrato non è mai negativo</b><br>(−2)² = (−2)(−2) = <b>+4</b>. Nel trinomio i due quadrati hanno sempre il segno +.</div>
+      <div class="warnbox"><b>Il 2 del doppio prodotto</b><br>Il termine di mezzo è 2 · a · b, non a · b: nella tabella le caselle arancioni sono due.</div>
+    </article>
+
+    <article class="card" id="ex1">
+      <h2><span class="num">6</span>Un esempio svolto</h2>
+      <div class="q">(<span class="kA">3x</span> − <span class="kB">2</span>)²</div>
+      <div class="steps">
+        <div class="step st"><span class="dot dK">?</span><div><div class="lbl">Chi è a? Chi è b?</div><div class="math"><span class="kA">a = 3x</span>, <span class="kB">b = −2</span> (il segno meno va con il 2)</div></div></div>
+        <div class="step st"><span class="dot dA">1</span><div><div class="lbl">Quadrato del primo</div><div class="math">(3x)² = 3² · x² = <span class="kA">9x²</span></div></div></div>
+        <div class="step st"><span class="dot dX">2</span><div><div class="lbl">Doppio prodotto</div><div class="math">2 · (3x) · (−2) = <span class="kX">−12x</span></div></div></div>
+        <div class="step st"><span class="dot dB">3</span><div><div class="lbl">Quadrato del secondo</div><div class="math">(−2)² = <span class="kB">+4</span></div></div></div>
+        <div class="step st"><span class="dot dK">=</span><div><div class="lbl">Metti insieme</div><div class="math"><b><span class="kA">9x²</span> <span class="kX">− 12x</span> <span class="kB">+ 4</span></b></div></div></div>
+      </div>
+      <div class="row noprint"><button class="btn" id="exbtn">Passo successivo</button></div>
+    </article>
+
+    <div class="row noprint" style="justify-content:space-between">
+      <button class="btn" data-go="calcola">Ora prova tu → Calcola</button>
+      <button class="ghost" onclick="window.print()">Stampa la scheda</button>
+    </div>
+  </section>
+
+  <!-- ===================== CALCOLA ===================== -->
+  <section role="tabpanel" id="panel-calcola" aria-labelledby="tab-calcola" tabindex="0" hidden>
+    <article class="card">
+      <h2>Scrivi il tuo binomio</h2>
+      <div class="fz">
+        <span>(</span><input class="mf sm" id="inA" value="3x" aria-label="primo termine" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <span class="seg" id="op"><button data-v="+" aria-pressed="false" aria-label="più">+</button><button data-v="-" aria-pressed="true" aria-label="meno">−</button></span>
+        <input class="mf sm" id="inB" value="2" aria-label="secondo termine" autocomplete="off" autocapitalize="off" spellcheck="false"><span>)²</span>
+      </div>
+      <div class="preview" id="prev" aria-live="polite"></div>
+      <div class="note">Si scrive così: <b>x^2</b> oppure <b>x²</b> per le potenze, <b>1/2a</b> per ½·a. Non serve il segno ·</div>
       <div class="chips" id="chips"></div>
-      <div class="err" id="err"></div>
-    </div>
+    </article>
 
-    <div class="card" id="outAlg">
-      <h2>Sviluppo algebrico</h2>
-      <div class="rule" id="rule"></div>
-      <div id="steps"></div>
-      <div class="result" id="res"></div>
+    <article class="card" id="outAlg">
+      <h2>Sviluppo passo passo</h2>
+      <div class="rule small" id="rule"></div>
+      <div class="steps" id="steps"></div>
+      <div class="result" id="res" aria-live="polite"></div>
       <div class="note" id="resNote"></div>
-    </div>
+      <h3>Controllo con i numeri</h3>
+      <div id="check"></div>
+    </article>
 
-    <div class="card" id="outGeo">
-      <h2>Interpretazione grafica</h2>
+    <article class="card" id="outGeo">
+      <h2>Il disegno</h2>
       <div id="svgWrap"></div>
       <div class="legend" id="legend"></div>
       <div class="note">Le misure del disegno sono indicative: servono a vedere le parti, non a misurarle.</div>
-    </div>
+    </article>
+
+    <article class="card">
+      <h2>Trucco: quadrati a mente</h2>
+      <p>Scrivi un numero vicino a una decina: il quadrato di binomio lo calcola in un attimo.</p>
+      <div class="fz"><input class="num1 xs" id="qn" type="number" inputmode="numeric" value="21" min="2" max="999" aria-label="numero da elevare al quadrato"><span>²</span></div>
+      <div id="qOut" class="math" style="margin-top:10px" aria-live="polite"></div>
+    </article>
   </section>
 
-  <!-- ESERCITATI -->
-  <section id="ex" class="hidden">
-    <div class="card">
-      <span class="score" id="score">0 / 0</span>
-      <h2>Sviluppa</h2>
-      <div class="q" id="qText"></div>
-      <input class="ans" id="ans" placeholder="es. x^2+4x+4" autocomplete="off" autocapitalize="off">
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn" id="check">Controlla</button>
-        <button class="btn ghost" id="show">Mostra soluzione</button>
-        <button class="btn ghost" id="next">Nuovo</button>
+  <!-- ===================== ESERCITATI ===================== -->
+  <section role="tabpanel" id="panel-esercitati" aria-labelledby="tab-esercitati" tabindex="0" hidden>
+    <div class="score" id="score1"><span>Giuste <b class="sc-ok">0 su 0</b></span><span>Di fila <b class="sc-st">0</b></span><span>Record <b class="sc-best">0</b></span><span class="bar"><i></i></span><button class="ghost sc-reset">Azzera</button></div>
+    <article class="card">
+      <div class="ctl">
+        <div><div class="lab">Livello</div><div class="seg" id="lvl1"><button data-v="1" aria-pressed="true">Base</button><button data-v="2" aria-pressed="false">Medio</button><button data-v="3" aria-pressed="false">Avanzato</button></div></div>
+        <div><div class="lab">Tipo di esercizio</div><div class="seg" id="kind1"><button data-v="guidato" aria-pressed="true">Guidato</button><button data-v="libero" aria-pressed="false">Libero</button><button data-v="completa" aria-pressed="false">Completa</button><button data-v="errore" aria-pressed="false">Trova l’errore</button></div></div>
       </div>
-      <div id="fb" style="margin-top:12px"></div>
-      <div class="note">Scrivi le potenze con ^ (x^2) oppure con ². Non serve il segno ·</div>
-    </div>
+    </article>
+    <article class="card" id="exCard"><div id="exBody"></div></article>
   </section>
-</main>
+
+  <!-- ===================== SCOMPONI ===================== -->
+  <section role="tabpanel" id="panel-scomponi" aria-labelledby="tab-scomponi" tabindex="0" hidden>
+    <article class="card">
+      <h2>Leggi la regola al contrario</h2>
+      <div class="rule small"><span class="kA">a²</span> + <span class="kX">2ab</span> + <span class="kB">b²</span> = (<span class="kA">a</span> + <span class="kB">b</span>)²</div>
+      <p>Un trinomio è il quadrato di un binomio solo se:</p>
+      <p><b>1.</b> due termini sono <b>quadrati</b> e hanno il segno <b>+</b>;<br><b>2.</b> il terzo termine è il <b>doppio prodotto</b> delle loro basi, con il segno + o −.</p>
+      <p>Il segno dentro la parentesi è il segno del doppio prodotto: x² <span class="kR">−</span> 6x + 9 = (x <span class="kR">−</span> 3)².</p>
+      <div class="tipbox">Vanno bene anche (3 − x)² o (x − 3)(x − 3): sono la stessa cosa.</div>
+    </article>
+    <div class="score" id="score2"><span>Giuste <b class="sc-ok">0 su 0</b></span><span>Di fila <b class="sc-st">0</b></span><span>Record <b class="sc-best">0</b></span><span class="bar"><i></i></span><button class="ghost sc-reset">Azzera</button></div>
+    <article class="card">
+      <div class="ctl">
+        <div><div class="lab">Livello</div><div class="seg" id="lvl2"><button data-v="1" aria-pressed="true">Base</button><button data-v="2" aria-pressed="false">Medio</button><button data-v="3" aria-pressed="false">Avanzato</button></div></div>
+        <div><div class="lab">Modo</div><div class="seg" id="kind2"><button data-v="guidato" aria-pressed="true">Guidato</button><button data-v="libero" aria-pressed="false">Libero</button></div></div>
+      </div>
+    </article>
+    <article class="card" id="scCard"><div id="scBody"></div></article>
+  </section>
+
+  <footer>Materiali didattici a cura di Vincenzo Fatigati · <a href="https://github.com/vincenzofatigati/matematica-interattiva">codice su GitHub</a> · Il punteggio resta solo su questo dispositivo.</footer>
+</div>
 
 <script>
 (function(){
+/* ================= MOTORE ALGEBRICO COMUNE ================= */
+const $=id=>document.getElementById(id);
 const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
 const UNSUP=Object.fromEntries(Object.entries(SUP).map(([k,v])=>[v,k]));
-const sup=n=>String(n).split('').map(c=>SUP[c]).join('');
-const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* ---------- frazioni ---------- */
+/* --- frazioni --- */
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}
 function fr(n,d=1){if(d<0){n=-n;d=-d}const g=gcd(n,d);return{n:n/g,d:d/g}}
 const fmul=(a,b)=>fr(a.n*b.n,a.d*b.d);
 const fadd=(a,b)=>fr(a.n*b.d+b.n*a.d,a.d*b.d);
+const fneg=a=>fr(-a.n,a.d);
+const fdiv=(a,b)=>fr(a.n*b.d,a.d*b.n);
+const feq=(a,b)=>a.n===b.n&&a.d===b.d;
 const fval=f=>f.n/f.d;
-function parseNum(s){
-  if(s.includes('/')){const[a,b]=s.split('/');return fr(+a,+b)}
-  if(s.includes('.')){const k=s.split('.')[1].length;return fr(Math.round(parseFloat(s)*10**k),10**k)}
-  return fr(+s,1);
-}
+function fpow(f,e){let r=fr(1);for(let i=0;i<e;i++)r=fmul(r,f);return r}
 
-/* ---------- monomi ---------- */
-function norm(raw){
-  return raw.replace(/\s+/g,'').replace(/,/g,'.').replace(/[·*]/g,'').replace(/[−–]/g,'-')
-    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+[...m].map(c=>UNSUP[c]).join(''));
-}
-function parseMono(raw){
-  const s=norm(raw);
-  const m=s.match(/^([+-]?)(\d+(?:\.\d+)?(?:\/\d+)?)?((?:[a-zA-Z](?:\^\d+)?)*)$/);
-  if(!m||(!m[2]&&!m[3]))return null;
-  let c=m[2]?parseNum(m[2]):fr(1);
-  if(!isFinite(c.n)||c.d===0)return null;
-  if(m[1]==='-')c=fr(-c.n,c.d);
-  const vars={};
-  for(const v of m[3].matchAll(/([a-zA-Z])(?:\^(\d+))?/g)){vars[v[1]]=(vars[v[1]]||0)+(v[2]?+v[2]:1)}
-  for(const k in vars)if(vars[k]===0)delete vars[k];
-  return{c,vars};
-}
-function mmul(a,b){
-  const vars={...a.vars};
-  for(const k in b.vars)vars[k]=(vars[k]||0)+b.vars[k];
-  return{c:fmul(a.c,b.c),vars};
-}
-const neg=m=>({c:fr(-m.c.n,m.c.d),vars:{...m.vars}});
-const key=m=>Object.keys(m.vars).sort().map(k=>k+m.vars[k]).join('');
-const varStr=v=>Object.keys(v).sort().map(k=>k+(v[k]>1?sup(v[k]):'')).join('');
-function coefStr(f){const n=Math.abs(f.n);return f.d===1?String(n):n+'/'+f.d}
-function absStr(m){
-  if(m.c.n===0)return'0';
-  const vs=varStr(m.vars);
-  const one=Math.abs(m.c.n)===1&&m.c.d===1;
-  if(!vs)return coefStr(m.c);
-  return (one?'':coefStr(m.c))+vs;
-}
-function term(m,first){
-  const s=absStr(m), n=m.c.n<0;
-  if(first)return(n?'−':'')+s;
-  return(n?' − ':' + ')+s;
-}
-const paren=m=>{const s=absStr(m);const simple=m.c.n>0&&m.c.d===1&&(Object.keys(m.vars).length===0||Math.abs(m.c.n)===1)&&Object.keys(m.vars).length<=1&&!Object.values(m.vars).some(e=>e>1);return simple?s:'('+(m.c.n<0?'−':'')+s+')'};
-function polyStr(ms){
-  const t=ms.filter(m=>m.c.n!==0);
-  if(!t.length)return'0';
-  return t.map((m,i)=>term(m,i===0)).join('');
-}
+/* --- monomi e polinomi: un polinomio è un array di monomi {c,v} --- */
+const M=(c,v={})=>({c:typeof c==='number'?fr(c):c,v:{...v}});
+const mkey=m=>Object.keys(m.v).sort().map(k=>k+m.v[k]).join('');
+const mdeg=m=>Object.values(m.v).reduce((s,e)=>s+e,0);
+function mmul(a,b){const v={...a.v};for(const k in b.v)v[k]=(v[k]||0)+b.v[k];return{c:fmul(a.c,b.c),v}}
+const mneg=m=>({c:fneg(m.c),v:{...m.v}});
+const mabs=m=>({c:fr(Math.abs(m.c.n),m.c.d),v:{...m.v}});
+const msq=m=>mmul(m,m);
+const meq=(a,b)=>feq(a.c,b.c)&&mkey(a)===mkey(b);
 function combine(ms){
   const map=new Map();
-  for(const m of ms){const k=key(m);map.set(k,map.has(k)?{c:fadd(map.get(k).c,m.c),vars:m.vars}:{c:m.c,vars:{...m.vars}})}
+  for(const m of ms){const k=mkey(m);map.set(k,map.has(k)?{c:fadd(map.get(k).c,m.c),v:m.v}:{c:m.c,v:{...m.v}})}
   return[...map.values()].filter(m=>m.c.n!==0);
 }
-function parsePoly(raw){
-  let s=norm(raw);
-  if(!s)return null;
-  const parts=s.replace(/(?<!\^)([+-])/g,' $1').trim().split(' ').filter(Boolean);
-  const ms=[];
-  for(const p of parts){const m=parseMono(p);if(!m)return null;ms.push(m)}
-  return combine(ms);
+const padd=(...ps)=>combine(ps.flat());
+const pneg=p=>p.map(mneg);
+function pmul(p,q){const r=[];for(const a of p)for(const b of q)r.push(mmul(a,b));return combine(r)}
+function ppow(p,e){let r=[M(1)];for(let i=0;i<e;i++)r=pmul(r,p);return r}
+function peq(p,q){p=combine(p);q=combine(q);if(p.length!==q.length)return false;const m=new Map(p.map(x=>[mkey(x),x.c]));return q.every(x=>{const c=m.get(mkey(x));return c&&feq(c,x.c)})}
+const pdeg=p=>Math.max(0,...p.map(mdeg));
+function pval(p,vals){return p.reduce((s,m)=>{let t=m.c;for(const k in m.v)t=fmul(t,fpow(vals[k]||fr(2),m.v[k]));return fadd(s,t)},fr(0))}
+
+/* --- parser: accetta x^2, x², 1/2a (= ½·a), 3·x, 2,5x, parentesi e potenze --- */
+function normIn(raw){
+  return String(raw).replace(/\s+/g,'').replace(/,/g,'.').replace(/[·×*]/g,'*').replace(/[−–—]/g,'-').replace(/:/g,'/')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+[...m].map(c=>UNSUP[c]).join(''));
 }
-function samePoly(p,q){
-  if(p.length!==q.length)return false;
-  const m=new Map(p.map(x=>[key(x),x.c]));
-  return q.every(x=>{const c=m.get(key(x));return c&&c.n===x.c.n&&c.d===x.c.d});
+function parseExpr(raw){
+  const s=normIn(raw);
+  if(!s)return{err:'vuoto'};
+  const toks=s.match(/\d+(?:\.\d+)?|[a-zA-Z]|[-+*/^()]|./g);
+  let i=0;const peek=()=>toks[i],next=()=>toks[i++];
+  const fail=msg=>{throw new Error(msg)};
+  function atom(){
+    const t=next();
+    if(t===undefined)fail('Manca qualcosa alla fine.');
+    if(/^\d/.test(t)){
+      if(t.includes('.')){const k=t.split('.')[1].length;return{t:'num',p:[M(fr(Math.round(parseFloat(t)*10**k),10**k))]}}
+      return{t:'num',p:[M(+t)]};
+    }
+    if(/^[a-zA-Z]$/.test(t))return{t:'var',p:[M(1,{[t]:1})]};
+    if(t==='('){const e=expr();if(next()!==')')fail('Manca una parentesi chiusa.');return{t:'par',p:e.p,inner:e}}
+    fail(t===')'?'C’è una parentesi chiusa di troppo.':'Non capisco il simbolo «'+t+'».');
+  }
+  function power(){
+    let a=atom();
+    if(peek()==='^'){next();const e=next();if(!/^\d+$/.test(e||''))fail('Dopo ^ scrivi un numero intero.');const n=+e;if(n>12)fail('Esponente troppo grande.');
+      a={t:'pow',p:ppow(a.p,n),base:a,e:n}}
+    return a;
+  }
+  function term(){
+    const fs=[power()];
+    for(;;){
+      const t=peek();
+      if(t==='*'){next();fs.push(power());continue}
+      if(t==='/'){next();const d=power();if(d.p.length!==1||Object.keys(d.p[0].v).length)fail('Puoi dividere solo per un numero.');if(d.p[0].c.n===0)fail('Non si divide per zero.');
+        fs.push({t:'num',p:[M(fdiv(fr(1),d.p[0].c))],div:true});continue}
+      if(t!==undefined&&(/^[a-zA-Z0-9(]/.test(t))){fs.push(power());continue}
+      break;
+    }
+    let p=[M(1)];for(const f of fs)p=pmul(p,f.p);
+    return fs.length===1?{...fs[0],p}:{t:'mul',p,fs};
+  }
+  function expr(){
+    const terms=[];let sign=1;
+    if(peek()==='+'||peek()==='-')sign=next()==='-'?-1:1;
+    terms.push({sign,n:term()});
+    while(peek()==='+'||peek()==='-'){const sg=next()==='-'?-1:1;terms.push({sign:sg,n:term()})}
+    const p=padd(...terms.map(x=>x.sign<0?pneg(x.n.p):x.n.p));
+    return terms.length===1&&terms[0].sign>0?terms[0].n:{t:'add',p,terms};
+  }
+  try{
+    const e=expr();
+    if(i<toks.length)fail(toks[i]===')'?'C’è una parentesi chiusa di troppo.':'Non capisco «'+toks.slice(i).join('')+'».');
+    return{ast:e,p:e.p};
+  }catch(er){return{err:er.message}}
+}
+function parseMono(raw){const r=parseExpr(raw);if(r.err)return null;if(r.p.length!==1)return null;return r.p[0]}
+/* quanti fattori non costanti contiene una scrittura (per capire se è "scomposta") */
+function factorCount(ast){
+  let node=ast;
+  if(node.t==='add'){if(node.terms.length!==1)return 0;node=node.terms[0].n}
+  const fs=node.t==='mul'?node.fs:[node];
+  let k=0;
+  for(const f of fs){
+    if(f.t==='pow'){if(pdeg(f.base.p)>0&&f.base.p.length>1)k+=f.e;else if(pdeg(f.base.p)>0)k+=0}
+    else if(f.t==='par'){if(f.p.length>1&&pdeg(f.p)>0)k+=1}
+  }
+  return k;
+}
+const hasParen=raw=>/[()]/.test(raw);
+
+/* --- scrittura in testo semplice (per SVG, aria-label) --- */
+const varTxt=v=>Object.keys(v).sort().map(k=>k+(v[k]>1?String(v[k]).split('').map(c=>SUP[c]).join(''):'')).join('');
+const coefTxt=f=>{const n=Math.abs(f.n);return f.d===1?String(n):n+'/'+f.d};
+function absTxt(m){if(m.c.n===0)return'0';const vs=varTxt(m.v);const one=Math.abs(m.c.n)===1&&m.c.d===1;if(!vs)return coefTxt(m.c);return(one?'':coefTxt(m.c))+vs}
+function monoTxt(m){return(m.c.n<0?'−':'')+absTxt(m)}
+function polyTxt(p){p=p.filter(m=>m.c.n!==0);if(!p.length)return'0';return p.map((m,i)=>i===0?monoTxt(m):(m.c.n<0?' − ':' + ')+absTxt(m)).join('')}
+const simple=m=>m.c.n>0&&m.c.d===1&&(Object.keys(m.v).length===0||(m.c.n===1&&Object.keys(m.v).length===1&&Object.values(m.v)[0]===1));
+const parTxt=m=>simple(m)?absTxt(m):'('+monoTxt(m)+')';
+
+/* --- scrittura in HTML con frazioni impilate --- */
+const varHTML=v=>Object.keys(v).sort().map(k=>'<i>'+k+'</i>'+(v[k]>1?'<sup>'+v[k]+'</sup>':'')).join('');
+const fracHTML=(n,d)=>'<span class="fr"><span>'+n+'</span><span>'+d+'</span></span>';
+function absHTML(m){
+  if(m.c.n===0)return'0';
+  const vs=varHTML(m.v),n=Math.abs(m.c.n),d=m.c.d;
+  const c=d===1?String(n):fracHTML(n,d);
+  if(!vs)return c;
+  return(n===1&&d===1?'':c)+vs;
+}
+const monoHTML=m=>(m.c.n<0?'−':'')+absHTML(m);
+function polyHTML(p){p=p.filter(m=>m.c.n!==0);if(!p.length)return'0';return p.map((m,i)=>i===0?monoHTML(m):(m.c.n<0?' − ':' + ')+absHTML(m)).join('')}
+const parHTML=m=>simple(m)?absHTML(m):'('+monoHTML(m)+')';
+/* binomio con il segno corretto fra i termini: (3x − 2) */
+const binHTML=(a,b)=>'('+monoHTML(a)+(b.c.n<0?' − ':' + ')+absHTML(b)+')';
+const binTxt=(a,b)=>'('+monoTxt(a)+(b.c.n<0?' − ':' + ')+absTxt(b)+')';
+const col=(c,h)=>'<span class="k'+c+'">'+h+'</span>';
+
+/* --- verifica numerica: sostituisce valori piccoli alle lettere --- */
+const VALS={x:2,y:3,a:2,b:3,z:4,t:2,k:3,m:2,n:3};
+function pickVals(...ps){const vars=new Set();ps.flat().forEach(m=>Object.keys(m.v).forEach(k=>vars.add(k)));const o={};[...vars].sort().forEach(k=>o[k]=fr(VALS[k]||2));return o}
+const fTxt=f=>(f.n<0?'−':'')+coefTxt(f);
+const valsTxt=o=>Object.keys(o).map(k=>'<i>'+k+'</i> = '+fTxt(o[k])).join(', ');
+
+/* --- tastierina matematica: inserisce nel campo attivo --- */
+let lastField=null;
+document.addEventListener('focusin',e=>{if(e.target.matches('input.mf'))lastField=e.target});
+function keypad(){
+  const keys=[['x','x'],['y','y'],['a','a'],['b','b'],['²','²'],['³','³'],['+','+'],['−','−'],['/','/'],['(','('],[')',')'],['⌫','BS']];
+  return'<div class="kp" role="group" aria-label="Tastiera matematica">'+keys.map(([l,v])=>'<button type="button" data-k="'+v+'" aria-label="'+(v==='BS'?'cancella':l)+'">'+l+'</button>').join('')+'</div>';
+}
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.kp button'))e.preventDefault()});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.kp button');if(!b)return;
+  const scope=b.closest('.card');
+  let f=lastField&&scope&&scope.contains(lastField)?lastField:scope&&scope.querySelector('input.mf:not([disabled])');
+  if(!f)return;
+  const s=f.selectionStart??f.value.length,en=f.selectionEnd??f.value.length;
+  if(b.dataset.k==='BS'){if(s===en&&s>0)f.setRangeText('',s-1,s,'end');else f.setRangeText('',s,en,'end')}
+  else f.setRangeText(b.dataset.k,s,en,'end');
+  f.focus({preventScroll:true});f.dispatchEvent(new Event('input',{bubbles:true}));
+});
+
+/* --- schede (tab) accessibili, sincronizzate con l'indirizzo #... --- */
+function setupTabs(names){
+  const tabs=names.map(n=>$('tab-'+n));
+  function show(n,focus){
+    if(!names.includes(n))n=names[0];
+    names.forEach((m,i)=>{const on=m===n;tabs[i].setAttribute('aria-selected',on);tabs[i].tabIndex=on?0:-1;$('panel-'+m).hidden=!on});
+    if(focus)$('tab-'+n).focus();
+    if(location.hash.slice(1)!==n)history.replaceState(null,'','#'+n);
+    document.dispatchEvent(new CustomEvent('tabshow',{detail:n}));
+  }
+  tabs.forEach((t,i)=>{
+    t.onclick=()=>{show(names[i]);window.scrollTo({top:$('tabs').offsetTop-8,behavior:'smooth'})};
+    t.onkeydown=e=>{let j=null;if(e.key==='ArrowRight')j=(i+1)%names.length;if(e.key==='ArrowLeft')j=(i+names.length-1)%names.length;if(e.key==='Home')j=0;if(e.key==='End')j=names.length-1;if(j!==null){e.preventDefault();show(names[j],true)}};
+  });
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{show(b.dataset.go);window.scrollTo({top:$('tabs').offsetTop-8,behavior:'smooth'})});
+  window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+  show(location.hash.slice(1));
 }
 
-/* ---------- calcolo ---------- */
-function expand(a,b){ // b già con il segno
-  const sq1=mmul(a,a), dp=mmul({c:fr(2),vars:{}},mmul(a,b)), sq2=mmul(b,b);
-  return{sq1,dp,sq2};
+/* --- gruppi di pulsanti a scelta singola --- */
+function seg(id,onChange){
+  const box=$(id);
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));onChange(b.dataset.v)});
+  return()=>box.querySelector('[aria-pressed=true]').dataset.v;
 }
 
-/* ---------- disegno ---------- */
-const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-function rect(x,y,w,h,fill,stroke,extra=''){return`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="2" ${extra}/>`}
-function label(x,y,t,size,color,weight=700){return`<text x="${x}" y="${y}" font-size="${size}" fill="${color}" font-weight="${weight}" text-anchor="middle" dominant-baseline="middle" font-family="system-ui,sans-serif">${t}</text>`}
-const fs=(w,h,t)=>Math.max(9,Math.min(18,Math.min(w,h)/3.2,(w*1.6)/Math.max(2,t.length)));
+/* --- punteggio salvato nel browser (nessun dato esce dal dispositivo) --- */
+function Score(storeKey,el){
+  let s={ok:0,tot:0,streak:0,best:0};
+  try{Object.assign(s,JSON.parse(localStorage.getItem(storeKey)||'{}'))}catch(e){}
+  function save(){try{localStorage.setItem(storeKey,JSON.stringify(s))}catch(e){}}
+  function render(){
+    el.querySelector('.sc-ok').textContent=s.ok+' su '+s.tot;
+    el.querySelector('.sc-st').textContent=s.streak;
+    el.querySelector('.sc-best').textContent=s.best;
+    el.querySelector('.bar i').style.width=(s.tot?Math.round(100*s.ok/s.tot):0)+'%';
+  }
+  el.querySelector('.sc-reset').onclick=()=>{s={ok:0,tot:0,streak:0,best:0};save();render()};
+  render();
+  return{add(good){s.tot++;if(good){s.ok++;s.streak++;s.best=Math.max(s.best,s.streak)}else s.streak=0;save();render()}};
+}
 
-function drawSum(A,B,va,vb){
-  const S=300,o=34;
-  const r=Math.min(3,Math.max(1/3,vb/va));
-  const P=S/(1+r),Q=S-P;
-  const sA=absStr(mmul(A,A)),sB=absStr(mmul(B,B)),sAB=absStr(mmul(A,B));
-  const la=absStr(A),lb=absStr(B);
+/* --- rivelazione passo passo --- */
+function stepper(btnId,listSel){
+  const btn=$(btnId),items=[...document.querySelectorAll(listSel)];let k=0;
+  function reset(){k=0;items.forEach(x=>x.classList.add('later'));btn.textContent='Passo successivo';btn.disabled=false}
+  btn.onclick=()=>{
+    if(k>=items.length){reset();return}
+    items[k].classList.remove('later');k++;
+    if(k>=items.length)btn.textContent='Ricomincia';
+  };
+  reset();
+}
+const announce=(el,html)=>{el.innerHTML=html};
+
+/* ================= PAGINA: QUADRATO DI BINOMIO ================= */
+const TWO=M(2);
+const dpOf=(a,b)=>mmul(TWO,mmul(a,b));
+const partsOf=(a,b)=>({s1:msq(a),dp:dpOf(a,b),s2:msq(b)});
+const sqHTML=(a,b)=>binHTML(a,b)+'<sup>2</sup>';
+/* errore tipico: il coefficiente non viene elevato al quadrato (3x)² → 3x² */
+function badSq(m){const v={};for(const k in m.v)v[k]=m.v[k]*2;return{c:fr(Math.abs(m.c.n),m.c.d),v}}
+const isPoly1=(r,m)=>!r.err&&peq(r.p,[m]);
+
+/* ---------- CAPISCI ---------- */
+$('p1btn').onclick=()=>{$('p1ans').classList.remove('later');$('p1btn').setAttribute('aria-expanded','true');$('p1btn').hidden=true};
+(function(){
+  const cells=['c11','c12','c21','c22'],labels=['Mostra il secondo prodotto','Mostra il terzo prodotto','Mostra il quarto prodotto','Somma tutto','Ricomincia'];
+  let k=0;
+  const reset=()=>{k=0;cells.forEach(c=>$(c).classList.add('hid'));$('tsum').classList.add('later');$('tbtn').textContent='Mostra il primo prodotto'};
+  $('tbtn').onclick=()=>{
+    if(k<4)$(cells[k]).classList.remove('hid');else if(k===4)$('tsum').classList.remove('later');else{reset();return}
+    $('tbtn').textContent=labels[k];k++;
+  };
+  reset();
+})();
+stepper('exbtn','#ex1 .st');
+
+function drawAreas(){
+  const a=+$('sa').value,b=+$('sb').value;$('oa').value=a;$('ob').value=b;
+  const miss=$('miss').checked;
+  const o=30,S=300,u=S/(a+b),P=a*u,Q=b*u;
+  const grid=(x,y,w,h)=>{let g='';for(let i=1;i<w/u-0.01;i++)g+=`<line x1="${x+i*u}" y1="${y}" x2="${x+i*u}" y2="${y+h}"/>`;for(let j=1;j<h/u-0.01;j++)g+=`<line x1="${x}" y1="${y+j*u}" x2="${x+w}" y2="${y+j*u}"/>`;return`<g style="stroke:currentColor;opacity:.22;stroke-width:1">${g}</g>`};
+  const R=(x,y,w,h,f,s,dash)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:var(${f});stroke:var(${s});stroke-width:2.5${dash?';stroke-dasharray:7 5':''}"/>`;
+  const T=(x,y,t,s,c)=>`<text x="${x}" y="${y}" style="fill:var(${c});font:700 ${s}px Atkinson Hyperlegible,system-ui,sans-serif" text-anchor="middle" dominant-baseline="central">${t}</text>`;
   let g='';
-  g+=rect(o,o,P,P,css('--a-bg'),css('--a'));
-  g+=rect(o+P,o,Q,P,css('--ab-bg'),css('--ab'));
-  g+=rect(o,o+P,P,Q,css('--ab-bg'),css('--ab'));
-  g+=rect(o+P,o+P,Q,Q,css('--b-bg'),css('--b'));
-  g+=label(o+P/2,o+P/2,sA,fs(P,P,sA),css('--a'));
-  g+=label(o+P+Q/2,o+P/2,sAB,fs(Q,P,sAB),css('--ab'));
-  g+=label(o+P/2,o+P+Q/2,sAB,fs(P,Q,sAB),css('--ab'));
-  g+=label(o+P+Q/2,o+P+Q/2,sB,fs(Q,Q,sB),css('--b'));
-  // lati
-  g+=label(o+P/2,o-14,la,15,css('--a'));g+=label(o+P+Q/2,o-14,lb,15,css('--b'));
-  g+=label(o-16,o+P/2,la,15,css('--a'));g+=label(o-16,o+P+Q/2,lb,15,css('--b'));
-  $('svgWrap').innerHTML=`<svg viewBox="0 0 ${S+o+10} ${S+o+10}" role="img" aria-label="Quadrato di lato a più b diviso in quattro parti">${g}</svg>`;
-  $('legend').innerHTML=
-   `<div><span class="sw" style="background:var(--a-bg);border-color:var(--a)"></span>quadrato del primo: ${sA}</div>
-    <div><span class="sw" style="background:var(--ab-bg);border-color:var(--ab)"></span>due rettangoli uguali: ${sAB} + ${sAB} = doppio prodotto</div>
-    <div><span class="sw" style="background:var(--b-bg);border-color:var(--b)"></span>quadrato del secondo: ${sB}</div>
-    <div style="margin-top:4px">Il lato del quadrato grande è <b>${la} + ${lb}</b>: la sua area è la somma delle quattro parti.</div>`;
+  g+=R(o,o,P,P,'--Ab','--A')+grid(o,o,P,P);
+  if(miss){g+=R(o+P,o,Q,P,'--Rb','--R',1)+R(o,o+P,P,Q,'--Rb','--R',1)}
+  else{g+=R(o+P,o,Q,P,'--Xb','--X')+grid(o+P,o,Q,P)+R(o,o+P,P,Q,'--Xb','--X')+grid(o,o+P,P,Q)}
+  g+=R(o+P,o+P,Q,Q,'--Bb','--B')+grid(o+P,o+P,Q,Q);
+  const fs=w=>Math.max(11,Math.min(22,w/2.6));
+  g+=T(o+P/2,o+P/2,a*a,fs(P),'--A');
+  g+=T(o+P+Q/2,o+P/2,miss?'?':a*b,fs(Math.min(P,Q)),miss?'--R':'--X');
+  g+=T(o+P/2,o+P+Q/2,miss?'?':a*b,fs(Math.min(P,Q)),miss?'--R':'--X');
+  g+=T(o+P+Q/2,o+P+Q/2,b*b,fs(Q),'--B');
+  g+=T(o+P/2,o-13,'a = '+a,15,'--A')+T(o+P+Q/2,o-13,b,15,'--B')+T(o-14,o+P/2,a,15,'--A')+T(o-14,o+P+Q/2,b,15,'--B');
+  $('geoA').innerHTML=`<svg viewBox="0 0 ${S+o+8} ${S+o+8}" role="img" aria-label="Quadrato di lato ${a} più ${b}: area ${(a+b)**2}, divisa in ${a*a}, ${a*b}, ${a*b} e ${b*b}">${g}</svg>`;
+  $('geoSum').innerHTML=`(<span class="kA">${a}</span> + <span class="kB">${b}</span>)² = ${(a+b)**2} = <span class="kA">${a*a}</span> + <span class="kX">${a*b} + ${a*b}</span> + <span class="kB">${b*b}</span>`;
+  $('missTxt').classList.toggle('later',!miss);
+  $('missTxt').innerHTML=`Solo <span class="kA">${a*a}</span> + <span class="kB">${b*b}</span> = ${a*a+b*b}: mancano i due rettangoli, cioè <span class="kX">2 · ${a} · ${b} = ${2*a*b}</span>. Il quadrato vero vale ${(a+b)**2}.`;
 }
+['sa','sb','miss'].forEach(id=>$(id).addEventListener('input',drawAreas));
+drawAreas();
 
-function drawDiff(L,Sm,swapped){
-  const S=300,o=34;
-  const vl=Math.abs(fval(L.c)),vs=Math.abs(fval(Sm.c));
-  const r=Math.min(.7,Math.max(.22,vs/vl));
-  const P=S,Q=S*r,D=P-Q;
-  const ll=absStr(L),ls=absStr(Sm);
-  const sL=absStr(mmul(L,L)),sS=absStr(mmul(Sm,Sm)),sLS=absStr(mmul(L,Sm));
-  const res='('+ll+' − '+ls+')²';
-  let g='';
-  g+=rect(o,o,P,P,'none',css('--muted'),'stroke-dasharray="6 4"');
-  g+=rect(o,o,D,D,css('--b-bg'),css('--b'));
-  g+=rect(o+D,o,Q,D,css('--neg-bg'),css('--neg'));
-  g+=rect(o,o+D,D,Q,css('--neg-bg'),css('--neg'));
-  g+=rect(o+D,o+D,Q,Q,css('--cor-bg'),css('--cor'));
-  g+=label(o+D/2,o+D/2,res,fs(D,D,res),css('--b'));
-  g+=label(o+D+Q/2,o+D/2,'−',Math.min(28,Q/2),css('--neg'));
-  g+=label(o+D/2,o+D+Q/2,'−',Math.min(28,Q/2),css('--neg'));
-  g+=label(o+D+Q/2,o+D+Q/2,sS,fs(Q,Q,sS),css('--cor'));
-  g+=label(o+D/2,o-14,ll+' − '+ls,14,css('--b'));g+=label(o+D+Q/2,o-14,ls,14,css('--cor'));
-  g+=`<text x="${o-16}" y="${o+D/2}" font-size="14" fill="${css('--b')}" font-weight="700" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 ${o-16} ${o+D/2})" font-family="system-ui,sans-serif">${ll} − ${ls}</text>`;
-  g+=label(o-16,o+D+Q/2,ls,14,css('--cor'));
-  $('svgWrap').innerHTML=`<svg viewBox="0 0 ${S+o+10} ${S+o+10}" role="img" aria-label="Quadrato di lato a meno b ricavato dal quadrato di lato a">${g}</svg>`;
-  $('legend').innerHTML=
-   `<div><span class="sw" style="border:2px dashed var(--muted)"></span>parti dal quadrato grande di lato ${ll}: area ${sL}</div>
-    <div><span class="sw" style="background:var(--neg-bg);border-color:var(--neg)"></span>togli due strisce (${ls} × ${ll}): − ${sLS} − ${sLS}</div>
-    <div><span class="sw" style="background:var(--cor-bg);border-color:var(--cor)"></span>l'angolino ${sS} è stato tolto due volte: lo riaggiungi una volta, + ${sS}</div>
-    <div><span class="sw" style="background:var(--b-bg);border-color:var(--b)"></span>resta il quadrato di lato ${ll} − ${ls}</div>`
-   +(swapped?`<div class="note">Ho disegnato (${ll} − ${ls})² perché è uguale al tuo: un quadrato non cambia se inverti l'ordine della sottrazione.</div>`:'');
-}
+/* ---------- CALCOLA ---------- */
+let opMinus=true;
+const getOp=seg('op',v=>{opMinus=v==='-';update()});
+const EX=[['x','+','3'],['x','-','5'],['2a','+','b'],['3x','-','2y'],['x^2','+','1'],['1/2a','-','4'],['-x','+','2']];
+$('chips').innerHTML=EX.map((e,i)=>'<button data-i="'+i+'">('+e[0].replace('^2','²')+' '+(e[1]==='-'?'−':'+')+' '+e[2]+')²</button>').join('');
+$('chips').onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i==null)return;const[x,o,y]=EX[i];$('inA').value=x;$('inB').value=y;
+  $('op').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===o));opMinus=o==='-';update()};
+['inA','inB'].forEach(id=>$(id).addEventListener('input',update));
 
-/* ---------- aggiornamento ---------- */
-let paired=false;
-function expression(a,b){
-  return '('+term(a,true)+term(b,false)+')('+term(a,true)+term(neg(b),false)+')';
-}
-function renderPair(a,b){
-  const first=mmul(a,a), second=mmul(b,b), mixed=mmul(a,b);
-  const result=polyStr(combine([first,neg(second)]));
-  $('ending').textContent=')('+term(a,true)+term(neg(b),false)+')';
-  $('rule').textContent='(a + b)(a − b) = a² − b²';
-  const rows=[['Moltiplica il primo termine per la seconda parentesi',polyStr([first,neg(mixed)])],['Moltiplica il secondo termine per la stessa parentesi',polyStr([mixed,neg(second)])],['Somma i prodotti misti',polyStr([neg(mixed),mixed])+' = 0']];
-  $('steps').innerHTML=rows.map(([title,value],i)=>'<div class="step"><span class="dot" style="background:var(--'+['a','ab','b'][i]+')">'+(i+1)+'</span><div><div class="lbl">'+title+'</div><div class="math">'+value+'</div></div></div>').join('');
-  $('res').textContent=expression(a,b)+' = '+result;
-  $('resNote').textContent='Puoi leggere la formula anche al contrario per scomporre una differenza di quadrati.';
-  const blue=css('--a'),green=css('--b'),red=css('--neg');
-  const tile=(x,y,w,h,color,fill)=>rect(x,y,w,h,css(fill),color);
-  let g=tile(25,28,135,90,blue,'--a-bg')+tile(25,118,90,45,green,'--b-bg')+rect(115,118,45,45,'none',red,'stroke-dasharray="4 3"');
-  g+=label(92,15,'a',14,blue)+label(138,140,'b²',13,red);
-  g+=tile(25,212,135,90,blue,'--a-bg')+tile(160,212,45,90,green,'--b-bg')+label(115,198,'a + b',14,blue)+label(236,257,'a − b',14,green);
-  $('svgWrap').innerHTML='<svg viewBox="0 0 270 320" role="img" aria-label="Dal quadrato con un angolo rimosso al rettangolo di uguale area">'+g+'</svg>';
-  $('legend').textContent='Per a > b > 0, togli dal quadrato di lato a il quadratino di lato b. Ruota la striscia verde e accostala alla parte blu. Il rettangolo ha lati a + b e a − b e conserva l’area a² − b².';
+function readTerm(id,name){
+  const r=parseExpr($(id).value);
+  if(r.err)return{err:'Il '+name+' termine: '+(r.err==='vuoto'?'scrivi qualcosa.':r.err)};
+  if(r.p.length!==1)return{err:'Il '+name+' termine deve essere un solo monomio (senza + o −).'};
+  if(r.p[0].c.n===0)return{err:'Il '+name+' termine vale zero: non è un binomio.'};
+  return{m:r.p[0]};
 }
 function update(){
-  const a=parseMono($('inA').value), b0=parseMono($('inB').value);
-  const minus=$('op').value==='−';
-  if(!a||!b0){
-    $('err').textContent=!a?'Non capisco il primo termine.':'Non capisco il secondo termine.';
-    $('outAlg').style.opacity=$('outGeo').style.opacity=.35;return;
-  }
-  if(a.c.n===0||b0.c.n===0){$('err').textContent='Un termine vale zero: non è un binomio.';$('outAlg').style.opacity=$('outGeo').style.opacity=.35;return}
-  $('err').textContent='';$('outAlg').style.opacity=$('outGeo').style.opacity=1;
-  if(paired){renderPair(a,b0);return}
-  const b=minus?neg(b0):b0;
-  const{sq1,dp,sq2}=expand(a,b);
-  const isDiff=(a.c.n<0)!==(b.c.n<0);
-  $('rule').innerHTML=isDiff?'(a − b)² = a² <b style="color:var(--neg)">− 2ab</b> + b²':'(a + b)² = a² + 2ab + b²';
-  const pa=paren(a), pb=paren(b);
+  const A=readTerm('inA','primo'),B0=readTerm('inB','secondo');
+  const bad=A.err||B0.err;
+  $('outAlg').style.opacity=$('outGeo').style.opacity=bad?.35:1;
+  if(bad){$('prev').innerHTML='<span class="err">'+esc(bad)+'</span>';return}
+  const a=A.m,b=opMinus?mneg(B0.m):B0.m;
+  $('prev').innerHTML='Ho letto: <b>'+sqHTML(a,b)+'</b> &nbsp;→ primo termine <span class="kA">'+monoHTML(a)+'</span>, secondo <span class="kB">'+monoHTML(b)+'</span>';
+  const{s1,dp,s2}=partsOf(a,b);
+  const minus=dp.c.n<0;
+  $('rule').innerHTML=minus?'(<span class="kA">a</span> − <span class="kB">b</span>)² = <span class="kA">a²</span> <span class="kR">−</span> <span class="kX">2ab</span> + <span class="kB">b²</span>':'(<span class="kA">a</span> + <span class="kB">b</span>)² = <span class="kA">a²</span> + <span class="kX">2ab</span> + <span class="kB">b²</span>';
   $('steps').innerHTML=
-   `<div class="step"><span class="dot" style="background:var(--a)">1</span><div><div class="lbl">Quadrato del primo termine</div><div class="math">${pa}² = <b>${term(sq1,true)}</b></div></div></div>
-    <div class="step"><span class="dot" style="background:var(--ab)">2</span><div><div class="lbl">Doppio prodotto del primo per il secondo</div><div class="math">2 · ${pa} · ${pb} = <b>${term(dp,true)}</b></div></div></div>
-    <div class="step"><span class="dot" style="background:var(--b)">3</span><div><div class="lbl">Quadrato del secondo termine</div><div class="math">${pb}² = <b>${term(sq2,true)}</b></div></div></div>`;
-  const comb=combine([sq1,dp,sq2]);
-  const raw=polyStr([sq1,dp,sq2]);
-  $('res').textContent='('+term(a,true)+(b.c.n<0?' − ':' + ')+absStr(b)+')² = '+polyStr(comb);
-  let note='I quadrati sono sempre positivi; il segno del doppio prodotto dipende dai segni dei due termini.';
-  if(comb.length<3)note='Attenzione: i due termini sono simili, quindi i risultati si sommano: '+raw+' = '+polyStr(comb)+'.';
-  $('resNote').textContent=note;
-  // grafica
-  if(key(a)===key(b)){
-    $('svgWrap').innerHTML='';$('legend').innerHTML='<div class="warn">I due termini sono simili: il binomio è in realtà un monomio, quindi il disegno non serve.</div>';return;
-  }
-  const A={c:fr(Math.abs(a.c.n),a.c.d),vars:a.vars}, B={c:fr(Math.abs(b.c.n),b.c.d),vars:b.vars};
-  if(!isDiff){drawSum(A,B,fval(A.c),fval(B.c))}
-  else{
-    const va=fval(A.c),vb=fval(B.c);
-    if(va>=vb)drawDiff(A,B,a.c.n<0); else drawDiff(B,A,a.c.n>0);
-  }
+   `<div class="step"><span class="dot dA">1</span><div><div class="lbl">Quadrato del primo termine</div><div class="math">${parHTML(a)}² = <span class="kA">${monoHTML(s1)}</span></div></div></div>
+    <div class="step"><span class="dot dX">2</span><div><div class="lbl">Doppio prodotto del primo per il secondo${minus?' — i segni sono diversi, quindi è negativo':''}</div><div class="math">2 · ${parHTML(a)} · ${parHTML(b)} = <span class="kX">${monoHTML(dp)}</span></div></div></div>
+    <div class="step"><span class="dot dB">3</span><div><div class="lbl">Quadrato del secondo termine (sempre positivo)</div><div class="math">${parHTML(b)}² = <span class="kB">+${absHTML(s2)}</span></div></div></div>`;
+  const sol=combine([s1,dp,s2]);
+  $('res').innerHTML=sqHTML(a,b)+' = '+polyHTML(sol);
+  $('resNote').textContent=sol.length<3?'Attenzione: i due termini sono simili, quindi i risultati si sommano: '+polyTxt([s1,dp,s2])+' = '+polyTxt(sol)+'.':'Al contrario, '+polyTxt(sol)+' si scompone in '+binTxt(a,b)+'². Lo vedi nella scheda Scomponi.';
+  // controllo numerico
+  const vals=pickVals([a,b]);
+  const L=fpow(fadd(pval([a],vals),pval([b],vals)),2),Rv=pval(sol,vals);
+  $('check').innerHTML=Object.keys(vals).length?
+    `<p>Sostituisco ${valsTxt(vals)}.</p><p class="math">Prima: ${esc(binTxt(a,b))}² → (${fTxt(pval([a],vals))} ${pval([b],vals).n<0?'−':'+'} ${coefTxt(pval([b],vals))})² = <b>${fTxt(L)}</b><br>Dopo: ${polyHTML(sol)} → <b>${fTxt(Rv)}</b> <span class="${feq(L,Rv)?'kB':'kR'}">${feq(L,Rv)?'✓ uguali':'✗'}</span></p>`
+    :'<p>Ci sono solo numeri: il risultato è già un numero.</p>';
+  // disegno
+  if(mkey(a)===mkey(b)){$('svgWrap').innerHTML='';$('legend').innerHTML='<div class="warnbox">I due termini sono simili: il binomio in realtà è un monomio, quindi il disegno non serve.</div>';return}
+  const Aa=mabs(a),Bb=mabs(b);
+  if(!minus)drawSum(Aa,Bb);
+  else{const va=fval(Aa.c),vb=fval(Bb.c);if(va>=vb)drawDiff(Aa,Bb,a.c.n<0);else drawDiff(Bb,Aa,a.c.n>0)}
 }
-
-/* ---------- esempi ---------- */
-const EX=[['x','+','2'],['x','−','3'],['2a','+','b'],['3x','−','2y'],['x^2','+','1'],['1/2a','−','4']];
-$('chips').innerHTML=EX.map((e,i)=>`<button data-i="${i}">(${e[0].replace('^2','²')} ${e[1]} ${e[2]})²</button>`).join('');
-$('chips').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;const[x,o,y]=EX[i];$('inA').value=x;$('op').value=paired?'+':o;$('inB').value=y;update()};
-['inA','inB'].forEach(id=>$(id).addEventListener('input',update));
-$('op').addEventListener('change',update);
-try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',update)}catch(e){}
-
-/* ---------- tabs ---------- */
-function tab(t){$('calc').classList.toggle('hidden',t!=='calc');$('ex').classList.toggle('hidden',t!=='ex');$('tCalc').classList.toggle('on',t==='calc');$('tEx').classList.toggle('on',t==='ex')}
-$('tCalc').onclick=()=>tab('calc');$('tEx').onclick=()=>{tab('ex');if(!cur)newQ()};
-
-/* ---------- esercizi ---------- */
-const FIRST=['x','2x','3x','a','2a','y','3y','4x','5a','x^2','2b'];
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-let cur=null,ok=0,tot=0,answered=false;
-function newQ(){
-  const a=parseMono(pick(FIRST));
-  const letter=Object.keys(a.vars)[0];
-  const others=['y','b','a','x'].filter(l=>l!==letter);
-  const second=Math.random()<.6?String(1+Math.floor(Math.random()*6)):(pick(['','2','3'])+pick(others));
-  const b0=parseMono(second), minus=Math.random()<.5;
-  const b=minus?neg(b0):b0;
-  const{sq1,dp,sq2}=expand(a,b);
-  cur={a,b,sol:combine([sq1,dp,sq2]),parts:[sq1,dp,sq2]};
-  $('qText').textContent='('+absStr(a)+(minus?' − ':' + ')+absStr(b0)+')²';
-  if(paired){cur.sol=combine([sq1,neg(sq2)]);$('qText').textContent=expression(a,b0)}
-  $('ans').value='';$('fb').innerHTML='';answered=false;
+const Rr=(x,y,w,h,f,s,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:${f==='none'?'none':'var('+f+')'};stroke:var(${s});stroke-width:2.5${extra}"/>`;
+const Tt=(x,y,t,s,c,rot)=>`<text x="${x}" y="${y}" style="fill:var(${c});font:700 ${s}px Atkinson Hyperlegible,system-ui,sans-serif" text-anchor="middle" dominant-baseline="central"${rot?` transform="rotate(-90 ${x} ${y})"`:''}>${esc(t)}</text>`;
+const fsz=(w,h,t)=>Math.max(10,Math.min(19,Math.min(w,h)/3,(w*1.7)/Math.max(2,t.length)));
+function drawSum(A,B){
+  const S=300,o=34,r=Math.min(3,Math.max(1/3,fval(B.c)/fval(A.c))),P=S/(1+r),Q=S-P;
+  const sA=absTxt(msq(A)),sB=absTxt(msq(B)),sAB=absTxt(mmul(A,B)),la=absTxt(A),lb=absTxt(B);
+  let g=Rr(o,o,P,P,'--Ab','--A')+Rr(o+P,o,Q,P,'--Xb','--X')+Rr(o,o+P,P,Q,'--Xb','--X')+Rr(o+P,o+P,Q,Q,'--Bb','--B');
+  g+=Tt(o+P/2,o+P/2,sA,fsz(P,P,sA),'--A')+Tt(o+P+Q/2,o+P/2,sAB,fsz(Q,P,sAB),'--X')+Tt(o+P/2,o+P+Q/2,sAB,fsz(P,Q,sAB),'--X')+Tt(o+P+Q/2,o+P+Q/2,sB,fsz(Q,Q,sB),'--B');
+  g+=Tt(o+P/2,o-14,la,15,'--A')+Tt(o+P+Q/2,o-14,lb,15,'--B')+Tt(o-16,o+P/2,la,15,'--A')+Tt(o-16,o+P+Q/2,lb,15,'--B');
+  $('svgWrap').innerHTML=`<svg viewBox="0 0 ${S+o+10} ${S+o+10}" role="img" aria-label="Quadrato di lato ${esc(la)} più ${esc(lb)} diviso in quattro parti">${g}</svg>`;
+  $('legend').innerHTML=`<div><span class="sw" style="background:var(--Ab);border-color:var(--A)"></span>quadrato del primo: ${esc(sA)}</div>
+    <div><span class="sw" style="background:var(--Xb);border-color:var(--X)"></span>due rettangoli uguali: ${esc(sAB)} + ${esc(sAB)} = doppio prodotto</div>
+    <div><span class="sw" style="background:var(--Bb);border-color:var(--B)"></span>quadrato del secondo: ${esc(sB)}</div>
+    <div>Il lato del quadrato grande è <b>${esc(la)} + ${esc(lb)}</b>: la sua area è la somma delle quattro parti.</div>`;
 }
-function showSol(prefix=''){
-  if(paired){$('fb').textContent='I prodotti misti si annullano. Sottrai i quadrati: '+polyStr([cur.parts[0],neg(cur.parts[2])])+' = '+polyStr(cur.sol);return}
-  const[s1,d,s2]=cur.parts;
-  $('fb').innerHTML=prefix+`<div class="note" style="font-size:1rem;color:var(--ink)">
-   <div>1. quadrato del primo: <b>${term(s1,true)}</b></div>
-   <div>2. doppio prodotto: 2 · ${paren(cur.a)} · ${paren(cur.b)} = <b>${term(d,true)}</b></div>
-   <div>3. quadrato del secondo: <b>${term(s2,true)}</b></div>
-   <div style="margin-top:6px">Risultato: <b>${polyStr(cur.sol)}</b></div></div>`;
+function drawDiff(L,Sm,swapped){
+  const S=300,o=34,r=Math.min(.7,Math.max(.22,fval(Sm.c)/fval(L.c))),P=S,Q=S*r,D=P-Q;
+  const ll=absTxt(L),ls=absTxt(Sm),sL=absTxt(msq(L)),sS=absTxt(msq(Sm)),sLS=absTxt(mmul(L,Sm)),res='('+ll+' − '+ls+')²';
+  let g=Rr(o,o,P,P,'none','--soft',';stroke-dasharray:6 4')+Rr(o,o,D,D,'--Bb','--B')+Rr(o+D,o,Q,D,'--Rb','--R')+Rr(o,o+D,D,Q,'--Rb','--R')+Rr(o+D,o+D,Q,Q,'--Pb','--P');
+  g+=Tt(o+D/2,o+D/2,res,fsz(D,D,res),'--B')+Tt(o+D+Q/2,o+D/2,'−',Math.min(28,Q/2),'--R')+Tt(o+D/2,o+D+Q/2,'−',Math.min(28,Q/2),'--R')+Tt(o+D+Q/2,o+D+Q/2,sS,fsz(Q,Q,sS),'--P');
+  g+=Tt(o+D/2,o-14,ll+' − '+ls,14,'--B')+Tt(o+D+Q/2,o-14,ls,14,'--P')+Tt(o-16,o+D/2,ll+' − '+ls,14,'--B',1)+Tt(o-16,o+D+Q/2,ls,14,'--P');
+  $('svgWrap').innerHTML=`<svg viewBox="0 0 ${S+o+10} ${S+o+10}" role="img" aria-label="Quadrato di lato ${esc(ll)} meno ${esc(ls)} ricavato dal quadrato di lato ${esc(ll)}">${g}</svg>`;
+  $('legend').innerHTML=`<div><span class="sw" style="border:2px dashed var(--soft)"></span>parti dal quadrato grande di lato ${esc(ll)}: area ${esc(sL)}</div>
+    <div><span class="sw" style="background:var(--Rb);border-color:var(--R)"></span>togli due strisce (${esc(ls)} × ${esc(ll)}): − ${esc(sLS)} − ${esc(sLS)}</div>
+    <div><span class="sw" style="background:var(--Pb);border-color:var(--P)"></span>l’angolino ${esc(sS)} l’hai tolto due volte: lo rimetti una volta, + ${esc(sS)}</div>
+    <div><span class="sw" style="background:var(--Bb);border-color:var(--B)"></span>resta il quadrato di lato ${esc(ll)} − ${esc(ls)}</div>`
+   +(swapped?`<div class="note">Ho disegnato (${esc(ll)} − ${esc(ls)})² perché è uguale al tuo: un quadrato non cambia se inverti l’ordine della sottrazione.</div>`:'');
 }
-$('check').onclick=()=>{
-  const p=parsePoly($('ans').value);
-  if(!p){$('fb').innerHTML='<span class="ko">Non riesco a leggere la risposta. Scrivi ad esempio x^2+4x+4</span>';return}
-  const good=samePoly(p,cur.sol);
-  if(!answered){tot++;if(good)ok++;answered=true;$('score').textContent=ok+' / '+tot}
-  if(good){$('fb').innerHTML='<span class="ok">Giusto! ✔</span>'}
-  else{
-    let tip='';
-    const hasDp=p.some(m=>key(m)===key(cur.parts[1]));
-    if(paired)tip=' Controlla i due quadrati e il segno meno.';else if(!hasDp)tip=' Ti manca il doppio prodotto?';
-    else{const d=p.find(m=>key(m)===key(cur.parts[1]));if(d&&Math.sign(d.c.n)!==Math.sign(cur.parts[1].c.n))tip=' Controlla il segno del doppio prodotto.'}
-    $('fb').innerHTML='<span class="ko">Non ancora.'+tip+'</span>';
-  }
-};
-$('ans').addEventListener('keydown',e=>{if(e.key==='Enter')$('check').click()});
-$('show').onclick=()=>{if(!answered){tot++;answered=true;$('score').textContent=ok+' / '+tot}showSol()};
-$('next').onclick=newQ;
-
-const squareChips=$('chips').innerHTML;
-function selectMode(pair){
-  if(pair && !paired && $('inA').value==='x' && $('inB').value==='2') $('inB').value='3';
-  $('pairIntro').hidden=!pair;
-  paired=pair;
-  $('pair').setAttribute('aria-pressed',String(pair));
-  $('square').setAttribute('aria-pressed',String(!pair));
-  $('op').disabled=pair;
-  if(pair)$('op').value='+';
-  $('ending').textContent=pair?')':' )²';
-  $('chips').innerHTML=pair?EX.map(([x,,y],i)=>'<button data-i="'+i+'">'+expression(parseMono(x),parseMono(y))+'</button>').join(''):squareChips;
-  update();newQ();
-}
-$('square').onclick=()=>selectMode(false);
-$('pair').onclick=()=>selectMode(true);
 update();
+
+/* quadrati a mente */
+function quick(){
+  const n=Math.round(+$('qn').value);
+  if(!(n>=2&&n<=999)){$('qOut').innerHTML='<span class="err">Scrivi un numero intero da 2 a 999.</span>';return}
+  const u=n%10;let base,d;
+  if(u===0){base=n;d=0}else if(u<=5){base=n-u;d=u}else{base=n+10-u;d=-(10-u)}
+  if(base===0){base=10;d=n-10}
+  if(d===0){$('qOut').innerHTML=`${n}² = ${n*n}: è una decina, basta aggiungere due zeri a ${n/10}².`;return}
+  const s=d<0?'−':'+',ad=Math.abs(d);
+  $('qOut').innerHTML=`${n}² = (<span class="kA">${base}</span> ${s} <span class="kB">${ad}</span>)² = <span class="kA">${base*base}</span> <span class="kX">${s} ${2*base*ad}</span> <span class="kB">+ ${ad*ad}</span> = <b>${n*n}</b>`;
+}
+$('qn').addEventListener('input',quick);quick();
+
+/* ---------- GENERATORI ---------- */
+const LET=['x','a','y'];
+function gen(level){
+  const sgn=()=>Math.random()<.5?-1:1;
+  let a,b;
+  if(level===1){const L=pick(LET);a=M(1,{[L]:1});b=M(sgn()*rnd(1,9))}
+  else if(level===2){const L=pick(LET),L2=pick(['x','y','a','b'].filter(z=>z!==L));a=M(rnd(2,5),{[L]:1});
+    b=Math.random()<.5?M(sgn()*rnd(1,9)):M(sgn()*rnd(1,4),{[L2]:1});if(Math.random()<.25){a=M(1,{[L]:1});b=M(sgn()*rnd(2,4),{[L2]:1})}}
+  else{
+    const t=rnd(1,6);
+    if(t===1){a=M(fr(1,pick([2,3])),{x:1});b=M(sgn()*rnd(1,6))}
+    else if(t===2){a=M(1,{x:2});b=M(sgn()*rnd(1,5))}
+    else if(t===3){a=M(rnd(2,4),{a:1});b=M(fr(sgn(),pick([2,3])))}
+    else if(t===4){a=M(-rnd(1,3),{x:1});b=M(sgn()*rnd(1,6))}
+    else if(t===5){a=M(1,{x:1,y:1});b=M(sgn()*rnd(2,5))}
+    else{a=M(rnd(2,5),{x:1});b=M(sgn()*rnd(2,4),{y:2})}
+  }
+  return{a,b};
+}
+
+/* ---------- ESERCITATI ---------- */
+const sc1=Score('mi-qb-ese',$('score1'));
+let lvl1=1,kind1='guidato';
+seg('lvl1',v=>{lvl1=+v;newEx()});
+seg('kind1',v=>{kind1=v;newEx()});
+let cur=null;
+function finish(fbEl,good,html){
+  if(!cur.scored){cur.scored=true;sc1.add(good)}
+  fbEl.innerHTML=html;
+}
+const nextBtn='<div class="next-row"><button class="btn" data-next>Nuovo esercizio →</button></div>';
+$('exBody').addEventListener('click',e=>{if(e.target.closest('[data-next]'))newEx()});
+$('scBody').addEventListener('click',e=>{if(e.target.closest('[data-next]'))newSc()});
+
+function diagnose(p,a,b){
+  const{s1,dp,s2}=partsOf(a,b),sol=combine([s1,dp,s2]);
+  const C=[
+    [[s1,s2],'Manca il doppio prodotto: (a + b)² non è a² + b².'],
+    [[s1,mneg(dp),s2],'Il doppio prodotto ha il segno sbagliato. Guarda i segni dei due termini: uguali → +, diversi → −.'],
+    [[s1,mmul(a,b),s2],'Hai scritto a · b: il termine di mezzo è il <b>doppio</b> prodotto, 2 · a · b.'],
+    [[s1,mneg(mmul(a,b)),s2],'Hai scritto a · b: il termine di mezzo è il <b>doppio</b> prodotto, 2 · a · b.'],
+    [[s1,dp,mneg(s2)],'Il quadrato del secondo termine è sempre positivo: '+parHTML(b)+'² = +'+absHTML(s2)+'.'],
+    [[badSq(a),dp,s2],'Eleva al quadrato anche il numero: '+parHTML(a)+'² = '+monoHTML(s1)+'.'],
+    [[s1,dp,badSq(b)],'Eleva al quadrato anche il numero: '+parHTML(b)+'² = '+monoHTML(s2)+'.'],
+    [[badSq(a),dp,badSq(b)],'Eleva al quadrato anche i numeri, non solo le lettere.'],
+  ];
+  for(const[c,msg]of C)if(!peq(combine(c),sol)&&peq(p,c))return msg;
+  if(sol.length===3){
+    const has=m=>p.some(x=>meq(x,m));
+    const names=[['quadrato del primo',s1],['doppio prodotto',dp],['quadrato del secondo',s2]];
+    const okN=names.filter(([,m])=>has(m)).map(([n])=>n),koN=names.filter(([,m])=>!has(m)).map(([n])=>n);
+    if(okN.length)return'Giusti: '+okN.join(', ')+'. Da rivedere: '+koN.join(', ')+'.';
+  }
+  return'Ricorda i tre pezzi: quadrato del primo, doppio prodotto, quadrato del secondo.';
+}
+function solHTML(a,b){
+  const{s1,dp,s2}=partsOf(a,b);
+  return`<div class="det"><div><span class="kA">1.</span> ${parHTML(a)}² = <span class="kA">${monoHTML(s1)}</span></div><div><span class="kX">2.</span> 2 · ${parHTML(a)} · ${parHTML(b)} = <span class="kX">${monoHTML(dp)}</span></div><div><span class="kB">3.</span> ${parHTML(b)}² = <span class="kB">${monoHTML(s2)}</span></div><div style="margin-top:6px">Risultato: <b>${polyHTML(combine([s1,dp,s2]))}</b></div></div>`;
+}
+
+function newEx(){
+  const{a,b}=gen(lvl1);cur={a,b,scored:false};
+  const{s1,dp,s2}=partsOf(a,b),sol=combine([s1,dp,s2]);cur.sol=sol;
+  const B=$('exBody');
+  if(kind1==='libero'){
+    B.innerHTML=`<h2>Sviluppa</h2><div class="q">${sqHTML(a,b)}</div>
+      <label class="lab" for="ans">La tua risposta</label><input class="mf" id="ans" placeholder="es. x^2 + 6x + 9" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="preview" id="ansPrev"></div>${keypad()}
+      <div class="row"><button class="btn" id="chk">Controlla</button><button class="ghost" id="hint">Un aiuto</button><button class="ghost" id="show">Mostra la soluzione</button></div>
+      <div class="fb" id="fb" aria-live="polite"></div>`;
+    $('ans').addEventListener('input',()=>{const r=parseExpr($('ans').value);$('ansPrev').innerHTML=!$('ans').value?'':r.err?'':'Ho letto: <b>'+polyHTML(r.p)+'</b>'});
+    $('ans').addEventListener('keydown',e=>{if(e.key==='Enter')$('chk').click()});
+    let hints=0;
+    $('hint').onclick=()=>{hints++;const h=[`Primo termine: <span class="kA">${monoHTML(a)}</span>. Secondo termine (con il suo segno): <span class="kB">${monoHTML(b)}</span>.`,`Il quadrato del primo è <span class="kA">${monoHTML(s1)}</span>.`,`Il doppio prodotto è 2 · ${parHTML(a)} · ${parHTML(b)}.`];$('fb').innerHTML='<div class="det">'+h.slice(0,hints).join('<br>')+'</div>';if(hints>=3)$('hint').disabled=true};
+    $('chk').onclick=()=>{
+      const raw=$('ans').value,r=parseExpr(raw);
+      if(r.err){$('fb').innerHTML='<span class="ko">'+esc(r.err==='vuoto'?'Scrivi la risposta.':r.err)+'</span>';return}
+      if(hasParen(raw)){$('fb').innerHTML='<span class="ko">Scrivi il risultato sviluppato, senza parentesi.</span>';return}
+      if(peq(r.p,sol)){finish($('fb'),true,'<span class="ok">Giusto! ✓</span>'+nextBtn);$('ans').classList.add('good');return}
+      $('ans').classList.remove('good');
+      finish($('fb'),false,'<span class="ko">Non ancora.</span><div class="det">'+diagnose(r.p,a,b)+'</div>');
+    };
+    $('show').onclick=()=>finish($('fb'),false,'<span>Ecco come si fa:</span>'+solHTML(a,b)+nextBtn);
+    setTimeout(()=>$('ans').focus({preventScroll:true}),0);
+  }
+  else if(kind1==='guidato'){
+    B.innerHTML=`<h2>Sviluppa un pezzo alla volta</h2><div class="q">${sqHTML(a,b)}</div>
+      <p>Primo termine: <span class="kA">${monoHTML(a)}</span> &nbsp;·&nbsp; secondo termine: <span class="kB">${monoHTML(b)}</span></p>
+      <div class="gl">
+        <span class="dot dA">1</span><div><div class="lbl">Quadrato del primo: ${parHTML(a)}² =</div><input class="mf sm" id="g1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="quadrato del primo"></div><div class="mark" id="m1"></div>
+        <span class="dot dX">2</span><div><div class="lbl">Doppio prodotto: 2 · ${parHTML(a)} · ${parHTML(b)} =</div><input class="mf sm" id="g2" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="doppio prodotto"></div><div class="mark" id="m2"></div>
+        <span class="dot dB">3</span><div><div class="lbl">Quadrato del secondo: ${parHTML(b)}² =</div><input class="mf sm" id="g3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="quadrato del secondo"></div><div class="mark" id="m3"></div>
+      </div>${keypad()}
+      <div class="row"><button class="btn" id="chk">Controlla</button><button class="ghost" id="show">Mostra la soluzione</button></div>
+      <div class="fb" id="fb" aria-live="polite"></div>`;
+    const msgSq=(r,m,base)=>{if(!r.err&&peq(r.p,[badSq(base)])&&!meq(badSq(base),m))return'Anche il numero va al quadrato.';if(!r.err&&peq(r.p,[mneg(m)]))return'Un quadrato non è mai negativo.';if(!r.err&&peq(r.p,[mmul(TWO,base)]))return'Al quadrato vuol dire per sé stesso, non per 2.';return'Moltiplica il termine per sé stesso.'};
+    const msgDp=r=>{if(!r.err&&peq(r.p,[mmul(a,b)]))return'Manca il 2.';if(!r.err&&peq(r.p,[mneg(dp)]))return'Controlla il segno: più per meno fa meno, meno per meno fa più.';return'Moltiplica 2 per il primo termine e per il secondo.'};
+    const ids=['g1','g2','g3'];ids.forEach((id,i)=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){if(i<2&&!$(ids[i+1]).value)$(ids[i+1]).focus();else $('chk').click()}}));
+    $('chk').onclick=()=>{
+      const rs=ids.map(id=>parseExpr($(id).value));
+      if(rs.some(r=>r.err==='vuoto')){$('fb').innerHTML='<span class="ko">Riempi tutte e tre le caselle.</span>';return}
+      const ok=[isPoly1(rs[0],s1),isPoly1(rs[1],dp),isPoly1(rs[2],s2)];
+      const msgs=[ok[0]?'':msgSq(rs[0],s1,a),ok[1]?'':msgDp(rs[1]),ok[2]?'':msgSq(rs[2],s2,b)];
+      ids.forEach((id,i)=>{$(id).classList.toggle('good',ok[i]);$(id).classList.toggle('bad',!ok[i]);$('m'+(i+1)).innerHTML=ok[i]?'<span class="kB">✓</span>':'<span class="kR">✗ '+(rs[i].err?esc(rs[i].err):msgs[i])+'</span>'});
+      if(ok.every(Boolean))finish($('fb'),true,'<span class="ok">Tutto giusto! ✓</span><div class="det">Metti insieme: <b>'+polyHTML(sol)+'</b>'+(sol.length<3?' (i termini simili si sommano)':'')+'</div>'+nextBtn);
+      else finish($('fb'),false,'<span class="ko">Correggi le caselle rosse e premi di nuovo Controlla.</span>');
+    };
+    $('show').onclick=()=>finish($('fb'),false,solHTML(a,b)+nextBtn);
+    setTimeout(()=>$('g1').focus({preventScroll:true}),0);
+  }
+  else if(kind1==='completa'){
+    const t=rnd(1,3);
+    let q,checks;
+    const inp=(id,w='xs')=>`<input class="mf ${w}" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="casella da completare">`;
+    if(t===1){q=`(${monoHTML(a)} ${b.c.n<0?'−':'+'} ${inp('k1')})² = ${polyHTML([s1,dp])} + ${inp('k2')}`;checks=[['k1',mabs(b)],['k2',s2]]}
+    else if(t===2){q=`${sqHTML(a,b)} = ${monoHTML(s1)} ${inp('k1','sm')} + ${absHTML(s2)}`;checks=[['k1',dp]]}
+    else{q=`(${inp('k1')} ${b.c.n<0?'−':'+'} ${absHTML(b)})² = ${polyHTML(sol)}`;checks=[['k1',a]]}
+    if(sol.length<3)return newEx();
+    B.innerHTML=`<h2>Completa le caselle</h2><div class="fz" style="justify-content:center;margin:14px 0">${q}</div>
+      ${t===2?'<p class="note">Scrivi anche il segno, per esempio −12x oppure +12x.</p>':''}${keypad()}
+      <div class="row"><button class="btn" id="chk">Controlla</button><button class="ghost" id="show">Mostra la soluzione</button></div>
+      <div class="fb" id="fb" aria-live="polite"></div>`;
+    $('chk').onclick=()=>{
+      const res=checks.map(([id,m])=>{const r=parseExpr($(id).value);const ok=isPoly1(r,m);$(id).classList.toggle('good',ok);$(id).classList.toggle('bad',!ok);return{ok,r,m}});
+      if(res.every(x=>x.ok))return finish($('fb'),true,'<span class="ok">Giusto! ✓</span>'+nextBtn);
+      let tip='Usa la regola: quadrato del primo, doppio prodotto, quadrato del secondo.';
+      if(t===2&&!res[0].r.err&&peq(res[0].r.p,[mneg(dp)]))tip='Il numero è giusto, il segno no.';
+      if(t===2&&!res[0].r.err&&peq(res[0].r.p,[mmul(a,b)]))tip='Ricordati il 2 del doppio prodotto.';
+      if(t===1&&!res[1].ok&&!res[1].r.err&&peq(res[1].r.p,[badSq(b)]))tip='Anche il numero va al quadrato.';
+      finish($('fb'),false,'<span class="ko">Non ancora.</span><div class="det">'+tip+'</div>');
+    };
+    $('show').onclick=()=>finish($('fb'),false,'<div class="det">'+sqHTML(a,b)+' = '+polyHTML(sol)+'</div>'+nextBtn);
+  }
+  else{ // trova l'errore
+    if(sol.length<3)return newEx();
+    const st=[s1,dp,s2].map(m=>({...m,v:{...m.v}}));
+    const errs=[];
+    if(!meq(badSq(a),s1))errs.push([0,badSq(a),'Il numero non è stato elevato al quadrato: '+parHTML(a)+'² = '+monoHTML(s1)+'.']);
+    errs.push([0,mneg(s1),'Un quadrato non è mai negativo: '+parHTML(a)+'² = '+monoHTML(s1)+'.']);
+    errs.push([1,mmul(a,b),'Manca il 2: il doppio prodotto è 2 · '+parHTML(a)+' · '+parHTML(b)+' = '+monoHTML(dp)+'.']);
+    errs.push([1,mneg(dp),'Il segno è sbagliato: 2 · '+parHTML(a)+' · '+parHTML(b)+' = '+monoHTML(dp)+'.']);
+    errs.push([2,mneg(s2),'Un quadrato non è mai negativo: '+parHTML(b)+'² = +'+absHTML(s2)+'.']);
+    if(!meq(badSq(b),s2))errs.push([2,badSq(b),'Il numero non è stato elevato al quadrato: '+parHTML(b)+'² = '+monoHTML(s2)+'.']);
+    const none=Math.random()<.2,e=none?null:pick(errs);
+    if(e)st[e[0]]=e[1];
+    const lbl=['Quadrato del primo','Doppio prodotto','Quadrato del secondo'],ex=[parHTML(a)+'²','2 · '+parHTML(a)+' · '+parHTML(b),parHTML(b)+'²'],dc=['dA','dX','dB'];
+    B.innerHTML=`<h2>Trova l’errore</h2><p>Un compagno ha svolto ${sqHTML(a,b)} così. Dov’è l’errore?</p>
+      <div class="steps">${st.map((m,i)=>`<div class="step"><span class="dot ${dc[i]}">${i+1}</span><div><div class="lbl">${lbl[i]}</div><div class="math">${ex[i]} = ${monoHTML(m)}</div></div></div>`).join('')}
+      <div class="step"><span class="dot dK">=</span><div><div class="lbl">Risultato</div><div class="math">${polyHTML(st)}</div></div></div></div>
+      <div class="opts" id="opts"><button data-v="0">Nel passo 1</button><button data-v="1">Nel passo 2</button><button data-v="2">Nel passo 3</button><button data-v="-1">Non c’è nessun errore</button></div>
+      <div class="fb" id="fb" aria-live="polite"></div>`;
+    const right=e?e[0]:-1;
+    $('opts').onclick=ev=>{
+      const btn=ev.target.closest('button');if(!btn||cur.scored)return;
+      const v=+btn.dataset.v,good=v===right;
+      $('opts').querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.v===right)x.classList.add('right')});
+      if(!good)btn.classList.add('wrong');
+      finish($('fb'),good,(good?'<span class="ok">Esatto! ✓</span>':'<span class="ko">No.</span>')+'<div class="det">'+(e?e[2]:'Lo svolgimento è giusto: '+polyHTML(sol)+'.')+'</div>'+nextBtn);
+    };
+  }
+}
+document.addEventListener('tabshow',e=>{if(e.detail==='esercitati'&&!cur)newEx();if(e.detail==='scomponi'&&!scur)newSc()});
+
+/* ---------- SCOMPONI ---------- */
+const sc2=Score('mi-qb-sco',$('score2'));
+let lvl2=1,kind2='guidato',scur=null;
+seg('lvl2',v=>{lvl2=+v;newSc()});
+seg('kind2',v=>{kind2=v;newSc()});
+function genTri(level){
+  let{a,b}=gen(level);
+  if(a.c.n<0){a=mneg(a);b=mneg(b)}
+  const{s1,dp,s2}=partsOf(a,b);
+  if(mkey(a)===mkey(b))return genTri(level);
+  const r=Math.random();
+  let terms=[s1,dp,s2],isSq=true,why='',fake=null;
+  if(r<.3){
+    isSq=false;
+    if(Math.random()<.5){
+      const c=dp.c;let nc=pick([fr(c.n,c.d*2),fadd(c,fr(c.n>0?1:-1)),fadd(c,fr(c.n>0?-1:1))].filter(f=>f.n!==0&&!feq(f,c)&&!feq(f,fneg(c))));
+      fake={c:nc,v:{...dp.v}};terms=[s1,fake,s2];
+      why=`${monoHTML(s1)} e ${monoHTML(s2)} sono quadrati di ${monoHTML(a)} e ${monoHTML(mabs(b))}, ma 2 · ${parHTML(a)} · ${parHTML(mabs(b))} = ${absHTML(mabs(dp))}, non ${absHTML(mabs(fake))}.`;
+    }else{
+      terms=[s1,dp,mneg(s2)];
+      why=`${monoHTML(mneg(s2))} è negativo: un quadrato non è mai negativo, quindi i quadrati positivi sono meno di due.`;
+    }
+  }
+  const order=level===1?[0,1,2]:pick([[0,1,2],[0,1,2],[2,1,0],[1,0,2],[0,2,1]]);
+  return{a,b,s1,dp,s2,isSq,why,fake,poly:order.map(i=>terms[i])};
+}
+function scFinish(good,html){if(!scur.scored){scur.scored=true;sc2.add(good)}$('sfb').innerHTML=html}
+function checkFactor(raw,target){
+  const r=parseExpr(raw);
+  if(r.err)return{msg:r.err==='vuoto'?'Scrivi la scomposizione.':r.err};
+  if(factorCount(r.ast)<2)return{msg:'Scrivi il trinomio come prodotto, per esempio (x + 3)².'};
+  if(peq(r.p,target))return{ok:true};
+  return{msg:'Se sviluppi la tua risposta ottieni '+polyHTML(r.p)+', non il trinomio di partenza.',p:r.p};
+}
+function newSc(){
+  const T=genTri(lvl2);scur={...T,scored:false};
+  const target=combine(T.poly),B=$('scBody');
+  const ansHTML=binHTML(T.a,T.dp.c.n<0?mneg(mabs(T.b)):mabs(T.b))+'<sup>2</sup>';
+  if(kind2==='libero'){
+    B.innerHTML=`<h2>Scomponi, se si può</h2><div class="q">${polyHTML(T.poly)}</div>
+      <label class="lab" for="sans">Scrivi il quadrato di binomio</label><input class="mf" id="sans" placeholder="es. (x + 3)^2" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="preview" id="sPrev"></div>${keypad()}
+      <div class="row"><button class="btn" id="schk">Controlla</button><button class="ghost" id="sno">Non è un quadrato di binomio</button><button class="ghost" id="sshow">Mostra la soluzione</button></div>
+      <div class="fb" id="sfb" aria-live="polite"></div>`;
+    $('sans').addEventListener('keydown',e=>{if(e.key==='Enter')$('schk').click()});
+    $('sans').addEventListener('input',()=>{const r=parseExpr($('sans').value);$('sPrev').innerHTML=!$('sans').value||r.err?'':'Sviluppato fa: <b>'+polyHTML(r.p)+'</b>'});
+    $('schk').onclick=()=>{
+      if(!T.isSq){scFinish(false,'<span class="ko">Attenzione: questo trinomio non è un quadrato di binomio.</span><div class="det">'+T.why+'</div>'+nextBtn);return}
+      const c=checkFactor($('sans').value,target);
+      if(c.ok)return scFinish(true,'<span class="ok">Giusto! ✓</span><div class="det">'+polyHTML(T.poly)+' = '+ansHTML+'</div>'+nextBtn);
+      if(!c.p){$('sfb').innerHTML='<span class="ko">'+c.msg+'</span>';return}
+      let tip=c.msg;
+      if(peq(c.p,combine([T.s1,mneg(T.dp),T.s2])))tip='Il segno dentro la parentesi deve essere quello del doppio prodotto.';
+      scFinish(false,'<span class="ko">Non ancora.</span><div class="det">'+tip+'</div>');
+    };
+    $('sno').onclick=()=>{
+      if(!T.isSq)scFinish(true,'<span class="ok">Esatto! ✓</span><div class="det">'+T.why+'</div>'+nextBtn);
+      else scFinish(false,'<span class="ko">Invece sì.</span><div class="det">'+monoHTML(T.s1)+' e '+monoHTML(T.s2)+' sono quadrati e '+monoHTML(T.dp)+' è il doppio prodotto: '+polyHTML(T.poly)+' = '+ansHTML+'.</div>'+nextBtn);
+    };
+    $('sshow').onclick=()=>scFinish(false,'<div class="det">'+(T.isSq?polyHTML(T.poly)+' = '+ansHTML:T.why)+'</div>'+nextBtn);
+    return;
+  }
+  // guidato: piccola sequenza di domande
+  B.innerHTML=`<h2>Scomponi passo passo</h2><div class="q">${polyHTML(T.poly)}</div><div id="gs"></div><div class="fb" id="sfb" aria-live="polite"></div>`;
+  const gs=$('gs');let wrong=false;
+  const yesno=(id,q)=>`<div class="mini" style="margin-top:10px"><p><b>${q}</b></p><div class="row" id="${id}"><button class="ghost" data-v="1">Sì</button><button class="ghost" data-v="0">No</button></div><div class="fb" id="${id}fb"></div></div>`;
+  const lock=id=>$(id).querySelectorAll('button').forEach(x=>x.disabled=true);
+  // passo 1
+  gs.insertAdjacentHTML('beforeend',yesno('q1','1. Ci sono due termini che sono quadrati e hanno il segno +?'));
+  const negSq=!T.isSq&&!T.fake;
+  $('q1').onclick=e=>{
+    const v=e.target.closest('button')?.dataset.v;if(v==null)return;
+    const right=negSq?'0':'1';
+    if(v!==right){wrong=true;$('q1fb').innerHTML='<span class="ko">'+(negSq?'Guarda bene i segni: '+monoHTML(mneg(T.s2))+' è negativo.':'Sì: '+monoHTML(T.s1)+' e '+monoHTML(T.s2)+' sono quadrati.')+'</span>'}
+    lock('q1');
+    if(negSq){scFinish(!wrong,(wrong?'<span class="ko">Non è un quadrato di binomio.</span>':'<span class="ok">Esatto! ✓ Non è un quadrato di binomio.</span>')+'<div class="det">'+T.why+'</div>'+nextBtn);return}
+    if(!wrong)$('q1fb').innerHTML='<span class="ok">✓</span>';
+    step2();
+  };
+  function step2(){
+    gs.insertAdjacentHTML('beforeend',`<div class="mini" style="margin-top:10px"><p><b>2. Di cosa sono quadrati?</b></p>
+      <div class="gl"><span class="dot dA">a</span><div><div class="lbl">${monoHTML(T.s1)} è il quadrato di</div><input class="mf xs" id="ra" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="base del primo quadrato"></div><div class="mark" id="mra"></div>
+      <span class="dot dB">b</span><div><div class="lbl">${monoHTML(T.s2)} è il quadrato di</div><input class="mf xs" id="rb" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="base del secondo quadrato"></div><div class="mark" id="mrb"></div></div>
+      ${keypad()}<div class="row"><button class="btn" id="c2">Controlla</button></div></div>`);
+    $('c2').onclick=()=>{
+      const ra=parseMono($('ra').value),rb=parseMono($('rb').value);
+      const oka=ra&&peq([msq(ra)],[T.s1]),okb=rb&&peq([msq(rb)],[T.s2]);
+      $('ra').classList.toggle('good',!!oka);$('ra').classList.toggle('bad',!oka);$('rb').classList.toggle('good',!!okb);$('rb').classList.toggle('bad',!okb);
+      $('mra').innerHTML=oka?'<span class="kB">✓</span>':'<span class="kR">✗ Cerca un termine che, moltiplicato per sé stesso, dà '+monoHTML(T.s1)+'.</span>';
+      $('mrb').innerHTML=okb?'<span class="kB">✓</span>':'<span class="kR">✗ Cerca un termine che, moltiplicato per sé stesso, dà '+monoHTML(T.s2)+'.</span>';
+      if(!(oka&&okb)){wrong=true;return}
+      $('c2').disabled=true;$('ra').disabled=$('rb').disabled=true;step3(mabs(ra),mabs(rb));
+    };
+  }
+  function step3(ra,rb){
+    const dd=mmul(TWO,mmul(ra,rb)),mid=T.isSq?T.dp:T.fake;
+    gs.insertAdjacentHTML('beforeend',`<div class="mini" style="margin-top:10px"><p><b>3. Calcola il doppio prodotto delle basi</b></p>
+      <div class="fz">2 · ${parHTML(ra)} · ${parHTML(rb)} = <input class="mf sm" id="rd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="doppio prodotto"></div><div class="mark" id="mrd"></div>
+      <div class="row"><button class="btn" id="c3">Controlla</button></div></div>`);
+    $('c3').onclick=()=>{
+      const r=parseMono($('rd').value),ok=r&&peq([r],[dd]);
+      $('rd').classList.toggle('good',!!ok);$('rd').classList.toggle('bad',!ok);
+      $('mrd').innerHTML=ok?'<span class="kB">✓</span>':'<span class="kR">✗ '+(r&&peq([r],[mmul(ra,rb)])?'Manca il 2.':'Moltiplica 2 per le due basi.')+'</span>';
+      if(!ok){wrong=true;return}
+      $('c3').disabled=true;$('rd').disabled=true;
+      gs.insertAdjacentHTML('beforeend',yesno('q4',`4. Il terzo termine, ${monoHTML(mid)}, è uguale a ${absHTML(dd)} (con il segno + o −)?`));
+      $('q4').onclick=e=>{
+        const v=e.target.closest('button')?.dataset.v;if(v==null)return;lock('q4');
+        const right=T.isSq?'1':'0';
+        if(v!==right)wrong=true;
+        if(!T.isSq){scFinish(!wrong,(v===right?'<span class="ok">Esatto! ✓ </span>':'<span class="ko">Guarda meglio: </span>')+'<div class="det">'+T.why+' Quindi <b>non</b> è un quadrato di binomio.</div>'+nextBtn);return}
+        $('q4fb').innerHTML=v===right?'<span class="ok">✓ Allora è un quadrato di binomio.</span>':'<span class="ko">Invece sì: '+monoHTML(T.dp)+' e '+absHTML(dd)+' differiscono solo nel segno.</span>';
+        step5();
+      };
+    };
+  }
+  function step5(){
+    gs.insertAdjacentHTML('beforeend',`<div class="mini" style="margin-top:10px"><p><b>5. Scrivi la scomposizione.</b> Dentro la parentesi usa il segno del doppio prodotto (${T.dp.c.n<0?'−':'+'}).</p>
+      <input class="mf" id="rf" placeholder="es. (x + 3)^2" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="scomposizione">${keypad()}
+      <div class="row"><button class="btn" id="c5">Controlla</button><button class="ghost" id="s5">Mostra la soluzione</button></div></div>`);
+    $('rf').addEventListener('keydown',e=>{if(e.key==='Enter')$('c5').click()});
+    $('c5').onclick=()=>{
+      const c=checkFactor($('rf').value,target);
+      if(c.ok){$('rf').classList.add('good');scFinish(!wrong,'<span class="ok">Giusto! ✓</span><div class="det">'+polyHTML(T.poly)+' = '+ansHTML+(wrong?' — la prossima volta prova a farlo senza errori.':'')+'</div>'+nextBtn);return}
+      wrong=true;$('rf').classList.add('bad');
+      let tip=c.msg;if(c.p&&peq(c.p,combine([T.s1,mneg(T.dp),T.s2])))tip='Controlla il segno dentro la parentesi.';
+      $('sfb').innerHTML='<span class="ko">'+tip+'</span>';
+    };
+    $('s5').onclick=()=>scFinish(false,'<div class="det">'+polyHTML(T.poly)+' = '+ansHTML+'</div>'+nextBtn);
+    setTimeout(()=>$('rf').focus({preventScroll:true}),0);
+  }
+}
+
+setupTabs(['capisci','calcola','esercitati','scomponi']);
+
 })();
 </script>
 </body>
