@@ -129,6 +129,12 @@ svg{display:block;width:100%;height:auto;max-width:440px;margin:6px auto}
 .ex-pick button[aria-pressed=true]{border-color:var(--ink)}
 .hl-a{background:var(--Ab);color:var(--A);border-radius:6px;padding:0 4px}
 .hl-b{background:var(--Bb);color:var(--B);border-radius:6px;padding:0 4px}
+.start{margin:-6px 0 12px;font-size:16px}
+.start a{color:var(--A);font-weight:700}
+.braceLine{font-size:clamp(19px,4.6vw,23px);font-weight:700;line-height:1.3;margin:10px 0 4px}
+.braced{display:inline-grid;vertical-align:top;text-align:center}
+.braced svg{width:100%;height:.55em;margin:0;max-width:none;color:inherit}
+.braced small{font:700 14px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif;white-space:nowrap}
 footer{margin-top:36px;color:var(--soft);font-size:14px}
 footer a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -151,6 +157,8 @@ footer a{color:inherit}
   <nav class="crumbs noprint" aria-label="Navigazione"><a href="../">← Tutte le pagine</a><a class="sib" href="../quadrato-binomio/">Prodotti notevoli: quadrato di binomio →</a></nav>
   <h1>Somma per differenza</h1>
   <p class="sub">(<span class="kA">a</span> + <span class="kB">b</span>)(<span class="kA">a</span> − <span class="kB">b</span>) — prima capisci da dove viene la regola, poi calcola, esercitati e impara a usarla al contrario.</p>
+
+  <p class="start noprint">Prima volta? Inizia da <b>Capisci</b>, poi prova un <a href="#esercitati" data-go="esercitati" data-guided>esercizio guidato</a>.</p>
 
   <div class="tabs noprint" id="tabs" role="tablist" aria-label="Sezioni">
     <button role="tab" id="tab-capisci" aria-controls="panel-capisci">1 Capisci<small>la regola</small></button>
@@ -230,8 +238,29 @@ footer a{color:inherit}
       <div class="row noprint"><button class="btn" id="exbtn">Passo successivo</button></div>
     </article>
 
-    <div class="row noprint" style="justify-content:space-between">
-      <button class="btn" data-go="calcola">Ora prova tu → Calcola</button>
+    <article class="card" id="cmp">
+      <h2><span class="num">★</span>Quadrato o somma per differenza?</h2>
+      <p>Stessi termini, segni diversi. Guarda le due moltiplicazioni:</p>
+      <div class="two">
+        <div class="mini"><h3>Quadrato di binomio</h3>
+          <div class="math">(x + 3)² = (x <b>+</b> 3)(x <b>+</b> 3)</div>
+          <p class="note">segni <b>uguali</b> nelle due parentesi</p>
+          <div class="cmpr later"><div class="braceLine">x² <span class="braced kX">+ 3x + 3x<svg aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M1 1 Q1 6 9 6 H43 Q49 6 50 11 Q51 6 57 6 H91 Q99 6 99 1" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><small>si sommano: +6x</small></span> + 9</div>
+          <div class="math">= <b>x² + 6x + 9</b></div></div></div>
+        <div class="mini"><h3>Somma per differenza</h3>
+          <div class="math">(x + 3)(x − 3) = (x <b>+</b> 3)(x <b>−</b> 3)</div>
+          <p class="note">segni <b>opposti</b> nelle due parentesi</p>
+          <div class="cmpr later"><div class="braceLine">x² <span class="braced kX">− 3x + 3x<svg aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M1 1 Q1 6 9 6 H43 Q49 6 50 11 Q51 6 57 6 H91 Q99 6 99 1" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><small>si annullano: 0</small></span> − 9</div>
+          <div class="math">= <b>x² − 9</b></div></div></div>
+      </div>
+      <p style="margin-top:12px"><b>Prima di guardare:</b> che cosa succede ai due prodotti misti, 3 · x e x · 3?</p>
+      <div class="row noprint"><button class="btn" id="cmpBtn" aria-expanded="false">Mostra il confronto</button></div>
+      <div class="cmpr later okbox">Segni uguali → i prodotti misti <b>si sommano</b> e nasce il doppio prodotto.<br>Segni opposti → i prodotti misti <b>si annullano</b> e restano solo i due quadrati.</div>
+    </article>
+
+    <div class="row noprint">
+      <button class="btn" data-go="esercitati" data-guided>Ora prova un esercizio guidato →</button>
+      <button class="ghost" data-go="calcola">Usa il calcolatore</button>
       <button class="ghost" onclick="window.print()">Stampa la scheda</button>
     </div>
   </section>
@@ -927,6 +956,10 @@ function newSc(){
     };
   };
 }
+
+/* confronto finale e collegamento all'esercizio guidato */
+$('cmpBtn').onclick=()=>{const open=$('cmpBtn').getAttribute('aria-expanded')!=='true';document.querySelectorAll('.cmpr').forEach(x=>x.classList.toggle('later',!open));$('cmpBtn').setAttribute('aria-expanded',open);$('cmpBtn').textContent=open?'Nascondi il confronto':'Mostra il confronto'};
+document.querySelectorAll('[data-guided]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const g=$('kind1').querySelector('[data-v=guidato]');if(g.getAttribute('aria-pressed')!=='true')g.click()}));
 
 setupTabs(['capisci','calcola','esercitati','scomponi']);
 
