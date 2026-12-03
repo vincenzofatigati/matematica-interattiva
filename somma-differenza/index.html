@@ -76,6 +76,12 @@ input.mf.bad{border-color:var(--R);background:var(--Rb)}
 .chips button,.seg button{min-height:44px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:inherit;font-size:16px;padding:0 14px;cursor:pointer}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button[aria-pressed=true]{border-color:var(--A);background:var(--Ab);color:var(--A);font-weight:700}
+.ctlbar{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;align-items:center}
+.ctlbar label{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--soft)}
+.ctlbar select{font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;min-height:42px;padding:0 8px}
+details.more{width:100%}
+#exCard,#scCard{scroll-margin-top:76px}
+details.more summary{cursor:pointer;color:var(--A);font-weight:700;min-height:40px;display:flex;align-items:center}
 .ctl{display:grid;gap:10px;margin-bottom:6px}
 .ctl .lab{font-size:14px;color:var(--soft);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .kp{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px;max-width:420px}
@@ -335,14 +341,9 @@ footer a{color:inherit}
 
   <!-- ===================== ESERCITATI ===================== -->
   <section role="tabpanel" id="panel-esercitati" aria-labelledby="tab-esercitati" tabindex="0" hidden>
-    <div class="score" id="score1"><span>Giuste <b class="sc-ok">0 su 0</b></span><span>Di fila <b class="sc-st">0</b></span><span>Record <b class="sc-best">0</b></span><span class="bar"><i></i></span><button class="ghost sc-reset">Azzera</button></div>
-    <article class="card">
-      <div class="ctl">
-        <div><div class="lab">Livello</div><div class="seg" id="lvl1"><button data-v="1" aria-pressed="true">Base</button><button data-v="2" aria-pressed="false">Medio</button><button data-v="3" aria-pressed="false">Avanzato</button></div></div>
-        <div><div class="lab">Tipo di esercizio</div><div class="seg" id="kind1"><button data-v="guidato" aria-pressed="true">Guidato</button><button data-v="libero" aria-pressed="false">Libero</button><button data-v="completa" aria-pressed="false">Completa</button><button data-v="errore" aria-pressed="false">Trova l’errore</button><button data-v="riconosci" aria-pressed="false">Riconosci</button></div></div>
-      </div>
-    </article>
+    <div class="ctlbar noprint"><label>Livello <select id="lvl1"><option value="1">Base</option><option value="2">Medio</option><option value="3">Avanzato</option></select></label><label>Esercizio <select id="kind1"><option value="guidato">Guidato</option><option value="libero">Libero</option><option value="completa">Completa</option><option value="errore">Trova l’errore</option><option value="riconosci">Riconosci</option></select></label></div>
     <article class="card" id="exCard"><div id="exBody"></div></article>
+    <div class="score" id="score1"><span>Giuste <b class="sc-ok">0 su 0</b></span><span>Di fila <b class="sc-st">0</b></span><span>Record <b class="sc-best">0</b></span><span class="bar"><i></i></span><button class="ghost sc-reset">Azzera</button></div>
   </section>
 
   <!-- ===================== SCOMPONI ===================== -->
@@ -355,14 +356,9 @@ footer a{color:inherit}
       <p>Il termine positivo diventa <span class="kA">a</span>, quello negativo diventa <span class="kB">b</span>: 9 − x² = (3 + x)(3 − x).</p>
       <div class="tipbox">Una <b>somma</b> di quadrati, come x² + 9, non si scompone in questo modo.</div>
     </article>
-    <div class="score" id="score2"><span>Giuste <b class="sc-ok">0 su 0</b></span><span>Di fila <b class="sc-st">0</b></span><span>Record <b class="sc-best">0</b></span><span class="bar"><i></i></span><button class="ghost sc-reset">Azzera</button></div>
-    <article class="card">
-      <div class="ctl">
-        <div><div class="lab">Livello</div><div class="seg" id="lvl2"><button data-v="1" aria-pressed="true">Base</button><button data-v="2" aria-pressed="false">Medio</button><button data-v="3" aria-pressed="false">Avanzato</button></div></div>
-        <div><div class="lab">Modo</div><div class="seg" id="kind2"><button data-v="guidato" aria-pressed="true">Guidato</button><button data-v="libero" aria-pressed="false">Libero</button></div></div>
-      </div>
-    </article>
+    <div class="ctlbar noprint"><label>Livello <select id="lvl2"><option value="1">Base</option><option value="2">Medio</option><option value="3">Avanzato</option></select></label><label>Modo <select id="kind2"><option value="guidato">Guidato</option><option value="libero">Libero</option></select></label></div>
     <article class="card" id="scCard"><div id="scBody"></div></article>
+    <div class="score" id="score2"><span>Giuste <b class="sc-ok">0 su 0</b></span><span>Di fila <b class="sc-st">0</b></span><span>Record <b class="sc-best">0</b></span><span class="bar"><i></i></span><button class="ghost sc-reset">Azzera</button></div>
   </section>
 
   <footer>Materiali didattici a cura di Vincenzo Fatigati · <a href="https://github.com/vincenzofatigati/matematica-interattiva">codice su GitHub</a> · Il punteggio resta solo su questo dispositivo.</footer>
@@ -427,8 +423,8 @@ function parseExpr(raw){
     const t=next();
     if(t===undefined)fail('Manca qualcosa alla fine.');
     if(/^\d/.test(t)){
-      if(t.includes('.')){const k=t.split('.')[1].length;return{t:'num',p:[M(fr(Math.round(parseFloat(t)*10**k),10**k))]}}
-      return{t:'num',p:[M(+t)]};
+      if(t.includes('.')){const k=t.split('.')[1].length;return{t:'num',raw:t,p:[M(fr(Math.round(parseFloat(t)*10**k),10**k))]}}
+      return{t:'num',raw:t,p:[M(+t)]};
     }
     if(/^[a-zA-Z]$/.test(t))return{t:'var',p:[M(1,{[t]:1})]};
     if(t==='('){const e=expr();if(next()!==')')fail('Manca una parentesi chiusa.');return{t:'par',p:e.p,inner:e}}
@@ -446,7 +442,7 @@ function parseExpr(raw){
       const t=peek();
       if(t==='*'){next();fs.push(power());continue}
       if(t==='/'){next();const d=power();if(d.p.length!==1||Object.keys(d.p[0].v).length)fail('Puoi dividere solo per un numero.');if(d.p[0].c.n===0)fail('Non si divide per zero.');
-        fs.push({t:'num',p:[M(fdiv(fr(1),d.p[0].c))],div:true});continue}
+        fs.push({t:'num',p:[M(fdiv(fr(1),d.p[0].c))],div:true,den:d});continue}
       if(t!==undefined&&(/^[a-zA-Z0-9(]/.test(t))){fs.push(power());continue}
       break;
     }
@@ -481,6 +477,30 @@ function factorCount(ast){
   return k;
 }
 const hasParen=raw=>/[()]/.test(raw);
+/* riscrive l'espressione così come è stata scritta (parentesi, ordine, fattori), solo più leggibile */
+function astHTML(n){
+  if(!n)return'';
+  switch(n.t){
+    case'num':return n.raw?n.raw.replace('.',','):coefTxt(n.p[0].c);
+    case'var':return'<i>'+Object.keys(n.p[0].v)[0]+'</i>';
+    case'par':return'('+astHTML(n.inner)+')';
+    case'pow':return astHTML(n.base)+'<sup>'+n.e+'</sup>';
+    case'mul':{
+      let out=[],fs=n.fs;
+      for(let i=0;i<fs.length;i++){
+        const f=fs[i];
+        if(f.div)continue;
+        let h=astHTML(f);
+        if(fs[i+1]&&fs[i+1].div)h=fracHTML(h,astHTML(fs[i+1].den));
+        const prevNum=out.length&&(fs[i-1]&&(fs[i-1].t==='num'||fs[i-1].div));
+        out.push((prevNum&&(f.t==='num'||(f.t==='pow'&&f.base.t==='num'))?' · ':'')+h);
+      }
+      return out.join('');
+    }
+    case'add':return n.terms.map((x,i)=>(i===0?(x.sign<0?'−':''):(x.sign<0?' − ':' + '))+astHTML(x.n)).join('');
+  }
+  return'';
+}
 
 /* --- scrittura in testo semplice (per SVG, aria-label) --- */
 const varTxt=v=>Object.keys(v).sort().map(k=>k+(v[k]>1?String(v[k]).split('').map(c=>SUP[c]).join(''):'')).join('');
@@ -553,6 +573,8 @@ function setupTabs(names){
   show(location.hash.slice(1));
 }
 
+/* --- menu a tendina compatti --- */
+function selCtl(id,on){const s=$(id);s.addEventListener('change',()=>on(s.value));return s}
 /* --- gruppi di pulsanti a scelta singola --- */
 function seg(id,onChange){
   const box=$(id);
@@ -683,17 +705,18 @@ q('chips').onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i==null)
 ['inA','inB'].forEach(id=>q(id).addEventListener('input',update));
 function readTerm(id,name){
   const r=parseExpr($(id).value);
-  if(r.err)return{err:'Il termine '+name+': '+(r.err==='vuoto'?'scrivi qualcosa.':r.err)};
+  if(r.err==='vuoto')return{err:'Completa il termine '+name+'.'};
+  if(r.err)return{err:'Il termine '+name+' non è ancora completo: '+r.err};
   if(r.p.length!==1)return{err:'Il termine '+name+' deve essere un solo monomio.'};
   if(r.p[0].c.n===0)return{err:'Il termine '+name+' vale zero.'};
   return{m:r.p[0]};
 }
 function update(){
   const RA=readTerm(P+'inA','a'),RB=readTerm(P+'inB','b'),bad=RA.err||RB.err;
-  q('outAlg').style.opacity=bad?.35:1;
+  q('outAlg').hidden=!!bad;
   if(bad){q('prev').innerHTML='<span class="err">'+esc(bad)+'</span>';return}
   const A=RA.m,B=RB.m;
-  if(mkey(A)===mkey(B)){q('prev').innerHTML='<span class="err">I due termini sono simili: scegline due diversi.</span>';q('outAlg').style.opacity=.35;return}
+  if(mkey(A)===mkey(B)){q('prev').innerHTML='<span class="err">I due termini sono simili: scegline due diversi.</span>';q('outAlg').hidden=true;return}
   const ps=ord===0?[[A,B],[A,mneg(B)]]:ord===1?[[A,mneg(B)],[A,B]]:[[B,A],[A,mneg(B)]];
   const head=parenHTML(...ps[0])+parenHTML(...ps[1]);
   q('prev').innerHTML='Ho letto: <b>'+head+'</b>';
@@ -760,9 +783,10 @@ function gen(level){const{A,B}=genAB(level);return mkPair(A,B,level>1)}
 
 /* ---------- ESERCITATI ---------- */
 const sc1=Score('mi-sd-ese',$('score1'));
+let forced=null;const FIRST=null;
 let lvl1=1,kind1='guidato',cur=null;
-seg('lvl1',v=>{lvl1=+v;newEx()});
-seg('kind1',v=>{kind1=v;newEx()});
+selCtl('lvl1',v=>{lvl1=+v;newEx()});
+selCtl('kind1',v=>{kind1=v;newEx()});
 function finish(fbEl,good,html){if(!cur.scored){cur.scored=true;sc1.add(good)}fbEl.innerHTML=html}
 const nextBtn='<div class="next-row"><button class="btn" data-next>Nuovo esercizio →</button></div>';
 $('exBody').addEventListener('click',e=>{if(e.target.closest('[data-next]'))newEx()});
@@ -793,10 +817,9 @@ function newEx(){
   if(kind1==='libero'){
     Bx.innerHTML=`<h2>Sviluppa</h2><div class="q">${prodHTML(P)}</div>
       <label class="lab" for="ans">La tua risposta</label><input class="mf" id="ans" placeholder="es. x^2 - 9" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <div class="preview" id="ansPrev"></div>${keypad()}
-      <div class="row"><button class="btn" id="chk">Controlla</button><button class="ghost" id="hint">Un aiuto</button><button class="ghost" id="show">Mostra la soluzione</button></div>
-      <div class="fb" id="fb" aria-live="polite"></div>`;
-    $('ans').addEventListener('input',()=>{const r=parseExpr($('ans').value);$('ansPrev').innerHTML=!$('ans').value||r.err?'':'Ho letto: <b>'+polyHTML(r.p)+'</b>'});
+      <div class="preview" id="ansPrev"></div><div class="row"><button class="btn" id="chk">Controlla</button><button class="ghost" id="hint">Un aiuto</button><button class="ghost" id="show">Mostra la soluzione</button></div>
+      <div class="fb" id="fb" aria-live="polite"></div>${keypad()}`;
+    $('ans').addEventListener('input',()=>{const r=parseExpr($('ans').value);$('ansPrev').innerHTML=!$('ans').value||r.err?'':'Ho letto: <b>'+astHTML(r.ast)+'</b>'});
     $('ans').addEventListener('keydown',e=>{if(e.key==='Enter')$('chk').click()});
     let hints=0;
     $('hint').onclick=()=>{hints++;const h=[`Il termine che ha lo stesso segno nelle due parentesi è <span class="kA">${monoHTML(A)}</span>.`,`Il termine che cambia segno è <span class="kB">${absHTML(B)}</span>.`,`Calcola ${parHTML(A)}² − ${parHTML(mabs(B))}².`];$('fb').innerHTML='<div class="det">'+h.slice(0,hints).join('<br>')+'</div>';if(hints>=3)$('hint').disabled=true};
@@ -808,7 +831,7 @@ function newEx(){
       finish($('fb'),false,'<span class="ko">Non ancora.</span><div class="det">'+diagnose(r.p,A,B)+'</div>');
     };
     $('show').onclick=()=>finish($('fb'),false,solHTML(P)+nextBtn);
-    setTimeout(()=>$('ans').focus({preventScroll:true}),0);
+    setTimeout(()=>$('ans')?.focus({preventScroll:true}),0);
   }
   else if(kind1==='guidato'){
     Bx.innerHTML=`<h2>Un passo alla volta</h2><div class="q">${prodHTML(P)}</div>
@@ -816,9 +839,8 @@ function newEx(){
         <span class="dot dA">a</span><div><div class="lbl">Il termine che ha lo <b>stesso segno</b> nelle due parentesi</div><input class="mf sm" id="g1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="termine che resta uguale"></div><div class="mark" id="m1"></div>
         <span class="dot dB">b</span><div><div class="lbl">Il termine che <b>cambia segno</b> (scrivilo senza segno)</div><input class="mf sm" id="g2" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="termine che cambia segno"></div><div class="mark" id="m2"></div>
         <span class="dot dK">=</span><div><div class="lbl">Risultato: <span class="kA">a²</span> − <span class="kB">b²</span> =</div><input class="mf" id="g3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="risultato"></div><div class="mark" id="m3"></div>
-      </div>${keypad()}
-      <div class="row"><button class="btn" id="chk">Controlla</button><button class="ghost" id="show">Mostra la soluzione</button></div>
-      <div class="fb" id="fb" aria-live="polite"></div>`;
+      </div><div class="row"><button class="btn" id="chk">Controlla</button><button class="ghost" id="show">Mostra la soluzione</button></div>
+      <div class="fb" id="fb" aria-live="polite"></div>${keypad()}`;
     const ids=['g1','g2','g3'];ids.forEach((id,i)=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){if(i<2&&!$(ids[i+1]).value)$(ids[i+1]).focus();else $('chk').click()}}));
     $('chk').onclick=()=>{
       const rs=ids.map(id=>parseExpr($(id).value));
@@ -835,7 +857,7 @@ function newEx(){
       else finish($('fb'),false,'<span class="ko">Correggi le caselle rosse e premi di nuovo Controlla.</span>');
     };
     $('show').onclick=()=>finish($('fb'),false,solHTML(P)+nextBtn);
-    setTimeout(()=>$('g1').focus({preventScroll:true}),0);
+    setTimeout(()=>$('g1')?.focus({preventScroll:true}),0);
   }
   else if(kind1==='completa'){
     const inp=(id,w='xs')=>`<input class="mf ${w}" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="casella da completare">`;
@@ -843,9 +865,8 @@ function newEx(){
     if(t===1){q=`(${monoHTML(A)} + ${inp('k1')})(${monoHTML(A)} − ${inp('k2')}) = ${polyHTML(sol)}`;check=()=>{const r=['k1','k2'].map(id=>parseExpr($(id).value));return[isPoly1(r[0],B),isPoly1(r[1],B)]}}
     else if(t===2){q=`(${inp('k1')} + ${absHTML(B)})(${inp('k2')} − ${absHTML(B)}) = ${polyHTML(sol)}`;check=()=>{const r=['k1','k2'].map(id=>parseExpr($(id).value));const same=!r[0].err&&!r[1].err&&peq(r[0].p,r[1].p);const g=x=>!x.err&&(peq(x.p,[A])||peq(x.p,[mneg(A)]));return[g(r[0])&&same,g(r[1])&&same]}}
     else{q=`(${monoHTML(A)} + ${absHTML(B)})(${monoHTML(A)} − ${absHTML(B)}) = ${inp('k1','sm')} − ${inp('k2','sm')}`;check=()=>{const r=['k1','k2'].map(id=>parseExpr($(id).value));return[isPoly1(r[0],a2),isPoly1(r[1],b2)]}}
-    Bx.innerHTML=`<h2>Completa le caselle</h2><div class="fz" style="justify-content:center;margin:14px 0">${q}</div>${keypad()}
-      <div class="row"><button class="btn" id="chk">Controlla</button><button class="ghost" id="show">Mostra la soluzione</button></div>
-      <div class="fb" id="fb" aria-live="polite"></div>`;
+    Bx.innerHTML=`<h2>Completa le caselle</h2><div class="fz" style="justify-content:center;margin:14px 0">${q}</div><div class="row"><button class="btn" id="chk">Controlla</button><button class="ghost" id="show">Mostra la soluzione</button></div>
+      <div class="fb" id="fb" aria-live="polite"></div>${keypad()}`;
     $('chk').onclick=()=>{
       const ok=check();['k1','k2'].forEach((id,i)=>{$(id).classList.toggle('good',ok[i]);$(id).classList.toggle('bad',!ok[i])});
       if(ok.every(Boolean))return finish($('fb'),true,'<span class="ok">Giusto! ✓</span>'+nextBtn);
@@ -909,8 +930,8 @@ document.addEventListener('tabshow',e=>{if(e.detail==='esercitati'&&!cur)newEx()
 /* ---------- SCOMPONI ---------- */
 const sc2=Score('mi-sd-sco',$('score2'));
 let lvl2=1,kind2='guidato',scur=null;
-seg('lvl2',v=>{lvl2=+v;newSc()});
-seg('kind2',v=>{kind2=v;newSc()});
+selCtl('lvl2',v=>{lvl2=+v;newSc()});
+selCtl('kind2',v=>{kind2=v;newSc()});
 function genBin(level){
   let{A,B}=genAB(level);
   if(A.c.n<0)A=mneg(A);
@@ -942,11 +963,10 @@ function newSc(){
   if(kind2==='libero'){
     Bx.innerHTML=`<h2>Scomponi, se si può</h2><div class="q">${polyHTML(T.poly)}</div>
       <label class="lab" for="sans">Scrivi il prodotto</label><input class="mf" id="sans" placeholder="es. (x + 3)(x - 3)" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <div class="preview" id="sPrev"></div>${keypad()}
-      <div class="row"><button class="btn" id="schk">Controlla</button><button class="ghost" id="sno">Non è una differenza di quadrati</button><button class="ghost" id="sshow">Mostra la soluzione</button></div>
-      <div class="fb" id="sfb" aria-live="polite"></div>`;
+      <div class="preview" id="sPrev"></div><div class="row"><button class="btn" id="schk">Controlla</button><button class="ghost" id="sno">Non è una differenza di quadrati</button><button class="ghost" id="sshow">Mostra la soluzione</button></div>
+      <div class="fb" id="sfb" aria-live="polite"></div>${keypad()}`;
     $('sans').addEventListener('keydown',e=>{if(e.key==='Enter')$('schk').click()});
-    $('sans').addEventListener('input',()=>{const r=parseExpr($('sans').value);$('sPrev').innerHTML=!$('sans').value||r.err?'':'Sviluppato fa: <b>'+polyHTML(r.p)+'</b>'});
+    $('sans').addEventListener('input',()=>{const r=parseExpr($('sans').value);$('sPrev').innerHTML=!$('sans').value||r.err?'':'Ho letto: <b>'+astHTML(r.ast)+'</b>'});
     $('schk').onclick=()=>{
       if(!T.isD)return scFinish(false,'<span class="ko">Attenzione: questo non è una differenza di quadrati.</span><div class="det">'+T.why+'</div>'+nextBtn);
       const c=checkFactor($('sans').value,T);
@@ -973,7 +993,7 @@ function newSc(){
     gs.insertAdjacentHTML('beforeend',`<div class="mini" style="margin-top:10px"><p><b>2. Di cosa sono quadrati?</b></p>
       <div class="gl"><span class="dot dA">a</span><div><div class="lbl">Il termine positivo, ${monoHTML(msq(T.A))}, è il quadrato di</div><input class="mf xs" id="ra" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="base del termine positivo"></div><div class="mark" id="mra"></div>
       <span class="dot dB">b</span><div><div class="lbl">Il termine negativo, ${monoHTML(mneg(msq(T.B)))}: senza il meno, è il quadrato di</div><input class="mf xs" id="rb" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="base del termine negativo"></div><div class="mark" id="mrb"></div></div>
-      ${keypad()}<div class="row"><button class="btn" id="c2">Controlla</button></div></div>`);
+      <div class="row"><button class="btn" id="c2">Controlla</button></div>${keypad()}</div>`);
     $('c2').onclick=()=>{
       const ra=parseMono($('ra').value),rb=parseMono($('rb').value);
       const oka=ra&&peq([msq(ra)],[msq(T.A)]),okb=rb&&peq([msq(rb)],[msq(T.B)]);
@@ -982,8 +1002,7 @@ function newSc(){
       if(!(oka&&okb)){wrong=true;return}
       $('c2').disabled=$('ra').disabled=$('rb').disabled=true;
       gs.insertAdjacentHTML('beforeend',`<div class="mini" style="margin-top:10px"><p><b>3. Scrivi (a + b)(a − b)</b> con a = ${monoHTML(mabs(ra))} e b = ${monoHTML(mabs(rb))}.</p>
-        <input class="mf" id="rf" placeholder="es. (x + 3)(x - 3)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="scomposizione">${keypad()}
-        <div class="row"><button class="btn" id="c3">Controlla</button><button class="ghost" id="s3">Mostra la soluzione</button></div></div>`);
+        <input class="mf" id="rf" placeholder="es. (x + 3)(x - 3)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="scomposizione"><div class="row"><button class="btn" id="c3">Controlla</button><button class="ghost" id="s3">Mostra la soluzione</button></div>${keypad()}</div>`);
       $('rf').addEventListener('keydown',e=>{if(e.key==='Enter')$('c3').click()});
       $('c3').onclick=()=>{
         const c=checkFactor($('rf').value,T);
@@ -991,14 +1010,14 @@ function newSc(){
         wrong=true;$('rf').classList.add('bad');$('sfb').innerHTML='<span class="ko">'+c.msg+'</span>';
       };
       $('s3').onclick=()=>scFinish(false,'<div class="det">'+polyHTML(T.poly)+' = '+T.ans+'</div>'+nextBtn);
-      setTimeout(()=>$('rf').focus({preventScroll:true}),0);
+      setTimeout(()=>$('rf')?.focus({preventScroll:true}),0);
     };
   };
 }
 
 /* confronto finale e collegamento all'esercizio guidato */
 $('cmpBtn').onclick=()=>{const open=$('cmpBtn').getAttribute('aria-expanded')!=='true';document.querySelectorAll('.cmpr').forEach(x=>x.classList.toggle('later',!open));$('cmpBtn').setAttribute('aria-expanded',open);$('cmpBtn').textContent=open?'Nascondi il confronto':'Mostra il confronto'};
-document.querySelectorAll('[data-guided]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const g=$('kind1').querySelector('[data-v=guidato]');if(g.getAttribute('aria-pressed')!=='true')g.click()}));
+document.querySelectorAll('[data-guided]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$('lvl1').value='1';$('kind1').value='guidato';lvl1=1;kind1='guidato';forced=FIRST;newEx();setTimeout(()=>$('exCard').scrollIntoView({behavior:'auto',block:'start'}),60)}));
 
 /* disegno fisso della scheda In breve */
 (function(){
