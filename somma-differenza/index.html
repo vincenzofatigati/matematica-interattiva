@@ -158,19 +158,52 @@ footer a{color:inherit}
 <div class="wrap">
   <nav class="crumbs noprint" aria-label="Navigazione"><a href="../">← Tutte le pagine</a><a class="sib" href="../quadrato-binomio/">Prodotti notevoli: quadrato di binomio →</a></nav>
   <h1>Somma per differenza</h1>
-  <p class="sub">(<span class="kA">a</span> + <span class="kB">b</span>)(<span class="kA">a</span> − <span class="kB">b</span>) — prima capisci da dove viene la regola, poi calcola, esercitati e impara a usarla al contrario.</p>
+  <p class="sub">(<span class="kA">a</span> + <span class="kB">b</span>)(<span class="kA">a</span> − <span class="kB">b</span>) — la regola in breve, poi le schede per capire il perché, calcolare, esercitarti e scomporre.</p>
 
-  <p class="start noprint">Prima volta? Inizia da <b>Capisci</b>, poi prova un <a href="#esercitati" data-go="esercitati" data-guided>esercizio guidato</a>.</p>
+  <p class="start noprint">Prima volta? Parti da <b>In breve</b>. Le altre schede servono per approfondire: <b>Capisci</b> spiega il perché, poi c’è l’<a href="#esercitati" data-go="esercitati" data-guided>esercizio guidato</a>.</p>
 
-  <div class="tabs noprint" id="tabs" role="tablist" aria-label="Sezioni">
-    <button role="tab" id="tab-capisci" aria-controls="panel-capisci">1 Capisci<small>la regola</small></button>
-    <button role="tab" id="tab-calcola" aria-controls="panel-calcola">2 Calcola<small>passo passo</small></button>
-    <button role="tab" id="tab-esercitati" aria-controls="panel-esercitati">3 Esercitati<small>con correzione</small></button>
-    <button role="tab" id="tab-scomponi" aria-controls="panel-scomponi">4 Scomponi<small>al contrario</small></button>
+  <div class="tabs tabs5 noprint" id="tabs" role="tablist" aria-label="Sezioni">
+    <button role="tab" id="tab-breve" aria-controls="panel-breve">In breve<small>per iniziare</small></button>
+    <button role="tab" id="tab-capisci" aria-controls="panel-capisci">Capisci<small>il perché</small></button>
+    <button role="tab" id="tab-calcola" aria-controls="panel-calcola">Calcola<small>passo passo</small></button>
+    <button role="tab" id="tab-esercitati" aria-controls="panel-esercitati"><span class="tl">Esercitati</span><span class="ts">Esercizi</span><small>con correzione</small></button>
+    <button role="tab" id="tab-scomponi" aria-controls="panel-scomponi">Scomponi<small>al contrario</small></button>
   </div>
 
+  <!-- ===================== IN BREVE ===================== -->
+  <section role="tabpanel" id="panel-breve" aria-labelledby="tab-breve" tabindex="0">
+    <article class="card">
+      <h2>La regola</h2>
+      <div class="rule">(<span class="kA">a</span> + <span class="kB">b</span>)(<span class="kA">a</span> − <span class="kB">b</span>) = <span class="kA">a²</span> − <span class="kB">b²</span></div>
+      <p class="say">quadrato del termine che resta uguale, meno quadrato del termine che cambia segno</p>
+    </article>
+    <article class="card">
+      <h2>Prova con due termini</h2>
+      <div class="two">
+        <div><label class="lab" for="b-inA"><span class="kA">a</span>: il termine che resta uguale</label><input class="mf" id="b-inA" value="x" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div><label class="lab" for="b-inB"><span class="kB">b</span>: il termine che cambia segno</label><input class="mf" id="b-inB" value="3" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      </div>
+      <div class="preview" id="b-prev" aria-live="polite"></div>
+      <div class="chips" id="b-chips"></div>
+    </article>
+    <article class="card" id="b-outAlg">
+      <h2>I passaggi</h2>
+      <div class="steps" id="b-steps"></div>
+      <div class="result" id="b-res" aria-live="polite"></div>
+    </article>
+    <article class="card">
+      <h2>Il disegno</h2>
+      <div id="b-geo"></div>
+      <p class="note">Togli dal quadrato di lato <span class="kA">a</span> il quadratino di lato <span class="kB">b</span>, poi sposta la striscia arancione a destra: ottieni un rettangolo con la stessa area. Nella scheda Capisci la vedi muoversi.</p>
+    </article>
+    <div class="row noprint">
+      <button class="btn" data-go="esercitati" data-guided>Prova un esercizio guidato →</button>
+      <button class="ghost" data-go="capisci">Voglio capire il perché</button>
+    </div>
+  </section>
+
   <!-- ===================== CAPISCI ===================== -->
-  <section role="tabpanel" id="panel-capisci" aria-labelledby="tab-capisci" tabindex="0">
+  <section role="tabpanel" id="panel-capisci" aria-labelledby="tab-capisci" tabindex="0" hidden>
     <article class="card">
       <h2><span class="num">1</span>Una domanda</h2>
       <p>Sai calcolare <b>49 · 51</b> a mente, in pochi secondi?</p>
@@ -639,13 +672,15 @@ $('move').onclick=()=>setMoved(!moved);
 ['sa','sb'].forEach(id=>$(id).addEventListener('input',drawAreas));
 drawAreas();
 
-/* ---------- CALCOLA ---------- */
+/* ---------- CALCOLA e IN BREVE: stesso calcolatore, due copie ---------- */
+function makeCalc(P){
+const q=id=>$(P+id)||document.createElement('div');
 let ord=0;
-seg('ord',v=>{ord=+v;update()});
+if($(P+'ord'))seg(P+'ord',v=>{ord=+v;update()});
 const EX=[['x','3'],['2a','5'],['3x','2y'],['x^2','1'],['1/2a','4'],['5','x'],['-x','2']];
-$('chips').innerHTML=EX.map((e,i)=>{const A=parseMono(e[0]),B=parseMono(e[1]);return'<button data-i="'+i+'">'+parenTxt(A,B)+parenTxt(A,mneg(B))+'</button>'}).join('');
-$('chips').onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i==null)return;$('inA').value=EX[i][0];$('inB').value=EX[i][1];update()};
-['inA','inB'].forEach(id=>$(id).addEventListener('input',update));
+q('chips').innerHTML=EX.map((e,i)=>{const A=parseMono(e[0]),B=parseMono(e[1]);return'<button data-i="'+i+'">'+parenTxt(A,B)+parenTxt(A,mneg(B))+'</button>'}).join('');
+q('chips').onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i==null)return;q('inA').value=EX[i][0];q('inB').value=EX[i][1];update()};
+['inA','inB'].forEach(id=>q(id).addEventListener('input',update));
 function readTerm(id,name){
   const r=parseExpr($(id).value);
   if(r.err)return{err:'Il termine '+name+': '+(r.err==='vuoto'?'scrivi qualcosa.':r.err)};
@@ -654,14 +689,14 @@ function readTerm(id,name){
   return{m:r.p[0]};
 }
 function update(){
-  const RA=readTerm('inA','a'),RB=readTerm('inB','b'),bad=RA.err||RB.err;
-  $('outAlg').style.opacity=bad?.35:1;
-  if(bad){$('prev').innerHTML='<span class="err">'+esc(bad)+'</span>';return}
+  const RA=readTerm(P+'inA','a'),RB=readTerm(P+'inB','b'),bad=RA.err||RB.err;
+  q('outAlg').style.opacity=bad?.35:1;
+  if(bad){q('prev').innerHTML='<span class="err">'+esc(bad)+'</span>';return}
   const A=RA.m,B=RB.m;
-  if(mkey(A)===mkey(B)){$('prev').innerHTML='<span class="err">I due termini sono simili: scegline due diversi.</span>';$('outAlg').style.opacity=.35;return}
+  if(mkey(A)===mkey(B)){q('prev').innerHTML='<span class="err">I due termini sono simili: scegline due diversi.</span>';q('outAlg').style.opacity=.35;return}
   const ps=ord===0?[[A,B],[A,mneg(B)]]:ord===1?[[A,mneg(B)],[A,B]]:[[B,A],[A,mneg(B)]];
   const head=parenHTML(...ps[0])+parenHTML(...ps[1]);
-  $('prev').innerHTML='Ho letto: <b>'+head+'</b>';
+  q('prev').innerHTML='Ho letto: <b>'+head+'</b>';
   // tabella dei prodotti
   const r1=ps[0],c2=ps[1];
   const cls=m=>{const k=mkey(m);if(k===mkey(msq(A))&&feq(m.c,msq(A).c))return'cA';if(k===mkey(msq(B))&&feq(m.c,mneg(msq(B)).c))return'cB';return'cX gone'};
@@ -670,22 +705,24 @@ function update(){
   r1.forEach((m,i)=>{tb+='<tr><th scope="row">'+th(m,i)+'</th>'+c2.map(n=>{const p=mmul(m,n);return'<td class="'+cls(p)+'">'+monoHTML(p)+'</td>'}).join('')+'</tr>'});
   tb+='</tbody></table>';
   const mixed=mmul(A,B);
-  $('steps').innerHTML=
+  q('steps').innerHTML=
    `<div class="step"><span class="dot dK">1</span><div><div class="lbl">Moltiplica ogni termine per ogni termine</div>${tb}</div></div>
     <div class="step"><span class="dot dX">2</span><div><div class="lbl">I prodotti misti sono opposti e si annullano</div><div class="math"><span class="kX">${monoHTML(mneg(mixed))} + ${absHTML(mixed)} = 0</span></div></div></div>
     <div class="step"><span class="dot dA">3</span><div><div class="lbl">Quadrato del termine che resta uguale</div><div class="math">${parHTML(A)}² = <span class="kA">${monoHTML(msq(A))}</span></div></div></div>
     <div class="step"><span class="dot dB">4</span><div><div class="lbl">Meno il quadrato del termine che cambia segno</div><div class="math">${parHTML(B)}² = ${monoHTML(msq(B))} → si sottrae: <span class="kB">${monoHTML(mneg(msq(B)))}</span></div></div></div>`;
   const sol=combine([msq(A),mneg(msq(B))]);
-  $('res').innerHTML=head+' = '+polyHTML(sol);
-  $('resNote').textContent='Al contrario, '+polyTxt(sol)+' si scompone in '+parenTxt(A,B)+parenTxt(A,mneg(B))+'. Lo vedi nella scheda Scomponi.';
+  q('res').innerHTML=head+' = '+polyHTML(sol);
+  q('resNote').textContent='Al contrario, '+polyTxt(sol)+' si scompone in '+parenTxt(A,B)+parenTxt(A,mneg(B))+'. Lo vedi nella scheda Scomponi.';
   const vals=pickVals([A,B]);
   const ev=p=>pval(p,vals);
   const L=fmul(ev(ps[0]),ev(ps[1])),Rv=ev(sol);
-  $('check').innerHTML=Object.keys(vals).length?
+  q('check').innerHTML=Object.keys(vals).length?
    `<p>Sostituisco ${valsTxt(vals)}.</p><p class="math">Prima: ${head} → ${fTxt(ev(ps[0]))} · ${fTxt(ev(ps[1]))} = <b>${fTxt(L)}</b><br>Dopo: ${polyHTML(sol)} → <b>${fTxt(Rv)}</b> <span class="${feq(L,Rv)?'kB':'kR'}">${feq(L,Rv)?'✓ uguali':'✗'}</span></p>`
    :'<p>Ci sono solo numeri: il risultato è già un numero.</p>';
 }
 update();
+}
+makeCalc('');makeCalc('b-');
 function quick(){
   const p=Math.round(+$('qp').value),q=Math.round(+$('qq').value);
   if(!(p>0&&q>0&&p<10000&&q<10000)){$('qOut').innerHTML='<span class="err">Scrivi due numeri interi positivi.</span>';return}
@@ -963,7 +1000,27 @@ function newSc(){
 $('cmpBtn').onclick=()=>{const open=$('cmpBtn').getAttribute('aria-expanded')!=='true';document.querySelectorAll('.cmpr').forEach(x=>x.classList.toggle('later',!open));$('cmpBtn').setAttribute('aria-expanded',open);$('cmpBtn').textContent=open?'Nascondi il confronto':'Mostra il confronto'};
 document.querySelectorAll('[data-guided]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const g=$('kind1').querySelector('[data-v=guidato]');if(g.getAttribute('aria-pressed')!=='true')g.click()}));
 
-setupTabs(['capisci','calcola','esercitati','scomponi']);
+/* disegno fisso della scheda In breve */
+(function(){
+  const A=150,Bq=60,D=A-Bq,o=34;
+  const R=(x,y,w,h,f,s,d)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:${f?'var('+f+')':'none'};stroke:var(${s});stroke-width:2.5${d?';stroke-dasharray:7 5':''}"/>`;
+  const T=(x,y,t,c,s=24)=>`<text x="${x}" y="${y}" style="fill:var(${c});font:700 ${s}px Atkinson Hyperlegible,system-ui,sans-serif" text-anchor="middle" dominant-baseline="central">${t}</text>`;
+  let g='';
+  // prima: quadrato a senza l'angolino b
+  g+=R(o,o,A,D,'--Ab','--A')+R(o,o+D,D,Bq,'--Xb','--X')+R(o+D,o+D,Bq,Bq,'','--R',1);
+  g+=T(o+A/2,o-16,'a','--A')+T(o-16,o+A/2,'a','--A')+T(o+D+Bq/2,o+D+Bq/2,'b²','--R',22)+T(o+D+Bq/2,o+A+18,'b','--B');
+  g+=T(o+A/2,o+A+50,'a² − b²','--ink',26);
+  // freccia
+  g+=T(o+A+38,o+A/2,'→','--soft',30);
+  // dopo: rettangolo (a + b) × (a − b)
+  const x2=o+A+70;
+  g+=R(x2,o,A,D,'--Ab','--A')+R(x2+A,o,Bq,D,'--Xb','--X');
+  g+=T(x2+(A+Bq)/2,o-16,'a + b','--P')+T(x2+A+Bq+38,o+D/2,'a − b','--P',22);
+  g+=T(x2+(A+Bq)/2,o+D+50,'(a + b)(a − b)','--ink',26);
+  $('b-geo').innerHTML=`<svg viewBox="0 0 ${x2+A+Bq+80} ${o+A+76}" role="img" aria-label="Il quadrato di lato a senza il quadratino di lato b ha la stessa area del rettangolo con lati a più b e a meno b">${g}</svg>`;
+})();
+
+setupTabs(['breve','capisci','calcola','esercitati','scomponi']);
 
 })();
 </script>
